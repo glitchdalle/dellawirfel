@@ -1,0 +1,58 @@
+/* della wirfel — the bask health application page. its own file, so no other page changes. */
+.bk-hero { padding-bottom: 24px; }
+.bk-lede { padding: 0 var(--pad); margin: -4px 0 0; font-size: clamp(34px, 5.2vw, 84px); font-weight: 300; letter-spacing: -0.05em; line-height: .95; max-width: none; }
+.bk-lede em, .bk-big em { font-style: normal; color: var(--accent); }
+.bk-intro { margin-top: 40px; }
+.bk-intro p { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.4; }
+.bk-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 56px var(--pad) 0; padding: 0; border-top: 1px solid var(--text); }
+.bk-facts li { list-style: none; padding: 16px 20px 18px 0; border-right: 1px solid rgba(0,0,0,.12); margin-right: 20px; }
+.bk-facts li:last-child { border-right: 0; margin-right: 0; }
+.bk-facts .k { display: block; font-size: 12px; color: var(--accent); margin-bottom: 12px; }
+.bk-facts b { display: block; font-weight: 400; font-size: clamp(16px, 1.3vw, 20px); letter-spacing: -0.02em; line-height: 1.15; }
+.bk-facts .s { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.bk-note { color: var(--muted); }
+.bk-proj { margin: 72px var(--pad) 0; padding-top: 22px; border-top: 1px solid var(--text); }
+.bk-ph { display: grid; grid-template-columns: minmax(80px, 25%) 1fr; gap: 24px; align-items: start; }
+.bk-num { font-size: clamp(56px, 7vw, 120px); font-weight: 300; letter-spacing: -0.06em; line-height: .8; color: var(--accent); }
+.bk-kicker { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.bk-proj h2 { font-size: clamp(28px, 3.4vw, 52px); font-weight: 300; letter-spacing: -0.045em; line-height: 1; margin: 0; max-width: 20ch; }
+.bk-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; margin-left: calc(25% + 24px); }
+.bk-copy p { font-size: 16px; line-height: 1.55; margin: 0 0 1em; }
+.bk-quote { font-size: clamp(18px, 1.5vw, 22px) !important; line-height: 1.35 !important; letter-spacing: -0.02em; border-left: 2px solid var(--accent); padding-left: 16px; }
+.bk-steps { margin: 0; padding: 0; }
+.bk-steps li { list-style: none; padding: 16px 0 18px; border-top: 1px solid var(--text); font-size: 14px; line-height: 1.45; color: var(--muted); }
+.bk-steps li:last-child { border-bottom: 1px solid var(--text); }
+.bk-steps span { display: block; font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+.bk-steps b { display: block; font-size: clamp(22px, 2vw, 30px); font-weight: 300; letter-spacing: -0.04em; color: var(--text); margin-bottom: 4px; }
+.bk-small { margin: 24px 0 0 calc(25% + 24px); font-size: 13px; color: var(--muted); }
+.bk-figure { display: block; position: relative; margin-top: 36px; overflow: hidden; background: #fff; border: 1px solid rgba(0,0,0,.08); color: inherit; }
+.bk-figure img { display: block; width: 100%; max-height: 640px; object-fit: contain; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.bk-figure:hover img { transform: scale(1.02); }
+.bk-figure span { position: absolute; right: 16px; bottom: 14px; font-size: 13px; background: var(--bg); padding: 7px 11px; transition: background .3s, color .3s; }
+.bk-figure:hover span { background: var(--accent); color: #fff; }
+.bk-figure-remi { background: none; border: 0; }
+.bk-figure-remi img { max-height: none; object-fit: cover; aspect-ratio: 2000 / 1100; }
+.bk-scale { padding: 0; margin: 0; }
+.bk-scale .ap-bars { height: 220px; gap: 18px; }
+.bk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; margin: 0; padding: 0; }
+.bk-grid li { list-style: none; border-top: 1px solid var(--text); padding-top: 12px; }
+.bk-grid .n { font-size: 12px; color: var(--accent); }
+.bk-grid b { display: block; font-weight: 500; font-size: 15px; margin: 6px 0 4px; }
+.bk-grid p { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 0; }
+.bk-flow { padding: 0; margin-top: 44px; }
+.bk-ai, .bk-end { margin-top: 40px; }
+.bk-big { padding: 0 var(--pad); margin: 8px 0 40px; font-size: clamp(36px, 5.4vw, 88px); font-weight: 300; letter-spacing: -0.05em; line-height: .95; max-width: 16ch; }
+.bk-ai .c4-9 p + p, .bk-why .c4-9 p + p { margin-top: 1em; }
+.bk-why-lead { font-size: clamp(22px, 2vw, 30px); letter-spacing: -0.03em; line-height: 1.2; }
+.bk-end .file-links { margin-top: 32px; }
+.bk-sign { padding: 0 var(--pad); margin: 56px 0 0; font-size: clamp(20px, 1.8vw, 28px); letter-spacing: -0.02em; }
+@media (max-width: 760px) {
+  .bk-facts { grid-template-columns: 1fr 1fr; }
+  .bk-facts li { border-right: 0; margin-right: 0; border-bottom: 1px solid rgba(0,0,0,.12); padding-right: 12px; }
+  .bk-ph { grid-template-columns: 1fr; gap: 12px; }
+  .bk-split { grid-template-columns: 1fr; gap: 32px; margin-left: 0; }
+  .bk-small { margin-left: 0; }
+  .bk-grid { grid-template-columns: 1fr; }
+  .bk-scale .ap-bars { height: 170px; }
+}
+.bk-proj.in .ap-bars i { transform: scaleY(1); }
