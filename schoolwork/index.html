@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>schoolwork — della wirfel</title>
+  <meta name="description" content="della wirfel — data visualization &amp; product designer, new york.">
+  <link rel="stylesheet" href="../style.css?v=6">
+<style>
+  .sw { column-count: 3; column-gap: 14px; padding: 0 var(--pad); margin-top: 48px; }
+  .sw-t { break-inside: avoid; margin: 0 0 14px; position: relative; overflow: hidden; background: #f3f3f1; outline: none; }
+  .sw-t img, .sw-t video, .sw-t canvas { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ease); }
+  .sw-t figcaption { position: absolute; left: 0; bottom: 0; background: var(--bg); font-size: 13px; padding: 6px 10px 7px; transform: translateY(101%); transition: transform .4s var(--ease); }
+  .sw-t:hover figcaption, .sw-t:focus figcaption, .sw-t.on figcaption { transform: none; }
+  .sw-t:hover img, .sw-t:hover video, .sw-t:hover canvas { transform: scale(1.03); }
+  .sw-t:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+  @media (max-width: 760px) { .sw { column-count: 2; column-gap: 10px; } .sw-t { margin-bottom: 10px; } }
+  @media (prefers-reduced-motion: reduce) { .sw-t *, .sw-t figcaption { transition: none !important; } }
+</style>
+</head>
+<body class="info">
+
+  <header class="site-header grid12">
+    <a class="logo" href="../index.html">della wirfel</a>
+    <nav>
+      <a href="../index.html">index</a>
+      <a href="../about.html">about</a>
+      <a href="../projects.html">projects</a>
+      <a href="../contact.html">contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title reveal">schoolwork</h1>
+    <div class="sw"><figure class="sw-t" tabindex="0"><img src="../lathermockup.png" alt="lather, packaging" width="2194" height="1458" loading="lazy"><figcaption>lather, packaging</figcaption></figure><figure class="sw-t sw-p" tabindex="0" role="img" aria-label="flock, title"><canvas data-page="1" width="1224" height="792"></canvas><figcaption>flock, title</figcaption></figure><figure class="sw-t sw-v" tabindex="0"><video muted loop playsinline preload="metadata" src="../images/final_under24mb.mp4#t=31" width="1920" height="1080" aria-label="flock, motion graphic"></video><figcaption>flock, motion graphic</figcaption></figure><figure class="sw-t" tabindex="0"><img src="../images/web/mockuptryptic.jpg" alt="youth / aging, youth" width="2400" height="1600" loading="lazy"><figcaption>youth / aging, youth</figcaption></figure><figure class="sw-t" tabindex="0"><img src="../images/flockQRcode.png" alt="flock, make a crane" width="1386" height="1804" loading="lazy"><figcaption>flock, make a crane</figcaption></figure><figure class="sw-t sw-p" tabindex="0" role="img" aria-label="flock, intent"><canvas data-page="4" width="1224" height="792"></canvas><figcaption>flock, intent</figcaption></figure><figure class="sw-t" tabindex="0"><img src="../images/web/mockuplove.jpg" alt="youth / aging, love / hate" width="2400" height="1600" loading="lazy"><figcaption>youth / aging, love / hate</figcaption></figure><figure class="sw-t" tabindex="0"><img src="../images/sadiesmockup.png" alt="sadie&rsquo;s, menu" width="1306" height="918" loading="lazy"><figcaption>sadie&rsquo;s, menu</figcaption></figure><figure class="sw-t sw-p" tabindex="0" role="img" aria-label="flock, concrete context"><canvas data-page="9" width="1224" height="792"></canvas><figcaption>flock, concrete context</figcaption></figure><figure class="sw-t" tabindex="0"><img src="../images/web/og_pic2.jpg" alt="youth / aging, portrait" width="1800" height="2400" loading="lazy"><figcaption>youth / aging, portrait</figcaption></figure><figure class="sw-t" tabindex="0"><img src="../images/web/mockupbrush.jpg" alt="youth / aging, layers" width="2400" height="1600" loading="lazy"><figcaption>youth / aging, layers</figcaption></figure><figure class="sw-t sw-p" tabindex="0" role="img" aria-label="flock, sketches"><canvas data-page="19" width="1224" height="792"></canvas><figcaption>flock, sketches</figcaption></figure><figure class="sw-t" tabindex="0"><img src="../images/web/og_pic3.jpg" alt="youth / aging, portrait" width="1800" height="2400" loading="lazy"><figcaption>youth / aging, portrait</figcaption></figure><figure class="sw-t sw-p" tabindex="0" role="img" aria-label="flock, inspirations"><canvas data-page="18" width="1224" height="792"></canvas><figcaption>flock, inspirations</figcaption></figure></div>
+    <section class="grid12" style="padding-top:96px"><p class="c4-12"><a href="../projects.html">&larr; all projects</a></p></section>
+  </main>
+
+  <footer>
+    <div class="grid12">
+      <div class="left">&copy; <span class="year-now"></span> della wirfel — new york</div>
+      <div class="right"><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">back to top &uarr;</a></div>
+    </div>
+  </footer>
+
+  <script src="../main.js?v=6"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+  const fine = matchMedia("(hover: hover)").matches;
+  document.querySelectorAll(".sw-t").forEach(t => t.addEventListener("click", () => { const on = !t.classList.contains("on"); document.querySelectorAll(".sw-t.on").forEach(x => x.classList.remove("on")); t.classList.toggle("on", on); }));
+  // the motion graphic plays on hover (or while on screen, on a phone)
+  const v = document.querySelector(".sw-v video");
+  if (v) {
+    const tile = v.closest(".sw-t");
+    if (fine) { tile.addEventListener("mouseenter", () => v.play().catch(() => {})); tile.addEventListener("mouseleave", () => v.pause()); }
+    else new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.5 }).observe(v);
+  }
+  // flock deck pages, drawn from the pdf when they get close
+  const cs = [...document.querySelectorAll(".sw-p canvas")];
+  if (!cs.length || !window.pdfjsLib) return;
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  let doc = null;
+  const draw = async c => {
+    doc = doc || await pdfjsLib.getDocument("../Wirfel_Della.crane.pdf").promise;
+    const pg = await doc.getPage(+c.dataset.page);
+    const w = Math.min(1400, c.clientWidth * (devicePixelRatio || 1));
+    const vp = pg.getViewport({ scale: w / pg.getViewport({ scale: 1 }).width });
+    c.width = vp.width; c.height = vp.height;
+    await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target).catch(() => {}); } }), { rootMargin: "400px 0px" });
+  cs.forEach(c => io.observe(c));
+})();
+</script>
+</body>
+</html>
