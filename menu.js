@@ -28,7 +28,9 @@
     .pm-all a:not(.sel) { padding-left: 14px; }
     .pm-all a:hover { color: var(--accent, #ff3b00); }
     .pm-all .pm-more { margin-top: 14px; padding-left: 0; color: var(--text, #000); }
-    .pm-all .pm-school { margin-top: 4px; }
+    .pm-all .pm-school { margin-top: 4px; color: #6a4bc4; align-items: center; }
+    .pm-all .pm-school svg { flex: none; }
+    .pm-all .pm-school small { font-size: 12px; opacity: .85; }
     .pm-all .pm-key { font-size: 12px; color: var(--muted, #8a8a8a); margin-top: 18px; display: flex; align-items: center; gap: 8px; }
     .pm-all .pm-key i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent, #ff3b00); }
     html.pm-is-open .vsound-ask, html.pm-is-open .locator { opacity: 0 !important; pointer-events: none; }   /* nothing floats over the open menu */
@@ -60,7 +62,7 @@
       menu.innerHTML =
         `<div class="pm-sel"><h3>selected work</h3>${selected.map((p, i) => `<a href="${p.href}"><span>${String(i + 1).padStart(2, "0")}</span>${p.name}</a>`).join("")}</div>` +
         `<div class="pm-all"><h3>all projects</h3>${all.map(p => `<a href="${p.href}"${isSel.has(p.href) ? ' class="sel"' : ""}>${p.name}</a>`).join("")}` +
-        `<a class="pm-more" href="${new URL("projects.html", root).href}">view all projects &rarr;</a><a class="pm-more pm-school" href="${new URL("schoolwork/", root).href}">schoolwork &rarr;</a><p class="pm-key"><i></i>selected work</p></div>`;
+        `<a class="pm-more" href="${new URL("projects.html", root).href}">view all projects &rarr;</a><a class="pm-more pm-school" href="${new URL("schoolwork/", root).href}"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v4.5c0 1.7 2.7 3 6 3s6-1.3 6-3V11"/><path d="M22 9v5"/></svg>schoolwork <small>at FIT</small> &rarr;</a><p class="pm-key"><i></i>selected work</p></div>`;
     } catch (e) { built = false; location.href = link.href; }                     // if the lists can't load, just go to the page
   }
   const open = async () => { await build(); menu.classList.add("open"); scrim.classList.add("open"); link.classList.add("pm-open"); link.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("pm-is-open"); };
