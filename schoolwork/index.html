@@ -27,8 +27,9 @@
   .sw-po-box { aspect-ratio: 562 / 842; overflow: hidden; }
   .sw-po-box img { max-width: none; }
   .sw-po:hover .sw-po-box img { transform: none; }
-  .sw-t figcaption { position: absolute; left: 0; bottom: 0; background: var(--bg); color: var(--text); font-size: 13px; font-weight: 400; letter-spacing: 0; word-spacing: normal; line-height: 1.3; white-space: nowrap; font-style: normal; padding: 6px 10px 7px; transform: translateY(101%); transition: transform .4s var(--ease); }
+  .sw-t figcaption { position: absolute; left: 0; bottom: 0; background: var(--bg); color: var(--text); font-size: 13px; font-weight: 400; letter-spacing: 0; word-spacing: normal; line-height: 1.3; white-space: normal; max-width: 100%; box-sizing: border-box; font-style: normal; padding: 6px 10px 7px; transform: translateY(101%); transition: transform .4s var(--ease); }
   .sw-t:hover figcaption, .sw-t:focus figcaption, .sw-t.on figcaption { transform: none; }
+  .sw-po figcaption, .sw-mini figcaption { font-size: 11.5px; line-height: 1.25; padding: 4px 6px 5px; }
   .sw-t:hover img, .sw-t:hover video, .sw-t:hover canvas { transform: scale(1.03); }
   .sw-t:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
   @media (max-width: 760px) { .sw-row { flex-direction: column; gap: 10px; margin-top: 10px; } .sw-row .sw-t { flex: none; } .sw-tri { padding: 64px var(--pad); } .sw-trip { width: auto; gap: 6px; margin-bottom: 32px; } .sw-minis { display: flex; justify-content: center; gap: 14px; margin-top: 36px; } .sw-minis .sw-mini { position: static; width: 72px; animation: none; } .sw-top { grid-template-columns: 1fr; gap: 10px; } }
