@@ -93,6 +93,27 @@
 (function () {
   const fine = matchMedia("(hover: hover)").matches;
   document.querySelectorAll(".sw-t").forEach(t => t.addEventListener("click", () => { const on = !t.classList.contains("on"); document.querySelectorAll(".sw-t.on").forEach(x => x.classList.remove("on")); t.classList.toggle("on", on); }));
+  // the three framed rainwalk ads play as one: each starts at the moment that lands its rainwalk logo at the same instant as the others,
+  // they hold the logo together, then all restart. seconds where each logo first appears:
+  const LOGO = { "rainwalk-raindrop-martini.mp4": 5.873, "rainwalk-dark-n-stormy.mp4": 6.94, "rainwalk-steeped-in-rain.mp4": 6.273 };
+  const fv = [...document.querySelectorAll(".sw-frame video")];
+  if (fv.length) {
+    const at = v => LOGO[v.getAttribute("src").split("/").pop()] || 0;
+    const T = Math.max(...fv.map(at));
+    let timers = [], on = false;
+    fv.forEach(v => { v.loop = false; v.autoplay = false; v.preload = "auto"; v.pause(); });
+    const stop = () => { timers.forEach(clearTimeout); timers = []; fv.forEach(v => v.pause()); };
+    const cycle = () => {
+      stop();
+      fv.forEach(v => { v.currentTime = 0; timers.push(setTimeout(() => v.play().catch(() => {}), (T - at(v)) * 1000)); });
+      timers.push(setTimeout(cycle, (T + 1.75) * 1000));   // every clip has finished on its logo by then
+    };
+    const ready = Promise.all(fv.map(v => v.readyState >= 3 ? 1 : new Promise(r => { v.addEventListener("canplaythrough", r, { once: true }); setTimeout(r, 4000); })));
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !on) { on = true; ready.then(() => { if (on) cycle(); }); }
+      else if (!e.isIntersecting && on) { on = false; stop(); }
+    }), { threshold: 0.25 }).observe(fv[0].closest(".sw-frame"));
+  }
   // the flock clips: both play right away, each looping its own scene; paused only while off screen
   document.querySelectorAll(".sw-v video").forEach(v => {
     const a = +v.dataset.a, b = +v.dataset.b;
