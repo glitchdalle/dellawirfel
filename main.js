@@ -572,3 +572,39 @@ if (document.currentScript && document.querySelector(".kmap")) {
 
 /* ---------- footer year ---------- */
 document.querySelectorAll(".year-now").forEach(el => el.textContent = new Date().getFullYear());
+
+/* ---------- FIT → schoolwork: every mention of FIT in running text links to the schoolwork page,
+   with a small note on hover. links, buttons and the typed home intro are left alone. ---------- */
+(function () {
+  if (location.pathname.indexOf("/schoolwork") === 0) return;
+  const root = document.querySelector("main") || document.body;
+  const skip = "a, button, script, style, .type-hero, .sw-t";
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => /\bFIT\b/.test(n.nodeValue) && !n.parentElement.closest(skip) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  if (!nodes.length) return;
+  const st = document.createElement("style");
+  st.textContent =
+    "a.fit-link{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px;position:relative;transition:color .2s}" +
+    "a.fit-link:hover,a.fit-link:focus-visible{color:var(--accent,#ff3b00)}" +
+    "a.fit-link::after{content:'check out what I made at FIT \\2192';display:none;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;" +
+    "background:#111;color:#fff;font-size:12px;line-height:1.2;font-weight:400;font-style:normal;letter-spacing:0;text-transform:none;padding:7px 11px;border-radius:999px;pointer-events:none;z-index:60;animation:fitTip .2s ease}" +
+    "@media (hover:hover){a.fit-link:hover::after,a.fit-link:focus-visible::after{display:block}}" +
+    "@keyframes fitTip{from{opacity:0;transform:translate(-50%,4px)}to{opacity:1;transform:translateX(-50%)}}";
+  document.head.appendChild(st);
+  nodes.forEach(n => {
+    const parts = n.nodeValue.split(/\bFIT\b/), frag = document.createDocumentFragment();
+    parts.forEach((t, i) => {
+      if (t) frag.appendChild(document.createTextNode(t));
+      if (i < parts.length - 1) {
+        const a = document.createElement("a");
+        a.className = "fit-link"; a.href = "/schoolwork/"; a.textContent = "FIT";
+        a.setAttribute("aria-label", "FIT: check out what I made there");
+        frag.appendChild(a);
+      }
+    });
+    n.replaceWith(frag);
+  });
+})();
