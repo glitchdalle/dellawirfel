@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>feeding america, web redesign prototype — della wirfel</title>
+  <meta name="description" content="an interactive prototype of della wirfel's class web redesign for feeding america. a student concept, not affiliated with feeding america.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Montserrat:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+  :root { --green: #5d6b33; --orange: #e8862a; --ink: #111; --paper: #fff; --line: #222; --ease: cubic-bezier(.2,.7,.1,1); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.45 Montserrat, Helvetica, Arial, sans-serif; }
+  img { display: block; max-width: 100%; height: auto; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  a { color: inherit; }
+  b, strong { font-weight: 700; }
+  .o { color: var(--orange); }
+  .g { color: var(--green); }
+  .serif { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; }
+  .hand { font-family: Caveat, cursive; color: var(--orange); }
+  .wrap { width: min(100% - 32px, 1120px); margin: 0 auto; }
+
+  /* concept banner: makes clear this is a student prototype */
+  .concept { background: #111; color: #fff; font-size: 13px; padding: 9px 16px; display: flex; gap: 14px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  .concept a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .concept span { opacity: .85; }
+
+  /* header + menu */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid #0001; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .wordmark { font-weight: 700; letter-spacing: .12em; font-size: 15px; text-decoration: none; line-height: 1; }
+  .wordmark i { font-style: normal; color: var(--orange); }
+  .burger { width: 40px; height: 34px; display: grid; align-content: center; gap: 6px; }
+  .burger i { display: block; height: 5px; border-radius: 3px; background: var(--orange); }
+  .menu { position: fixed; inset: 0 auto 0 0; width: min(420px, 88vw); background: var(--green); color: #fff; z-index: 40; padding: 28px 34px; transform: translateX(-104%); transition: transform .55s var(--ease); display: flex; flex-direction: column; }
+  .menu.open { transform: none; }
+  .menu .close { align-self: flex-end; color: var(--orange); font-size: 54px; line-height: 1; font-weight: 300; letter-spacing: -8px; padding-right: 8px; }
+  .menu h2 { color: #000; font-size: 48px; margin: auto 0 26px; font-weight: 700; }
+  .menu a { display: block; font-size: 26px; font-weight: 500; text-decoration: none; margin: 0 0 14px; }
+  .menu a.don { color: var(--orange); }
+  .menu-scrim { position: fixed; inset: 0; background: #0005; z-index: 30; opacity: 0; pointer-events: none; transition: opacity .4s; }
+  .menu-scrim.open { opacity: 1; pointer-events: auto; }
+
+  /* shared bits */
+  .tag { display: inline-block; background: var(--orange); color: #111; padding: 4px 26px 4px 14px; border-radius: 0 0 0 26px; font-size: 28px; margin: 0; }
+  .tag.right { border-radius: 26px 0 0 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--green); color: #fff; border-radius: 999px; padding: 12px 34px; font-weight: 500; font-size: 18px; text-decoration: none; transition: background .25s; }
+  .btn:hover, .btn:focus-visible { background: var(--orange); }
+  .btn.o { background: var(--orange); color: #111; }
+  .btn.o:hover { background: var(--green); color: #fff; }
+  .pull { display: block; margin: 14px 0 0 auto; background: var(--orange); color: #fff; border-radius: 999px; padding: 6px 18px; font-size: 13px; }
+  .chev { display: inline-block; width: 22px; height: 22px; transition: transform .35s var(--ease); }
+  .chev::before, .chev::after { content: ""; display: block; width: 14px; height: 14px; border: solid currentColor; border-width: 3px 0 0 3px; transform: rotate(45deg); margin: 4px auto -10px; }
+  [aria-expanded="false"] .chev { transform: rotate(180deg); }
+  .more { overflow: hidden; transition: grid-template-rows .55s var(--ease); display: grid; grid-template-rows: 0fr; }
+  .more > div { min-height: 0; }
+  .more.open { grid-template-rows: 1fr; }
+  section { padding: 56px 0; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* hero */
+  .hero { padding-top: 34px; }
+  .hero .wrap { display: grid; gap: 22px; }
+  .hero h1 { margin: 0; font-size: clamp(40px, 8vw, 84px); line-height: .95; font-weight: 700; color: var(--orange); letter-spacing: .02em; }
+  .hero h1 span { color: var(--green); display: block; }
+  .hero p { max-width: 34ch; font-size: 18px; margin: 0; }
+
+  /* timeline */
+  .tl { position: relative; height: 190px; margin: 10px 0 0; }
+  .tl::before { content: ""; position: absolute; left: 0; right: 0; top: 120px; height: 3px; background: #111; }
+  .tl button { position: absolute; top: 106px; transform: translateX(-50%); width: 30px; height: 30px; border-radius: 50%; background: var(--green); outline: 8px solid var(--orange); outline-offset: -1px; transition: transform .3s var(--ease); }
+  .tl button:hover, .tl button[aria-pressed="true"] { transform: translateX(-50%) scale(1.18); }
+  .tl .when { position: absolute; top: 140px; transform: translateX(-50%); font-size: 30px; white-space: nowrap; pointer-events: none; }
+  .tl .box { position: absolute; top: 0; transform: translateX(-50%); width: min(210px, 42vw); border: 1px solid #111; background: #fff; padding: 8px 10px; font-size: 13px; line-height: 1.3; opacity: 0; pointer-events: none; transition: opacity .3s, transform .35s var(--ease); }
+  .tl .box.on { opacity: 1; transform: translate(-50%, -6px); }
+  .tl-hint { font-size: 13px; color: #555; margin: 0; }
+
+  /* history */
+  .history { display: grid; gap: 28px; }
+  .card { border: 1px solid #111; border-radius: 0 0 0 0; padding: 22px 24px; background: #fff; position: relative; }
+  .card.round { border-radius: 26px 0 26px 0; }
+  .card .portrait { float: right; width: 120px; margin: 0 0 6px 10px; }
+  .card p { margin: 0 0 14px; }
+  .green-panel { background: var(--green); color: #fff; border-radius: 0 0 34px 34px; padding: 28px 28px 22px; }
+  .green-panel p { margin: 0 0 18px; }
+  .quote { font-size: clamp(22px, 3vw, 30px); line-height: 1.2; margin: 0; max-width: 22ch; }
+  .quote small { display: block; font-size: 12px; font-family: Montserrat, sans-serif; font-style: normal; font-weight: 400; margin-top: 6px; }
+  .today-card { border: 1px solid #111; border-radius: 30px; padding: 26px; }
+  .today-card .cta { font-style: italic; text-align: right; border-top: 1px dashed #bbb; padding-top: 16px; margin-top: 6px; }
+
+  /* approach tabs */
+  .approach .tabs { display: flex; gap: 0; margin: 18px 0 0; border-bottom: 3px solid var(--orange); flex-wrap: wrap; }
+  .approach .tabs button { flex: 1 1 0; min-width: 120px; display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 8px; padding: 10px 12px 8px; text-align: left; background: #fff; border: 1px solid #111; border-bottom: 0; margin-right: -1px; transition: background .25s; }
+  .approach .tabs button .n { font-family: "Playfair Display", Georgia, serif; font-size: 44px; line-height: .9; color: var(--orange); }
+  .approach .tabs button .l { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; font-size: 15px; line-height: 1.1; }
+  .approach .tabs button[aria-selected="true"] { background: var(--orange); }
+  .approach .tabs button[aria-selected="true"] .n { color: #fff; }
+  .panel { display: none; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid #111; border-top: 0; }
+  .panel.on { display: grid; animation: rise .5s var(--ease); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .panel .txt { padding: 24px; }
+  .panel h3 { margin: 0 0 14px; font-size: 18px; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
+  .panel p { margin: 0 0 14px; }
+  .panel .pic { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 16px; border-left: 1px solid #111; background: #fff; }
+  .panel .pic img { margin: 0 auto; max-height: 420px; width: auto; }
+
+  /* child hunger */
+  .child-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .child-intro .lead { font-size: 22px; font-weight: 500; margin: 0; }
+  .orange-panel { background: var(--orange); color: #fff; padding: 26px 28px; position: relative; }
+  .orange-panel h3 { margin: 0 0 4px; text-align: right; font-size: 20px; font-weight: 500; }
+  .orange-panel h3 em { color: var(--green); display: block; }
+  .orange-panel p { margin: 0 0 14px; }
+  .orange-panel .toggle { color: var(--green); display: block; margin: 0 0 0 auto; }
+  .what h3 { font-size: 22px; font-weight: 500; margin: 0 0 10px; }
+  .what .table-pic { width: 100%; max-width: 520px; margin: 18px auto 0; }
+  .tapme { display: block; margin: 0 auto; background: var(--orange); border: 3px solid var(--green); border-radius: 999px; padding: 6px 26px; font-size: 15px; transition: transform .25s var(--ease); }
+  .tapme:hover { transform: scale(1.06); }
+  .tapbox { border: 1px solid #111; padding: 18px 20px; margin-top: 14px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .tapbox p { margin: 0 0 12px; }
+
+  /* consequences chain */
+  .likely h3 { background: var(--green); color: #fff; padding: 14px 22px; font-size: 20px; font-weight: 500; margin: 0 0 24px; }
+  .likely h3 em { display: block; text-align: right; font-style: normal; color: #fff; opacity: .85; font-size: 16px; }
+  .chain { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: 620px; }
+  .chain li { position: relative; border: 2px solid var(--green); border-radius: 0 22px 0 0; padding: 20px 26px 20px 30px; font-size: 18px; box-shadow: 8px 8px 0 -2px #fff, 8px 8px 0 0 var(--green); }
+  .chain li:nth-child(2) { margin-left: 40px; }
+  .chain li:nth-child(3) { margin-left: 80px; }
+  .chain li::before { content: ""; position: absolute; left: -17px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: var(--green); outline: 7px solid var(--orange); }
+  .chain-hint { font-size: 13px; color: #555; }
+
+  /* support */
+  .support { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
+  .why { border: 1px solid #111; border-radius: 26px 0 26px 26px; padding: 22px 24px; }
+  .why h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700; }
+  .why h4 { margin: 0 0 10px; font-size: 15px; font-weight: 500; }
+  .why p { margin: 0 0 12px; }
+  .lead-panel { background: var(--green); color: #fff; padding: 26px 26px 0; border-radius: 0 0 26px 0; overflow: hidden; }
+  .lead-panel h3 { margin: 0 0 18px; font-weight: 500; font-size: 20px; }
+  .rings { list-style: none; margin: 0; padding: 0 0 22px; display: grid; gap: 12px; }
+  .rings button { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border: 1px solid var(--orange); border-radius: 0 18px 0 0; padding: 10px 14px; transition: background .25s, color .25s; }
+  .rings button::before { content: ""; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 7px solid var(--orange); transition: background .25s; }
+  .rings button[aria-pressed="true"] { background: var(--orange); color: #111; }
+  .rings button[aria-pressed="true"]::before { background: var(--green); }
+  .wheat { height: 60px; background: url("../images/fa-wheat.png") repeat-x left center / auto 60px; margin: 0 -26px; }
+  .ratings { margin-top: 26px; background: var(--green); color: #fff; padding: 24px 26px; border-radius: 26px 0 0 0; }
+  .ratings p { margin: 0 0 12px; }
+
+  /* donate */
+  .join { text-align: center; }
+  .join p { font-size: 22px; margin: 0 0 16px; }
+  .note { display: none; max-width: 460px; margin: 18px auto 0; border: 1px dashed #111; padding: 14px 18px; font-size: 14px; }
+  .note.on { display: block; animation: rise .4s var(--ease); }
+
+  footer { background: var(--orange); padding: 26px 0 30px; margin-top: 40px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  footer a.stay { color: #fff; }
+  .back { text-align: center; font-size: 14px; padding: 26px 16px 40px; }
+
+  @media (max-width: 760px) {
+    section { padding: 42px 0; }
+    .panel, .child-intro, .support { grid-template-columns: 1fr; }
+    .panel .pic { border-left: 0; border-top: 1px solid #111; }
+    .approach .tabs button { min-width: 50%; }
+    .chain li:nth-child(2) { margin-left: 18px; }
+    .chain li:nth-child(3) { margin-left: 36px; }
+    .tl .when { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="concept" role="note"><span>web redesign prototype by della wirfel. a student concept, not affiliated with feeding america. donate buttons don&rsquo;t take payments.</span><a href="../schoolwork/">&larr; back to schoolwork</a></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="#home">FEEDING <i>AMERICA</i></a>
+    <button class="burger" type="button" aria-label="open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="menu" aria-hidden="true">
+  <button class="close" type="button" aria-label="close menu">&laquo;</button>
+  <h2>menu</h2>
+  <a href="#home">HOME</a>
+  <a href="#contact">CONTACT</a>
+  <a href="#donate" class="don">DONATE</a>
+</nav>
+<div class="menu-scrim"></div>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap">
+      <p class="tag serif right" style="justify-self:end">our HISTORY</p>
+      <h1>FEEDING<span>AMERICA</span></h1>
+      <p class="reveal">For 35 years, Feeding America has responded to the hunger crisis in America by providing food to people in need through a nationwide network of food banks.</p>
+      <p><a class="btn" href="#donate">donate</a></p>
+
+      <div class="tl" aria-label="timeline">
+        <button type="button" style="left:12%" aria-pressed="false" aria-controls="tl1" aria-label="late 1960s"></button><span class="when hand" style="left:12%">late 1960&rsquo;s</span>
+        <div class="box" id="tl1" style="left:18%">The concept of food banking is developed by John Van Hengel.</div>
+        <button type="button" style="left:50%" aria-pressed="false" aria-controls="tl2" aria-label="1977"></button><span class="when hand" style="left:50%">1977</span>
+        <div class="box" id="tl2" style="left:50%">Food banks had been established in 18 cities across the country.</div>
+        <button type="button" style="left:86%" aria-pressed="false" aria-controls="tl3" aria-label="today"></button><span class="when hand" style="left:86%">today</span>
+        <div class="box" id="tl3" style="left:80%">Feeding America reaches 46 million people in need.</div>
+      </div>
+      <p class="tl-hint">tap a point on the timeline</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap history">
+      <article class="card reveal">
+        <img class="portrait" src="../images/fa-vanhengel.png" alt="illustration of john van hengel" width="152" height="172" loading="lazy">
+        <p>The concept of food banking was developed by <b class="o"><em>John van Hengel</em></b> in Phoenix, AZ in the late 1960s.</p>
+        <div class="more" id="h1more"><div>
+          <p>Van Hengel, a retired businessman, had been volunteering at a soup kitchen trying to find food to serve the hungry.</p>
+          <p>One day, he met a desperate mother who regularly rummaged through grocery store garbage bins to find food for her children. She suggested that there should be a place where, instead of being thrown out, discarded food could be stored for people to <em>pick up</em>&mdash;similar to the way &ldquo;banks&rdquo; store money for future use.</p>
+          <p>With that, <b>an industry was born.</b></p>
+        </div></div>
+        <button class="pull" type="button" aria-expanded="false" aria-controls="h1more">pull down to learn more</button>
+      </article>
+
+      <article class="green-panel reveal">
+        <p>Van Hengel established <b><em>St. Mary&rsquo;s Food Bank</em></b> in Phoenix, AZ as the nation&rsquo;s first food bank.</p>
+        <div class="more" id="h2more"><div>
+          <p><b>In its initial year,</b> Van Hengel and his team of volunteers distributed <b>275,000 pounds of food</b> to people in need.</p>
+          <p>Word of the <b>food bank&rsquo;s success</b> quickly spread, and states began to take note.</p>
+          <p class="o"><b>By 1977, food banks had been established in 18 cities across the country.</b></p>
+          <p>As the number of food banks began to increase, van Hengel created a national organization for food banks and <b>in 1979 he established Second Harvest</b>, which was later called America&rsquo;s Second Harvest the Nation&rsquo;s Food Bank Network.</p>
+          <p>In 2008, the network <em>changed its name to</em> <em class="o">Feeding America</em> to better reflect the mission of the organization.</p>
+        </div></div>
+        <button class="pull" type="button" aria-expanded="false" aria-controls="h2more">pull down to learn more</button>
+      </article>
+
+      <p class="quote serif reveal">&ldquo;The Poor we shall always have with us. But why the <span class="o">hungry?</span>&rdquo;<small>van hengel</small></p>
+
+      <article class="today-card reveal">
+        <p><b>Today</b>,</p>
+        <p>Feeding America is the nation&rsquo;s <b class="o">largest domestic hunger-relief organization</b> &mdash; a powerful and efficient network of <b>200 food banks</b> across the country.</p>
+        <div class="more" id="h3more"><div>
+          <p>As food insecurity rates hold steady at the highest levels ever, the Feeding America network of food banks has risen to meet the need.</p>
+          <p>We feed <b>46 million</b> people at risk of hunger, including: <b>12 million children</b> and <b>7 million seniors.</b></p>
+        </div></div>
+        <button class="pull" type="button" aria-expanded="false" aria-controls="h3more">pull down to learn more</button>
+        <div class="cta">
+          <p>Learn more about how we get food to people in need in our &ldquo;How We Work&rdquo; section.</p>
+          <p>Support Feeding America and help solve hunger.</p>
+          <p><b>Donate. Volunteer. Advocate. Educate.</b></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="approach">
+    <div class="wrap">
+      <p class="tag serif">our APPROACH</p>
+      <div class="tabs" role="tablist" aria-label="our approach">
+        <button role="tab" id="t1" aria-selected="true" aria-controls="p1"><span class="n">1</span><span class="l">food rescue</span></button>
+        <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1"><span class="n">2</span><span class="l">foods that nourish</span></button>
+        <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1"><span class="n">3</span><span class="l">food safety</span></button>
+        <button role="tab" id="t4" aria-selected="false" aria-controls="p4" tabindex="-1"><span class="n">4</span><span class="l">food security</span></button>
+      </div>
+      <div class="panel on" role="tabpanel" id="p1" aria-labelledby="t1">
+        <div class="txt">
+          <h3>Saving good food from going to waste</h3>
+          <p><em>In America, <b>we have enough food to feed every man, woman and child, yet 72 billion pounds of safe, edible food goes to waste each year.</b></em></p>
+          <p>In fact, an estimated 25 &ndash; 40 percent of food grown, processed and transported in the U.S. will never be consumed. And more food reaches landfills and incinerators than any other single material in municipal solid waste.</p>
+          <p>We work with manufacturers, distributors, retailers, food service companies and farmers to gather food before it goes to waste.</p>
+        </div>
+        <div class="pic"><img src="../images/fa-plant.png" alt="orange line drawing of discarded food spilling from a can" width="295" height="374" loading="lazy"></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+        <div class="txt">
+          <h3>Healthy, high in protein and nutrient rich</h3>
+          <p>The long-term effects of hunger and poor nutrition can be devastating. That&rsquo;s why it&rsquo;s not enough to provide families with food. They need a healthy variety of foods, such as fresh fruits and vegetables, whole grains, low-fat dairy and lean protein.</p>
+          <p>Each year, we do more to secure these foods for our nationwide network of food banks.</p>
+        </div>
+        <div class="pic"><img src="../images/fa-eating.jpg" alt="photo of a child eating, with drawn noodles and tomato" width="285" height="520" loading="lazy"></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+        <div class="txt">
+          <h3>Ensuring families receive good, safe food</h3>
+          <p>In the past, food banks and food pantries often focused on storing non-perishable items like canned and packaged goods.</p>
+          <p>As we work to make sure hungry Americans get a wider variety of healthy foods they need, we also work to keep these foods &mdash; including highly perishable items like fresh produce and lean protein &mdash; <span class="o">safe.</span></p>
+        </div>
+        <div class="pic"><img src="../images/fa-fish.png" alt="line drawing of fish, milk and produce tumbling" width="362" height="270" loading="lazy"></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+        <div class="txt">
+          <h3>Breaking the cycle of hunger and poverty</h3>
+          <p>Feeding America is leading the fight to end hunger in our nation.</p>
+          <p>Not only do we feed people facing hunger, but we also raise awareness about the issue, advocate on behalf of Americans struggling with hunger and conduct in-depth research to better understand the problem.</p>
+          <p>Together we are working to break the cycle of poverty and hunger.</p>
+        </div>
+        <div class="pic"><img src="../images/fa-fridge-top.jpg" alt="nearly empty fridge shelf with drawn milk and juice" width="367" height="247" loading="lazy"><img src="../images/fa-fridge-full.jpg" alt="the same fridge, now full of drawn groceries" width="367" height="260" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="tag serif">CHILD HUNGER</p>
+      <div class="child-intro" style="margin-top:26px">
+        <div>
+          <p class="lead reveal">Hunger can affect people from all walks of life.</p>
+          <p class="reveal">Many Americans are one job loss or medical crisis away from food insecurity &mdash; but some people, including children and seniors, may be at greater risk of hunger than others.</p>
+        </div>
+        <div class="orange-panel reveal">
+          <h3>Hunger deprives our kids of <em>more than just food.</em></h3>
+          <div class="more" id="c1more"><div style="padding-top:14px">
+            <p>It&rsquo;s a simple fact: <b><em>A child&rsquo;s chance for a bright tomorrow starts with getting enough healthy food to eat today.</em></b></p>
+            <p>But in America, <b><em>1 in 6 children</em></b> may not know where they will get their next meal.</p>
+            <p>For the nearly <b><em>13 million kids in the U.S. facing hunger,</em></b></p>
+            <p><em>getting the energy they need to learn and grow can be a day-in, day-out challenge.</em></p>
+          </div></div>
+          <button class="pull" type="button" aria-expanded="false" aria-controls="c1more" style="background:var(--green)">pull down to learn more</button>
+        </div>
+      </div>
+
+      <div class="what" style="margin-top:46px">
+        <h3 class="reveal">WHAT HAPPENS WHEN A CHILD FACES HUNGER?</h3>
+        <p class="reveal"><b>Kids who don&rsquo;t get enough to eat</b> &mdash; especially during their first three years &mdash; begin life at a <b>serious disadvantage.</b></p>
+        <img class="table-pic" src="../images/fa-table.png" alt="line drawing of an empty, broken kitchen cabinet with scraps of food" width="467" height="252" loading="lazy">
+        <button class="tapme" type="button" aria-expanded="false" aria-controls="tapbox">tap me</button>
+        <div class="more" id="tapbox"><div>
+          <div class="tapbox">
+            <p><b>When they&rsquo;re hungry,</b> children are more likely to be hospitalized and they face higher risks of health conditions like <b class="g">anemia</b> and <b class="g">asthma.</b></p>
+            <p>As they grow up, kids struggling to get enough to eat are <b class="o">more likely to have problems in school and other social situations.</b></p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="likely">
+    <div class="wrap">
+      <h3>Children facing hunger may struggle in school &mdash; and beyond. <em>They are more likely to:</em></h3>
+      <ol class="chain">
+        <li class="reveal">repeat a grade in elementary school</li>
+        <li class="reveal">experience developmental impairments in areas like language and motor skills</li>
+        <li class="reveal">have more social and behavioral problems</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap">
+      <p class="tag serif right" style="display:table;margin-left:auto">SUPPORT</p>
+      <div class="support" style="margin-top:26px">
+        <article class="why reveal">
+          <h3>WHY SHOULD <span class="o">YOU</span> SUPPORT FEEDING AMERICA?</h3>
+          <h4>FEEDING AMERICA&rsquo;S DONATION EFFICIENCY</h4>
+          <p>Feeding America is <b>the nation&rsquo;s largest domestic hunger-relief organization.</b></p>
+          <div class="more" id="s1more"><div>
+            <p><b><em>Thanks to donations and support from businesses, government organizations and individuals like you,</em></b></p>
+            <p>the Feeding America network of food banks, pantries and meal programs serve <b>virtually every community in the United States</b></p>
+            <p class="o">46 million people, including 12 million children and 7 million seniors.</p>
+            <p><b>Every year,</b> Feeding America helps <span class="o">1 in 7 Americans.</span></p>
+            <p>The Feeding America network provides over <b>4.3 billion meals</b> annually, helping 1 in 7 Americans facing hunger live more <span class="g">secure and stable lives.</span></p>
+          </div></div>
+          <button class="pull" type="button" aria-expanded="false" aria-controls="s1more">pull down to learn more</button>
+        </article>
+        <div>
+          <div class="lead-panel reveal">
+            <h3>How we are leading the charge to solve hunger:</h3>
+            <ul class="rings">
+              <li><button type="button" aria-pressed="false">Supporting the nation&rsquo;s largest network of food banks</button></li>
+              <li><button type="button" aria-pressed="false">Reaching 46 million people in need</button></li>
+              <li><button type="button" aria-pressed="false">Serving virtually every community in the United States</button></li>
+              <li><button type="button" aria-pressed="false">Leading the way in hunger research</button></li>
+              <li><button type="button" aria-pressed="false">Building powerful local and national partnerships</button></li>
+            </ul>
+            <div class="wheat" aria-hidden="true"></div>
+          </div>
+          <div class="ratings reveal">
+            <p>We&rsquo;re consistently highly rated by Charity Navigator and the Better Business Bureau.</p>
+            <p>Charity Navigator gives us its highest rating, including four-star ratings for Overall, Financial, and Accountability &amp; Transparency.</p>
+            <p>And we are proud to be an accredited charity by the Better Business Bureau.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="donate">
+    <div class="wrap">
+      <p class="reveal">Helping others is what we do.<br>Would you like to join us?</p>
+      <button class="btn o donate-btn" type="button" aria-expanded="false" aria-controls="donote">donate</button>
+      <p class="note" id="donote" role="status">this is a class prototype. on the real site, this button would open feeding america&rsquo;s donation page. nothing is charged here.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <a class="stay" href="#home">Stay in touch</a>
+    <button class="btn donate-btn" type="button" aria-expanded="false" aria-controls="donote">donate</button>
+  </div>
+</footer>
+<p class="back">a prototype of della wirfel&rsquo;s web design class project, built from her own layouts and interactive element sheet. <a href="../schoolwork/">back to schoolwork</a> &middot; <a href="../index.html">della wirfel</a></p>
+
+<script>
+(function () {
+  // menu
+  const burger = document.querySelector(".burger"), menu = document.getElementById("menu"), scrim = document.querySelector(".menu-scrim");
+  const setMenu = on => { menu.classList.toggle("open", on); scrim.classList.toggle("open", on); burger.setAttribute("aria-expanded", on); menu.setAttribute("aria-hidden", !on); if (on) menu.querySelector("a").focus(); };
+  burger.addEventListener("click", () => setMenu(true));
+  menu.querySelector(".close").addEventListener("click", () => { setMenu(false); burger.focus(); });
+  scrim.addEventListener("click", () => setMenu(false));
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+  // expanders: "pull down to learn more", "tap me"
+  document.querySelectorAll("[aria-controls]").forEach(b => {
+    const t = document.getElementById(b.getAttribute("aria-controls"));
+    if (!t || !t.classList.contains("more")) return;
+    const label = b.textContent;
+    b.addEventListener("click", () => {
+      const on = !t.classList.contains("open");
+      t.classList.toggle("open", on); b.setAttribute("aria-expanded", on);
+      if (b.classList.contains("pull")) b.textContent = on ? "show less" : label;
+    });
+  });
+
+  // timeline points
+  const pts = [...document.querySelectorAll(".tl button")];
+  pts.forEach(p => p.addEventListener("click", () => {
+    const box = document.getElementById(p.getAttribute("aria-controls")), on = p.getAttribute("aria-pressed") !== "true";
+    pts.forEach(q => { q.setAttribute("aria-pressed", "false"); document.getElementById(q.getAttribute("aria-controls")).classList.remove("on"); });
+    p.setAttribute("aria-pressed", on); box.classList.toggle("on", on);
+  }));
+
+  // approach tabs (click or arrow keys)
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const pick = t => { tabs.forEach(x => { const s = x === t; x.setAttribute("aria-selected", s); x.tabIndex = s ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).classList.toggle("on", s); }); t.focus(); };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", e => { if (e.key === "ArrowRight") pick(tabs[(i + 1) % tabs.length]); if (e.key === "ArrowLeft") pick(tabs[(i + tabs.length - 1) % tabs.length]); });
+  });
+
+  // leading-the-charge rings
+  document.querySelectorAll(".rings button").forEach(b => b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true")));
+
+  // donate: explains it's a prototype
+  const note = document.getElementById("donote");
+  document.querySelectorAll(".donate-btn").forEach(b => b.addEventListener("click", () => { note.classList.add("on"); document.querySelectorAll(".donate-btn").forEach(x => x.setAttribute("aria-expanded", "true")); note.scrollIntoView({ behavior: "smooth", block: "center" }); }));
+
+  // gentle reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
