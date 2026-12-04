@@ -189,18 +189,25 @@
   @media (max-width: 760px) {
     section { padding: 42px 0; }
     .hero-grid, .pair, .likely .wrap { grid-template-columns: 1fr; }
-    .likely .wrap .art { max-width: 240px; }
     .panel, .child-intro, .support { grid-template-columns: 1fr; }
     .panel .pic { border-left: 0; border-top: 1px solid #111; }
     .approach .tabs button { min-width: 50%; }
     .chain li:nth-child(2) { margin-left: 18px; }
     .chain li:nth-child(3) { margin-left: 36px; }
     .tl .when { font-size: 24px; }
+    .tl { height: 158px; } .tl::before { top: 88px; } .tl button { top: 74px; } .tl .when { top: 106px; }
     /* phone: keep the timeline and its notes inside the screen */
     .tl button:nth-of-type(1), .tl .when:nth-of-type(1) { left: 16% !important; }
     .tl button:nth-of-type(3), .tl .when:nth-of-type(3) { left: 84% !important; }
     .tl .box { left: 50% !important; width: 100%; text-align: center; }
-    .support .art { width: min(100%, 260px) !important; }
+    /* phone: the big drawings run edge to edge, text keeps its margins */
+    .hero-grid > .art, .pair > .art, .what .table-pic, .likely .wrap .art, .support .art, .corner {
+      width: calc(100% + 32px) !important; max-width: none !important; margin-left: -16px !important; margin-right: -16px !important; }
+    .band, .band.street { width: 100% !important; }
+    .pair { gap: 22px; }
+    .corner { border-left: 0; border-right: 0; border-radius: 0; padding: 22px 0 0 16px; margin-top: 8px !important; }
+    .support .art { margin-top: 28px !important; }
+    .likely .wrap { gap: 26px; }
     .exit { font-size: 13px; padding: 9px 14px; left: 12px; bottom: 12px; }
   }
   button, a { -webkit-tap-highlight-color: transparent; }
