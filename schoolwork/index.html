@@ -46,7 +46,14 @@
   .sw-hx-n span { color: var(--text); }
   @media (prefers-reduced-motion: reduce) { .sw-hx-l, .sw-hx-l.on { transition: none; } }
   .sw-seam .sw-t:hover img { transform: none; }
-  .sw-seam img { filter: invert(1); }   /* the rainwalk napkin row, shown in negative */
+  /* the rainwalk napkin row, printed like the napkins in the stack photo: charcoal paper, light drawings, a fine embossed texture, a small gap between napkins */
+  .sw-row.sw-seam { gap: 10px; }
+  .sw-seam .sw-t { box-shadow: 0 10px 20px -14px rgba(0,0,0,.55); }
+  .sw-seam img { filter: invert(1) contrast(.56) brightness(1.18); }
+  .sw-seam .sw-t::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: repeating-linear-gradient(135deg, rgba(255,255,255,.045) 0 1px, transparent 1px 3px), repeating-linear-gradient(45deg, rgba(0,0,0,.08) 0 1px, transparent 1px 5px); }
+  .sw-seam .sw-t::after { content: ""; position: absolute; inset: 7%; z-index: 1; pointer-events: none; border: 1px dashed rgba(255,255,255,.13); }
+  .sw-seam figcaption { z-index: 2; }
   .sw-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; gap: clamp(14px, 2.2vw, 32px); padding: clamp(18px, 2.6vw, 38px); background: #fff; border: 1px solid #111; color: var(--text); text-decoration: none; }
   .sw-row .sw-card img { height: 100%; object-fit: contain; }
   .sw-card:hover img { transform: scale(1.03); }
@@ -59,7 +66,7 @@
   .sw-po figcaption, .sw-mini figcaption { font-size: 11.5px; line-height: 1.25; padding: 4px 6px 5px; }
   .sw-t:hover img, .sw-t:hover video, .sw-t:hover canvas { transform: scale(1.03); }
   .sw-t:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
-  @media (max-width: 760px) { .sw-row { flex-direction: column; gap: 10px; margin-top: 10px; } .sw-row .sw-t { flex: none; } .sw-seam, .sw-frame { flex-direction: row; } .sw-seam { gap: 0; } .sw-frame { gap: 10px; margin: 32px var(--pad) 26px; padding: 0; } .sw-seam .sw-t, .sw-frame .sw-t { flex: var(--a) 1 0; } .sw-small { max-width: 62%; margin-top: 32px; } .sw-tri { padding: 64px var(--pad); } .sw-trip { width: auto; gap: 6px; margin-bottom: 32px; } .sw-minis { display: flex; justify-content: center; gap: 14px; margin-top: 36px; } .sw-minis .sw-mini { position: relative; left: auto; right: auto; top: auto; width: 72px; animation: none; } .sw-top { grid-template-columns: 1fr; gap: 10px; } .sw-row .sw-card { aspect-ratio: auto; } .sw-hexflip { height: 170vh; margin-top: 24px; } }
+  @media (max-width: 760px) { .sw-row { flex-direction: column; gap: 10px; margin-top: 10px; } .sw-row .sw-t { flex: none; } .sw-seam, .sw-frame { flex-direction: row; } .sw-row.sw-seam { gap: 4px; } .sw-frame { gap: 10px; margin: 32px var(--pad) 26px; padding: 0; } .sw-seam .sw-t, .sw-frame .sw-t { flex: var(--a) 1 0; } .sw-small { max-width: 62%; margin-top: 32px; } .sw-tri { padding: 64px var(--pad); } .sw-trip { width: auto; gap: 6px; margin-bottom: 32px; } .sw-minis { display: flex; justify-content: center; gap: 14px; margin-top: 36px; } .sw-minis .sw-mini { position: relative; left: auto; right: auto; top: auto; width: 72px; animation: none; } .sw-top { grid-template-columns: 1fr; gap: 10px; } .sw-row .sw-card { aspect-ratio: auto; } .sw-hexflip { height: 170vh; margin-top: 24px; } }
   @media (prefers-reduced-motion: reduce) { .sw-t *, .sw-t figcaption { transition: none !important; } .sw-minis .sw-mini { animation: none; } }
 </style>
 </head>
