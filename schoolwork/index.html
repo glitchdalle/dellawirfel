@@ -46,6 +46,7 @@
   .sw-hx-n span { color: var(--text); }
   @media (prefers-reduced-motion: reduce) { .sw-hx-l, .sw-hx-l.on { transition: none; } }
   .sw-seam .sw-t:hover img { transform: none; }
+  .sw-seam img { filter: invert(1); }   /* the rainwalk napkin row, shown in negative */
   .sw-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; gap: clamp(14px, 2.2vw, 32px); padding: clamp(18px, 2.6vw, 38px); background: #fff; border: 1px solid #111; color: var(--text); text-decoration: none; }
   .sw-row .sw-card img { height: 100%; object-fit: contain; }
   .sw-card:hover img { transform: scale(1.03); }
