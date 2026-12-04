@@ -35,13 +35,12 @@
   .sw-frame .sw-t { border: 1px solid #111; background: #fff; box-shadow: 0 14px 30px -18px rgba(0,0,0,.45); }
   .sw-frame .sw-t video { object-fit: cover; }
   .sw-small { max-width: 340px; margin: 56px auto 0; padding: 0; }
-  /* hex night: the four posters stacked in one square that stays put while you scroll; each step of the scroll flips to the next poster */
+  /* hex night: the four posters stacked in one square that stays put while you scroll; each step of the scroll melts it into the next poster */
   .sw-hexflip { position: relative; height: 190vh; margin: 40px 0 0; }
   .sw-hx-stick { position: sticky; top: calc(50vh - min(170px, 35vw) - 20px); width: min(340px, 70vw); margin: 0 auto; }
-  .sw-hx-card { position: relative; aspect-ratio: 1; perspective: 1400px; }
-  .sw-hx-l { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; transform: rotateY(90deg); opacity: 0; transition: transform .5s var(--ease), opacity .25s; box-shadow: 0 18px 34px -22px rgba(0,0,0,.5); }
-  .sw-hx-l.past { transform: rotateY(-90deg); }
-  .sw-hx-l.on { transform: none; opacity: 1; transition: transform .5s var(--ease) .12s, opacity .2s .12s; }
+  .sw-hx-card { position: relative; aspect-ratio: 1; box-shadow: 0 18px 34px -22px rgba(0,0,0,.5); }
+  .sw-hx-l { position: absolute; inset: 0; overflow: hidden; opacity: 0; filter: blur(6px) saturate(.6); transform: scale(1.025); transition: opacity .32s ease, filter .32s ease, transform .32s ease; }
+  .sw-hx-l.on { opacity: 1; filter: none; transform: none; }
   .sw-hx-l img { position: absolute; width: 200%; max-width: none; height: auto; }
   .sw-hx-n { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
   .sw-hx-n span { color: var(--text); }
@@ -137,7 +136,7 @@
       const k = Math.min(ls.length - 1, Math.floor(p * ls.length));
       if (k === cur) return;
       cur = k; n.textContent = k + 1;
-      ls.forEach((l, i) => { l.classList.toggle("on", i === k); l.classList.toggle("past", i < k); });
+      ls.forEach((l, i) => l.classList.toggle("on", i === k));
     };
     addEventListener("scroll", () => { if (!ask) { ask = true; requestAnimationFrame(flip); } }, { passive: true });
     flip();
