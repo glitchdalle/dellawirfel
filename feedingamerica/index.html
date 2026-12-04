@@ -20,7 +20,20 @@
   .addr svg { width: 12px; height: 12px; }
   .win iframe { display: block; width: 100%; height: clamp(520px, 80vh, 880px); border: 0; }
   .full { display: inline-block; margin-top: 14px; font-size: 14px; }
+  /* desktop / phone switch above the window */
+  .views { max-width: 1180px; margin: 0 auto 14px; display: flex; justify-content: center; gap: 8px; }
+  .views button { font: inherit; font-size: 14px; color: #111; background: #fff; border: 1.5px solid #111; border-radius: 999px; padding: 8px 18px; cursor: pointer; transition: background .25s, color .25s; }
+  .views button[aria-pressed="true"] { background: #111; color: #fff; }
+  .views button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  /* the phone: drawn in the same black line as the safari window */
+  .phone { display: none; width: 418px; max-width: 100%; height: min(860px, 82vh); margin: 0 auto; background: #fff; border: 1.5px solid #111; border-radius: 52px; padding: 14px; flex-direction: column; }
+  .phone .notch { flex: none; width: 112px; height: 24px; margin: -14px auto 8px; border: 1.5px solid #111; border-top: 0; border-radius: 0 0 16px 16px; }
+  .phone .bar { flex: none; width: 120px; height: 5px; margin: 10px auto 0; border-radius: 3px; border: 1.5px solid #111; }
+  .phone iframe { flex: 1; width: 100%; border: 0; border-radius: 34px; }
+  .show-phone .win { display: none; }
+  .show-phone .phone { display: flex; }
   @media (max-width: 760px) {
+    .views { display: none; }
     .win-bar { gap: 10px; height: 44px; padding: 0 10px; }
     .win-bar .icons.nav, .win-bar .icons.end { display: none; }
     .win-bar { grid-template-columns: auto 1fr; }
@@ -50,10 +63,11 @@
     </section>
     <section class="grid12">
       <p class="c1-3 label">try it</p>
-      <p class="c4-9 reveal">scroll and tap inside the window. the timeline, the pull-downs, the approach tabs, the menu and the tap me button all work. a student concept, not affiliated with feeding america.<br><a class="full" href="prototype.html">open it full screen &nearr;</a></p>
+      <p class="c4-9 reveal">scroll and tap inside the window. the timeline, the pull-downs, the approach tabs, the menu and the tap me button all work. switch to phone to see the mobile layout. a student concept, not affiliated with feeding america.<br><a class="full" href="prototype.html">open it full screen &nearr;</a></p>
     </section>
 
     <div class="win-wrap reveal">
+      <div class="views" role="group" aria-label="view the prototype as"><button type="button" aria-pressed="true" data-v="desktop">desktop</button><button type="button" aria-pressed="false" data-v="phone">phone</button></div>
       <div class="win">
         <div class="win-bar" aria-hidden="true">
           <div class="lights"><i></i><i></i><i></i></div>
@@ -71,6 +85,7 @@
         </div>
         <iframe src="prototype.html" title="feeding america web redesign prototype" loading="lazy"></iframe>
       </div>
+      <div class="phone"><div class="notch"></div><iframe data-src="prototype.html" title="feeding america web redesign prototype, phone size"></iframe><div class="bar"></div></div>
     </div>
 
     <section class="grid12" style="padding-top:64px">
@@ -86,5 +101,17 @@
   </footer>
 
   <script src="../main.js?v=8"></script>
+  <script>
+  // desktop / phone switch: the phone loads its copy of the prototype the first time it is shown
+  (function () {
+    const wrap = document.querySelector(".win-wrap"), btns = [...document.querySelectorAll(".views button")], ph = document.querySelector(".phone iframe");
+    btns.forEach(b => b.addEventListener("click", () => {
+      const phone = b.dataset.v === "phone";
+      btns.forEach(x => x.setAttribute("aria-pressed", x === b));
+      if (phone && !ph.src) ph.src = ph.dataset.src;
+      wrap.classList.toggle("show-phone", phone);
+    }));
+  })();
+  </script>
 </body>
 </html>
