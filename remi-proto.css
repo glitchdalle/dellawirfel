@@ -17,10 +17,11 @@
 .rp { position: fixed; inset: 0; z-index: 1000; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 .rp-backdrop { position: absolute; inset: 0; background: #14110f; opacity: 0; transition: opacity .5s ease; }
 .rp.open .rp-backdrop { opacity: 1; }
-.rp-close { position: absolute; top: 22px; right: 26px; z-index: 5; background: none; border: 0; color: #f3e9de; font: inherit; font-size: 14px;
-  cursor: pointer; opacity: 0; transition: opacity .4s .3s, color .25s; padding: 8px; }
-.rp.open .rp-close { opacity: .8; }
-.rp-close:hover { opacity: 1; color: #ff3b00; }
+/* the way out: a clear cream pill, always in the top corner */
+.rp-close { position: absolute; top: 20px; right: 24px; z-index: 5; background: #f3e9de; border: 0; color: #14110f; font: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; opacity: 0; transition: opacity .4s .3s, background .25s, color .25s; padding: 10px 18px; border-radius: 999px; box-shadow: 0 8px 22px -10px rgba(0,0,0,.7); }
+.rp.open .rp-close { opacity: 1; }
+.rp-close:hover, .rp-close:focus-visible { background: #ff3b00; color: #fff; }
 
 /* phone */
 .rp-phone { position: absolute; left: 0; top: 0; border-radius: var(--rp-r, 54px); background: #0b0a09; box-shadow: 0 0 0 1.5px #3a3531, 0 40px 120px rgba(0,0,0,.55);
@@ -194,6 +195,6 @@
   transition: opacity .4s, transform .4s; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .rp-chip.on { opacity: 1; transform: translate(-50%, 0); }
 .rp.small .rp-side { display: none; }
-.rp.small .rp-close { top: 10px; right: 10px; padding: 7px 11px; border-radius: 16px; background: rgba(20,17,15,.6); font-size: 12px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.rp.small .rp-close { top: max(12px, env(safe-area-inset-top)); right: 12px; padding: 9px 14px; font-size: 13px; }
 .rp:not(.small) .rp-chip { display: none; }
 .rp.small .rp-phone { box-shadow: none; background: transparent; }

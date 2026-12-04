@@ -196,7 +196,17 @@
     .chain li:nth-child(2) { margin-left: 18px; }
     .chain li:nth-child(3) { margin-left: 36px; }
     .tl .when { font-size: 24px; }
+    /* phone: keep the timeline and its notes inside the screen */
+    .tl button:nth-of-type(1), .tl .when:nth-of-type(1) { left: 16% !important; }
+    .tl button:nth-of-type(3), .tl .when:nth-of-type(3) { left: 84% !important; }
+    .tl .box { left: 50% !important; width: 100%; text-align: center; }
+    .support .art { width: min(100%, 260px) !important; }
+    .exit { font-size: 13px; padding: 9px 14px; left: 12px; bottom: 12px; }
   }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  /* the full-screen back button tucks away while you scroll down and comes back when you scroll up */
+  .exit { transition: background .25s, transform .35s var(--ease), opacity .35s; }
+  .exit.away { transform: translateY(calc(100% + 24px)); opacity: 0; }
   /* colour blocks paint themselves in, from their own side, as you scroll to them (and back out as you scroll up) */
   .wipe { position: relative; overflow: hidden; transform: translateX(calc((1 - var(--p, 1)) * var(--dir, -1) * 28px)); will-change: transform; }
   .wipe::after { content: ""; position: absolute; inset: -1px; background: var(--paper); z-index: 3; pointer-events: none; transform-origin: var(--from, right); transform: scaleX(calc(1 - var(--p, 1))); }
@@ -518,7 +528,7 @@
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const blocks = [...document.querySelectorAll(".tag, .green-panel, .orange-panel, .likely h3, .lead-panel, .ratings")];
     blocks.forEach(b => { b.classList.remove("reveal"); b.classList.add("wipe"); });
-    const side = () => blocks.forEach(b => { const r = b.getBoundingClientRect(); b.dataset.from = (r.left + r.right) / 2 > innerWidth / 2 ? "r" : "l"; });
+    const side = () => blocks.forEach(b => { b.dataset.from = b.matches(".right, .lead-panel, .ratings") ? "r" : "l"; });
     let ticking = false;
     const paint = () => {
       ticking = false;
@@ -535,6 +545,16 @@
     side(); paint();
     addEventListener("scroll", ask, { passive: true });
     addEventListener("resize", () => { side(); ask(); });
+  }
+
+  // full screen: hide the back button while scrolling down, bring it back on the way up
+  const exit = document.querySelector(".exit");
+  if (exit && !document.documentElement.classList.contains("framed")) {
+    let lastY = scrollY;
+    addEventListener("scroll", () => {
+      const y = scrollY;
+      if (Math.abs(y - lastY) > 6) { exit.classList.toggle("away", y > lastY && y > 200); lastY = y; }
+    }, { passive: true });
   }
 
   // gentle reveal on scroll
