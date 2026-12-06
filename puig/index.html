@@ -24,7 +24,7 @@
 
 
   <style>
-    .pg-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 0 var(--pad); margin-top: 40px; }
+    .pg-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0 var(--pad); margin-top: 40px; }
     .pg-card { display: block; color: inherit; text-decoration: none; border-top: 1px solid var(--text); padding-top: 14px; }
     .pg-card .ph { aspect-ratio: 16 / 10; background: #f3e9de; border-radius: 4px; margin-bottom: 18px; overflow: hidden; }
     .pg-card .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -38,6 +38,10 @@
     .pg-three div { border-top: 1px solid var(--text); padding-top: 14px; }
     .pg-three h3 { font-size: 13px; font-weight: 400; color: var(--accent); margin: 0 0 14px; }
     .pg-three p { font-size: 15px; line-height: 1.5; margin: 0 0 .8em; }
+    .pg-more > *, .pg-shots > *, .pg-cards > * { min-width: 0; }
+    .pg-more img, .pg-shots img { height: auto; }
+    .pg-more.in img, .pg-shots.in img, .pg-pack.in img { transform: none; }
+    .pg-pack.in:hover img { transform: translateY(-6px); }
     .pg-shots { display: grid; gap: 16px; padding: 0 var(--pad); margin-top: 32px; align-items: start; }
     .pg-shots figure { margin: 0; }
     .pg-shots img { width: 100%; display: block; border-radius: 4px; }
@@ -46,7 +50,6 @@
     .pg-card:hover .ph img.lid { transform: scale(2.2); }
     .pg-bc { max-width: 760px; aspect-ratio: 1845 / 543; overflow: hidden; border-radius: 4px; }
     .pg-more .pg-bc img { width: 130.08%; max-width: none; margin: -27.53% 0 0 -14.58%; display: block; }
-    .pg-more.minis { gap: 14px; }
     .pg-more.sale { max-width: 900px; }
     .pg-more.minis img { box-shadow: 0 1px 6px rgba(0,0,0,.12); border-radius: 2px; }
     #cadence .pg-shots { max-width: 760px; }
@@ -64,15 +67,15 @@
     .todo { display: inline; background: #fff4c2; color: #6b5a00; font-size: .9em; padding: 1px 6px; border-radius: 3px; border: 1px dashed #c9a800; }
     @media (max-width: 760px) {
       .pg-cards, .pg-three { grid-template-columns: 1fr; gap: 32px; }
-      .pg-shots { gap: 8px; }
+      .pg-shots { gap: 12px; }
       .pg-shots.wide { row-gap: 28px; }
-      .pg-more { grid-template-columns: 1fr 1fr !important; gap: 8px; }
-      .pg-more.one, .pg-more.pair { grid-template-columns: 1fr !important; gap: 20px; }
-      .pg-more.minis { grid-template-columns: repeat(3, 1fr) !important; }
-      .pg-more.sale { grid-template-columns: 1fr 1fr !important; }
+      .pg-more { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
+      .pg-more.one, .pg-more.pair { grid-template-columns: minmax(0, 1fr) !important; gap: 24px; }
+      .pg-more.minis { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .pg-more.sale { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
       .pg-pack { grid-template-columns: 1fr; gap: 16px; }
-      .pg-shots.wide { grid-template-columns: 1fr !important; }
-      #popup .pg-shots { grid-template-columns: 1fr 1fr !important; }
+      .pg-shots.wide { grid-template-columns: minmax(0, 1fr) !important; }
+      #popup .pg-shots { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     }
   </style>  <main>
     <h1 class="page-title reveal">hi, puig.</h1>
@@ -90,7 +93,7 @@
       <div class="grid12"><p class="c1-3 label">01 &middot; in person <span class="pg-when">april 23</span></p></div>
       <p class="ap-big reveal">a street-side pop-up in <em>DUMBO, brooklyn.</em></p>
       <div class="pg-three reveal"><div><h3>what I owned</h3><p>I independently coordinated and executed it, start to finish.</p></div><div><h3>what I did</h3><p>I set it up on the street in DUMBO, past large crowds of people walking by.</p><p>I had an esthetician come out and do mini-facials using magic molecule and the microbiome-balancing spray.</p><p>I designed the pop-up flyers.</p></div><div><h3>what customers experienced</h3><p>people walking by saw pink silk draped around the stands, with bowls of eye masks as a free gift that had our information on them.</p><p>they could stop for a mini-facial right there on the street.</p></div></div>
-      <div class="pg-shots reveal" style="grid-template-columns:1.386fr 1.355fr 0.772fr 0.772fr"><figure><img src="../IMG_7564.PNG" alt="the pop-up flyer framed on a stand beside a gold table" loading="lazy"><figcaption>my flyer, framed at the stand</figcaption></figure><figure><img src="../IMG_7565.PNG" alt="silk draped over a screen beside the facial chair, with a joanna vargas robe" loading="lazy"><figcaption>the facial chair and the silk</figcaption></figure><figure><img src="../images/puig-dumbo-1.jpg" alt="pop-up flyer: mini skin treatments today" loading="lazy"><figcaption>the flyer I designed</figcaption></figure><figure><img src="../images/puig-dumbo-2.jpg" alt="pop-up flyer: add us on socials, with a QR code" loading="lazy"><figcaption>and its follow-up</figcaption></figure></div>
+      <div class="pg-shots reveal" style="grid-template-columns:minmax(0, 1.386fr) minmax(0, 1.355fr) minmax(0, 0.772fr) minmax(0, 0.772fr)"><figure><img src="../IMG_7564.PNG" alt="the pop-up flyer framed on a stand beside a gold table" loading="lazy"><figcaption>my flyer, framed at the stand</figcaption></figure><figure><img src="../IMG_7565.PNG" alt="silk draped over a screen beside the facial chair, with a joanna vargas robe" loading="lazy"><figcaption>the facial chair and the silk</figcaption></figure><figure><img src="../images/puig-dumbo-1.jpg" alt="pop-up flyer: mini skin treatments today" loading="lazy"><figcaption>the flyer I designed</figcaption></figure><figure><img src="../images/puig-dumbo-2.jpg" alt="pop-up flyer: add us on socials, with a QR code" loading="lazy"><figcaption>and its follow-up</figcaption></figure></div>
     </section>
     <section id="cadence">
       <div class="grid12"><p class="c1-3 label">02 &middot; brand partnership <span class="pg-when">december</span></p></div>
@@ -103,14 +106,14 @@
       <p class="ap-big reveal">joanna vargas, <em>on screen and in print.</em></p>
       <div class="grid12" style="margin-top:32px"><div class="c4-9"><p class="reveal">design work for joanna vargas, the new york skincare and spa brand, made alongside my role as content strategist there. I was trying to enter the mindset of a 90&rsquo;s top spa, with iconic colors and visuals.</p><p class="reveal" style="margin-top:1em">during my time as content strategist, we reached 1.26M monthly views, and I created several videos with views in the hundred thousands.</p></div></div>
       <p class="pg-sub">spa girl digest</p>
-      <div class="pg-more reveal " style="grid-template-columns:repeat(5, 1fr)"><figure style="margin:0"><img width="816" height="1112" src="../images/web/spagirldigest_titlepic.jpg" alt="spa girl digest title story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1150" src="../images/1.png" alt="spa girl digest story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1144" src="../images/web/3.jpg" alt="the glass skin facial story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1144" src="../images/web/4.jpg" alt="ins + outs story" loading="lazy"></figure><figure style="margin:0"><img width="816" height="1112" src="../images/web/spagirldigest.jpg" alt="ins + outs story" loading="lazy"></figure></div>
+      <div class="pg-more reveal " style="grid-template-columns:repeat(5, minmax(0, 1fr))"><figure style="margin:0"><img width="816" height="1112" src="../images/web/spagirldigest_titlepic.jpg" alt="spa girl digest title story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1150" src="../images/1.png" alt="spa girl digest story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1144" src="../images/web/3.jpg" alt="the glass skin facial story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1144" src="../images/web/4.jpg" alt="ins + outs story" loading="lazy"></figure><figure style="margin:0"><img width="816" height="1112" src="../images/web/spagirldigest.jpg" alt="ins + outs story" loading="lazy"></figure></div>
       <div class="grid12" style="margin-top:16px"><p class="c4-9 pg-cap reveal">the piece I&rsquo;m proudest of: a short series I created to publish as a weekly mini-magazine across all socials. I believe it did a great job of connecting with our audience, old and new, in a way that may have been lacking beforehand.</p></div>
       <p class="pg-sub">invitation &amp; business card</p>
       <div class="pg-more reveal pair" style="grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:40px;align-items:center"><figure style="margin:0"><img width="2000" height="1556" src="../images/YoureInvited_LIGHTER.JVNYC.jpg" alt="invitation to the launch of joanna&rsquo;s exosome facelift facial" loading="lazy"><figcaption>private party invitation for the launch of joanna&rsquo;s exosome facelift facial</figcaption></figure><figure style="margin:0"><div class="pg-bc"><img width="2400" height="1553" src="../images/web/businesscard.jpg" alt="joanna vargas business card, front and back" loading="lazy"></div><figcaption>business card, front and back</figcaption></figure></div>
       <p class="pg-sub">email newsletters</p>
       <div class="pg-more reveal minis" style="grid-template-columns:repeat(3, minmax(0, 170px))"><figure style="margin:0"><img width="614" height="3674" src="../images/web/compressed5.png" alt="joanna vargas add-ons email newsletter" loading="lazy"></figure><figure style="margin:0"><img width="613" height="3657" src="../images/web/ivtherapy-07.png" alt="IV therapy email newsletter" loading="lazy"></figure><figure style="margin:0"><img width="613" height="3657" src="../images/web/newMedical-08.png" alt="medical treatments email newsletter" loading="lazy"></figure></div>
       <p class="pg-sub">new year sale: flyers and instagram stories</p>
-      <div class="pg-more reveal sale" style="grid-template-columns:0.773fr 0.773fr 0.5625fr 0.5625fr"><figure style="margin:0"><img width="1391" height="1800" src="../images/jv-newyear-sneakpeek-flyer.jpg" alt="early access sneak peek flyer" loading="lazy"></figure><figure style="margin:0"><img width="1391" height="1800" src="../images/jv-newyear-allpacks-flyer.jpg" alt="all packs 25% off flyer" loading="lazy"></figure><figure style="margin:0"><img width="1125" height="2000" src="../images/jv-newyear-sneakpeek-story.jpg" alt="early access sneak peek instagram story" loading="lazy"></figure><figure style="margin:0"><img width="1125" height="2000" src="../images/jv-newyear-allpacks-story.jpg" alt="all packs 25% off instagram story" loading="lazy"></figure></div>
+      <div class="pg-more reveal sale" style="grid-template-columns:minmax(0, 0.773fr) minmax(0, 0.773fr) minmax(0, 0.5625fr) minmax(0, 0.5625fr)"><figure style="margin:0"><img width="1391" height="1800" src="../images/jv-newyear-sneakpeek-flyer.jpg" alt="early access sneak peek flyer" loading="lazy"></figure><figure style="margin:0"><img width="1391" height="1800" src="../images/jv-newyear-allpacks-flyer.jpg" alt="all packs 25% off flyer" loading="lazy"></figure><figure style="margin:0"><img width="1125" height="2000" src="../images/jv-newyear-sneakpeek-story.jpg" alt="early access sneak peek instagram story" loading="lazy"></figure><figure style="margin:0"><img width="1125" height="2000" src="../images/jv-newyear-allpacks-story.jpg" alt="all packs 25% off instagram story" loading="lazy"></figure></div>
       <div class="grid12" style="margin-top:28px"><p class="c4-9 reveal"><a href="../projects/joanna-vargas-brand.html">see the full joanna vargas page &rarr;</a></p></div>
     </section>
 
