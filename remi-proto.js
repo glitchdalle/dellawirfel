@@ -152,7 +152,7 @@
     </section>
 
     <section class="rp-s rp-s9" data-i="8">
-      <div class="rp-road">${bg("road-bg.jpg")}</div>
+      <div class="rp-road"></div>
       <div class="rp-veil"></div>
       <div class="rp-abs rp-better rp-fade">that’s better.</div>
       <div class="rp-abs rp-btn rp-cont rp-tap rp-fade rp-go-home" role="button">continue</div>
@@ -306,7 +306,7 @@
     later(() => { if (!scr._touched && idx === 5) go(6); }, 3400);
   }
 
-  // signature motion: the snowy confirm thaws into the autumn road, which then settles to the bottom of the success screen
+  // signature motion: the snowy confirm fades into the quiet, pale success screen
   let sigBusy = false;
   function snowToAutumn() {
     if (sigBusy) return; sigBusy = true;
@@ -314,18 +314,16 @@
     conf.classList.add("leaving");                                   // headline + buttons lift away (350ms)
     setTimeout(() => {
       clearTimers(); hist.push(7); idx = 8; done._sig = true;
-      road.style.transition = "none"; road.style.height = "1299px"; road.style.opacity = "0";
+      road.style.transition = "none"; road.style.opacity = "0";
       veil.style.transition = "none"; veil.style.opacity = "0";
       done.classList.add("on");                                        // success sits above confirm, which stays put underneath
       app.classList.add("light");
       rp.querySelector(".rp-sn").textContent = "09 / 09"; rp.querySelector(".rp-st").textContent = STEPS[8].t; hint(STEPS[8].hint);
       rp.querySelectorAll(".rp-steps li").forEach((li, j) => li.classList.toggle("on", j === 8));
       void road.offsetWidth;
-      road.style.transition = "opacity .8s ease"; road.style.opacity = "1";     // crossfade: snow -> autumn (800ms)
+      road.style.transition = "opacity .8s ease"; road.style.opacity = "1";     // crossfade: snow -> the pale field (800ms)
       setTimeout(() => { conf.classList.remove("on", "shown", "leaving"); }, 2600);
-      setTimeout(() => {                                                // the road gently zooms out and settles to the bottom
-        road.style.transition = "height 1.6s cubic-bezier(.45,0,.2,1)"; road.style.height = "560px";
-        veil.style.transition = "opacity 1.3s ease .15s"; veil.style.opacity = "1";
+      setTimeout(() => {
         later(() => done.classList.add("shown"), 250);                  // "that's better." then continue fade in
       }, 1000);
       setTimeout(() => { done._sig = false; sigBusy = false; }, 2700);

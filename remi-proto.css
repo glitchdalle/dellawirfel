@@ -73,7 +73,7 @@
 .rp-kb-b { animation: rpAmB 18s ease-in-out infinite; animation-delay: -6s; }
 .rp-kb-c { animation: rpAmC 14s ease-in-out infinite; animation-delay: -3s; }
 .rp-am-confirm { animation: rpAmB 16s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .rp-amb-zoom, .rp-amb-drift, .rp-kb-a, .rp-kb-b, .rp-kb-c, .rp-am-confirm, .rp-s9.shown .rp-road .rp-bg { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .rp-amb-zoom, .rp-amb-drift, .rp-kb-a, .rp-kb-b, .rp-kb-c, .rp-am-confirm { animation: none !important; } }
 
 /* 01 name */
 .rp-name-in { left: 97px; top: 808px; width: 428px; height: 52px; border-radius: 12px; background: rgba(255,255,255,.17); display: flex; align-items: center; }
@@ -158,13 +158,12 @@
 .rp-conf-b { left: 0; right: 0; top: 1093px; text-align: center; color: #fff; line-height: 25px; }
 
 /* 09 success */
-.rp-road { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; overflow: hidden; opacity: 0; transition: opacity 1.3s ease;
-  -webkit-mask-image: linear-gradient(transparent 0, #000 240px); mask-image: linear-gradient(transparent 0, #000 240px); }
-.rp-road .rp-bg { inset: -20px; }
-.rp-veil { position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(#f3e9de 0, #f3e9de 739px, rgba(243,233,222,.6) 900px, rgba(243,233,222,0) 1159px); }
+.rp-s9 { background: #f4eade; }
+/* the quiet success screen: a pale field with a soft dark fade at the bottom, no photo */
+.rp-road { position: absolute; inset: 0; opacity: 0; transition: opacity 1.3s ease;
+  background: linear-gradient(#f4eade 0, #f4eade 1090px, #d1c8bf 1141px, #a09991 1205px, #6f6a66 1299px); }
+.rp-veil { display: none; }
 .rp-s9.shown .rp-road { opacity: 1; }
-.rp-s9.shown .rp-road .rp-bg { animation: rpOut 1.5s ease-out forwards, rpAmC 18s 1.5s ease-in-out infinite; }
 .rp-s8.leaving .rp-fade { opacity: 0 !important; transform: translateY(-6px) !important; transition: opacity .35s ease, transform .35s ease !important; transition-delay: 0s !important; }
 .rp-better { left: 0; right: 0; top: 450px; text-align: center; font-size: 31px; font-weight: 300; color: #1a1a1a; }
 .rp-s9 .rp-better { transition-delay: 1.1s !important; }
