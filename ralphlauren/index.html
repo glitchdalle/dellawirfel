@@ -58,6 +58,15 @@
     .rl-rest figure { margin: 0; }
     .rl-rest img { border-radius: 12px; }
     .rl-rest figcaption { font-size: 13px; color: var(--muted); }
+    .rl-bas { padding: 0 var(--pad); margin-top: 24px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 44px; }
+    .rl-ba { grid-column: span 6; margin: 0; }
+    .rl-ba-pair { max-width: 500px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; }
+    .rl-ba-pair img { width: 100%; aspect-ratio: 600 / 1299; object-fit: cover; display: block; border-radius: 16px; border: 1px solid #e6e3df; }
+    .rl-ba-pair div:first-child img { opacity: .78; }
+    .rl-ba-pair span { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .rl-ba-pair div:last-child span { color: var(--text); }
+    .rl-ba-pair i { font-style: normal; color: var(--accent); }
+    .rl-ba figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; max-width: 46ch; }
     .rl-tech { list-style: none; }
     .rl-tech li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--gap); border-top: 1px solid #ddd; padding: 10px 0 12px; font-size: 15px; }
     .rl-tech li span:first-child { color: var(--muted); }
@@ -74,6 +83,9 @@
       .rl-cap .rl-rail figure { flex: 0 0 44%; }
       .rl-rail img { border-radius: 16px; }
       .rl-tech li { grid-template-columns: 1fr; gap: 2px; }
+      .rl-ba { grid-column: 1 / -1; }
+      .rl-ba-pair { gap: 10px; }
+      .rl-ba-pair img { border-radius: 10px; }
       .rl-311 { grid-template-columns: 1fr; }
       .rl-links a { padding: 8px 0; }
       .rl-links a.rl-try { padding: 11px 18px; }
@@ -105,6 +117,8 @@
         <p class="reveal" style="margin-top:1em;color:var(--muted)">the prototype is a working click-through of the designed flow. the AI photo sorting itself is a proposed feature, not a built one.</p>
         <p class="rl-links reveal"><a class="rl-try" href="../projects/remi.html#prototype" data-rp-launch>try the prototype &rarr;</a><a href="../projects/remi.html">the full remi page</a></p>
       </div></div>
+      <div class="grid12" style="margin-top:56px"><p class="c1-3 label">what changed</p><p class="c4-9 reveal">two screens from my earlier drafts next to where they ended up.</p></div>
+      <div class="rl-bas reveal"><figure class="rl-ba"><div class="rl-ba-pair"><div><img width="540" height="1168" src="../images/remi-before-permission.jpg" alt="remi permission screen, earlier version" loading="lazy"><span>before</span></div><i aria-hidden="true">&rarr;</i><div><img width="600" height="1299" src="../02-permission.jpg" alt="remi permission screen, final version" loading="lazy"><span>after</span></div></div><figcaption>photo access: the note that your photos never leave your device moved up from the bottom to sit right beside the button, and the photo behind it comes through.</figcaption></figure><figure class="rl-ba"><div class="rl-ba-pair"><div><img width="307" height="665" src="../images/remi-before-confirm.jpg" alt="remi confirm screen, earlier version" loading="lazy"><span>before</span></div><i aria-hidden="true">&rarr;</i><div><img width="600" height="1299" src="../08-confirm.jpg" alt="remi confirm screen, final version" loading="lazy"><span>after</span></div></div><figcaption>confirm: the screen now asks &ldquo;ready to clean up, claire?&rdquo; and &ldquo;confirm deletion&rdquo; became &ldquo;clean my library.&rdquo; the note about restoring from recently deleted stayed.</figcaption></figure></div>
     </section>
 
     <section class="grid12">
