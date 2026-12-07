@@ -127,7 +127,7 @@
       const LOGO = { "rainwalk-raindrop-martini.mp4": 5.873, "rainwalk-dark-n-stormy.mp4": 6.94, "rainwalk-steeped-in-rain.mp4": 6.273 };
       const fv = [...document.querySelectorAll("video.apv-ad")];
       if (fv.length) {
-        const at = v => LOGO[v.getAttribute("src").split("/").pop()] || 0;
+        const at = v => LOGO[v.getAttribute("src").split("/").pop().split("#")[0]] || 0;
         const T = Math.max(...fv.map(at));
         let timers = [], on = false, loaded = null;
         fv.forEach(v => { v.loop = false; v.pause(); });
@@ -174,7 +174,7 @@
       <div class="grid12"><p class="c1-3 label">02 &middot; motion</p></div>
       <p class="ap-big reveal">everything moving here was made in <em>after effects.</em></p>
       <p class="ap-team reveal">with some frame-by-frame drawn in procreate on my ipad.</p>
-      <div class="pg-more reveal one" style="grid-template-columns:minmax(0, 1fr)"><figure style="margin:0"><a class="ap-vlink" href="../projects/timeless.html"><video class="apv apv-best" src="../images/itsfinallyover_under25mb.mp4#t=28" data-from="28" data-to="56" muted playsinline preload="metadata" style="aspect-ratio:16 / 9"></video></a><figcaption><span class='tag'>FIT schoolwork</span>timeless: a hand-drawn stage background, animated frame by frame. see the whole thing &rarr;</figcaption></figure></div>
+      <div class="pg-more reveal one" style="grid-template-columns:minmax(0, 1fr)"><figure style="margin:0"><a class="ap-vlink" href="../projects/timeless.html"><video class="apv apv-best" src="../images/itsfinallyover_under25mb.mp4#t=23" data-from="23" data-to="41.5" muted playsinline preload="metadata" style="aspect-ratio:16 / 9"></video></a><figcaption><span class='tag'>FIT schoolwork</span>timeless: a hand-drawn stage background, animated frame by frame. see the whole thing &rarr;</figcaption></figure></div>
       <div class="grid12" style="margin-top:20px"><p class="c4-9 pg-cap reveal">for timeless, I wanted to make something that wowed. I drew all of it by hand and then animated it in after effects. the longest parts were the by-hand, frame-by-frame animations. <a href="../projects/timeless.html">see timeless &rarr;</a></p></div>
       <p class="pg-sub">rainwalk: three drink ads <span class="tag" style="margin-left:6px">FIT schoolwork</span></p>
       <div class='pg-more reveal ads'><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-raindrop-martini.mp4" muted loop playsinline preload="none" style="aspect-ratio:9 / 16"></video><figcaption>raindrop martini</figcaption></figure><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-dark-n-stormy.mp4" muted loop playsinline preload="none" style="aspect-ratio:9 / 16"></video><figcaption>dark n&rsquo; stormy</figcaption></figure><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-steeped-in-rain.mp4" muted loop playsinline preload="none" style="aspect-ratio:9 / 16"></video><figcaption>steeped in rain</figcaption></figure></div>
