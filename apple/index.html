@@ -98,6 +98,7 @@
     .pg-sub .tag { font-size: 10px; }
     .pg-more.tiles figure > img { aspect-ratio: 4 / 3; object-fit: contain; background: #f6f4f1; padding: 10px; box-sizing: border-box; }
     .pg-more.proc img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .pg-more.deckrow canvas { width: 100%; aspect-ratio: 1224 / 792; display: block; background: #fff; border: 1px solid #e6e3df; border-radius: 4px; }
     .ap-fa { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 32px; padding: 0 var(--pad); margin-top: 40px; align-items: center; color: inherit; text-decoration: none; }
     .ap-fa img { width: 100%; display: block; border-radius: 4px; }
     .ap-fa b { display: block; font-weight: 300; font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -0.04em; line-height: 1.05; }
@@ -107,9 +108,30 @@
       .pg-more.vids { grid-template-columns: minmax(0, 1fr) !important; }
       .pg-more.ads { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
       .pg-more.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .pg-more.deckrow { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
       .ap-fa { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 16px; }
     }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    // the flock slides, drawn from the presentation pdf when they get close (same as the schoolwork page)
+    document.addEventListener("DOMContentLoaded", () => {
+      const cs = [...document.querySelectorAll("canvas.deck")];
+      if (!cs.length || !window.pdfjsLib) return;
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      let doc = null;
+      const draw = async c => {
+        doc = doc || pdfjsLib.getDocument("../Wirfel_Della.crane.pdf").promise;
+        const pdf = await doc, pg = await pdf.getPage(+c.dataset.page);
+        const w = Math.min(1400, c.clientWidth * (devicePixelRatio || 1));
+        const vp = pg.getViewport({ scale: w / pg.getViewport({ scale: 1 }).width });
+        c.width = vp.width; c.height = vp.height;
+        await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+      };
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target).catch(() => {}); } }), { rootMargin: "400px 0px" });
+      cs.forEach(c => io.observe(c));
+    });
+  </script>
   <script>
     // the motion clips play only while on screen (and load only when they get close)
     document.addEventListener("DOMContentLoaded", () => {
@@ -200,16 +222,19 @@
       <div class="grid12" style="margin-top:28px"><p class="c4-9 reveal"><a href="../schoolwork/">see all my schoolwork &rarr;</a></p></div>
     </section>
 
-    <section id="process">
-      <div class="grid12"><p class="c1-3 label">05 &middot; process</p></div>
-      <p class="ap-big reveal">on my <em>MacBook.</em></p>
-      <p class="ap-team reveal">snapshots of work in progress, on the laptop it all happens on.</p>
-      <div class="pg-more reveal proc" style="grid-template-columns:repeat(4, minmax(0, 1fr))"><figure style="margin:0"><img src="../images/process-youth-aging.jpg" alt="youth and aging posters in progress in adobe illustrator 2024" loading="lazy"><figcaption><span class='tag'>FIT schoolwork</span>youth &amp; aging, in progress in illustrator</figcaption></figure><figure style="margin:0"><img src="../images/process-audball.jpg" alt="the audball identity in progress in adobe illustrator 2023" loading="lazy"><figcaption>audball, in illustrator</figcaption></figure><figure style="margin:0"><img src="../images/process-media-player.jpg" alt="a personal media player web page open in the browser: welcome back, del. playing: futuristic" loading="lazy"><figcaption>a personal media player web page</figcaption></figure><figure style="margin:0"><img src="../images/process-portfolio-site.jpg" alt="the youth / aging page of dellawirfel.com open on a MacBook" loading="lazy"><figcaption>this site, on my MacBook</figcaption></figure></div>
+    <section id="presenting">
+      <div class="grid12"><p class="c1-3 label">05 &middot; presenting the idea</p></div>
+      <p class="ap-big reveal">a crane that folds <em>slide by slide.</em></p>
+      <p class="ap-team reveal">flock, a presentation for my FIT project, made in adobe illustrator. each slide carries the next fold of the paper crane, from the first crease to the finished bird, alongside my sketches and early concepts.</p>
+      <p class="pg-sub">flock: presentation <span class="tag" style="margin-left:6px">FIT schoolwork</span></p>
+      <div class="pg-more reveal deckrow" style="grid-template-columns:repeat(4, minmax(0, 1fr))"><figure style="margin:0"><canvas class="deck" data-page="1" aria-label="flock presentation slide: title"></canvas><figcaption>title</figcaption></figure><figure style="margin:0"><canvas class="deck" data-page="4" aria-label="flock presentation slide: intent"></canvas><figcaption>intent</figcaption></figure><figure style="margin:0"><canvas class="deck" data-page="9" aria-label="flock presentation slide: concrete context"></canvas><figcaption>concrete context</figcaption></figure><figure style="margin:0"><canvas class="deck" data-page="19" aria-label="flock presentation slide: sketches + early concepts"></canvas><figcaption>sketches + early concepts</figcaption></figure></div>
     </section>
 
-    <section>
-      <div class="grid12"><p class="c1-3 label">one more</p></div>
-      <a class="ap-fa reveal" style="margin-top:24px" href="../feedingamerica/"><img src="../images/fa-vanhengel-lg.png" alt="hand-drawn portrait from the feeding america brochure" loading="lazy"><div><span class="pg-when" style="margin:0">web redesign &middot; 2023</span><b>feeding america</b><p>check out one of my very first web designs.</p><span class="go">see it &rarr;</span></div></a>
+    <section id="process">
+      <div class="grid12"><p class="c1-3 label">06 &middot; process</p></div>
+      <p class="ap-big reveal">on my <em>MacBook.</em></p>
+      <p class="ap-team reveal">snapshots of work in progress, on the laptop it all happens on.</p>
+      <div class="pg-more reveal proc" style="grid-template-columns:repeat(4, minmax(0, 1fr))"><figure style="margin:0"><img src="../images/process-youth-aging.jpg" alt="youth and aging posters in progress in adobe illustrator 2024" loading="lazy"><figcaption><span class='tag'>FIT schoolwork</span>youth &amp; aging, in progress in illustrator</figcaption></figure><figure style="margin:0"><img src="../images/process-audball.jpg" alt="the audball identity in progress in adobe illustrator 2023" loading="lazy"><figcaption><span class='tag'>FIT class exercise</span>audball, in illustrator</figcaption></figure><figure style="margin:0"><img src="../images/process-media-player.jpg" alt="a personal media player web page open in the browser: welcome back, del. playing: futuristic" loading="lazy"><figcaption><span class='tag'>FIT class exercise</span>a personal media player web page</figcaption></figure><figure style="margin:0"><img src="../images/process-portfolio-site.jpg" alt="the youth / aging page of dellawirfel.com open on a MacBook" loading="lazy"><figcaption>this site, on my MacBook</figcaption></figure></div>
     </section>
 
     <section class="grid12">
