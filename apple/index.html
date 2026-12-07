@@ -104,6 +104,17 @@
     .pg-more.proc img { aspect-ratio: 4 / 5; object-fit: cover; }
     .ap-files a { margin-right: 14px; white-space: nowrap; }
     .pg-pack.ap-311 { max-width: 1100px; }
+    .ap-print { display: flex; gap: 24px; padding: 0 var(--pad); margin-top: 24px; max-width: 1100px; align-items: flex-start; }
+    .ap-print figure { flex: var(--a) 1 0; min-width: 0; margin: 0; }
+    .ap-print img, .ap-print.in img, .ap-card img { display: block; width: 100%; height: auto; border-radius: 4px; transform: none; }
+    .ap-print figcaption, .ap-card figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .ap-card { padding: 0 var(--pad); margin-top: 32px; max-width: 760px; }
+    .ap-card figure { margin: 0; }
+    .ap-card .pg-bc img { width: 130.08%; max-width: none; margin: -27.53% 0 0 -14.58%; }
+    .pg-pack.ap-ya { max-width: 1100px; }
+    .pg-pack.ap-ya img { border-radius: 4px; }
+    .tag.nolink { margin: 0 0 10px; }
+    #motion .pg-more.one { max-width: 1100px; }
     .ap-rail-wrap { margin-top: 24px; }
     .ap-rail { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--pad) 22px; scroll-padding: 0 var(--pad); scrollbar-width: none; -webkit-overflow-scrolling: touch; outline: none; }
     .ap-rail::-webkit-scrollbar { display: none; }
@@ -132,6 +143,12 @@
       .pg-more.ads { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
       .pg-more.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
       .pg-more.deckrow { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .ap-print { flex-direction: column; gap: 24px; }
+      .ap-print figure { flex: none; width: 100%; }
+      .ap-print figure:nth-child(2) { width: 62%; }
+      .pg-more.sgd { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; scrollbar-width: none; }
+      .pg-more.sgd::-webkit-scrollbar { display: none; }
+      .pg-more.sgd figure { flex: 0 0 44%; scroll-snap-align: start; }
       .ap-rail { gap: 14px; }
       .ap-rail figure { flex-basis: 86%; }
       .pg-more.cutp { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
@@ -204,7 +221,39 @@
         }), { threshold: 0.25 }).observe(fv[0].closest(".ads"));
       }
     });
-  </script>  <main>
+  </script>
+  <style>
+    /* apple page: every block snaps to the site's 12-column grid (same --pad margins and --gap gutters as the header and text) */
+    .ap-lead { color: var(--muted); font-size: 15px; line-height: 1.5; }
+    #apple-grid img[src$="process-youth-aging.jpg"] { clip-path: inset(20%); transform: scale(1.6667); }
+    @media (min-width: 761px) {
+      #apple-grid .pg-more, #apple-grid .ap-print, #apple-grid .ap-card, #apple-grid .pg-pack { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; column-gap: var(--gap) !important; row-gap: 28px; max-width: none !important; padding: 0 var(--pad); }
+      #apple-grid .pg-more > figure, #apple-grid .ap-print > figure { grid-column: span 3; }
+      #apple-grid .pg-more.one > figure { grid-column: 1 / -1; }
+      #apple-grid .pg-more.sgd > figure { grid-column: span 2; }
+      #apple-grid .pg-more.ads > figure, #apple-grid .pg-more.cutp > figure { grid-column: span 3; }
+      #apple-grid .ap-print { align-items: end; }
+      #apple-grid .ap-print > figure:nth-child(1) { grid-column: 1 / 8; }
+      #apple-grid .ap-print > figure:nth-child(2) { grid-column: 8 / 12; }
+      #apple-grid .ap-card figure { grid-column: 4 / 10; }
+      #apple-grid .pg-pack { align-items: center; }
+      #apple-grid .pg-pack > img { grid-column: 1 / 8; }
+      #apple-grid .pg-pack > div { grid-column: 8 / 12; }
+      #apple-grid .ap-rail figure { flex: 0 0 calc((100% - 11 * var(--gap)) / 12 * 9 + 8 * var(--gap)); }
+      #apple-grid .ap-rail { gap: var(--gap); }
+    }
+    @media (min-width: 761px) and (max-width: 1100px) {
+      #apple-grid .pg-more.ads > figure, #apple-grid .pg-more.cutp > figure { grid-column: span 3; }
+      #apple-grid .pg-more.tiles > figure, #apple-grid .pg-more.proc > figure, #apple-grid .pg-more.deckrow > figure { grid-column: span 6; }
+      #apple-grid .pg-more.sgd { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--gap); scrollbar-width: none; }
+      #apple-grid .pg-more.sgd > figure { flex: 0 0 calc((100% - 3 * var(--gap)) / 4); scroll-snap-align: start; }
+      #apple-grid .ap-print > figure:nth-child(1) { grid-column: 1 / 8; }
+      #apple-grid .ap-print > figure:nth-child(2) { grid-column: 8 / 13; }
+      #apple-grid .ap-card figure { grid-column: 1 / 9; }
+      #apple-grid .pg-pack > img { grid-column: 1 / 7; }
+      #apple-grid .pg-pack > div { grid-column: 7 / 13; }
+    }
+  </style>  <main id="apple-grid">
     <h1 class="page-title reveal">hi, apple.</h1>
     <div class="grid12"><p class="c1-12 dd-sub reveal">della wirfel. graphic design, motion and screens. NYC.</p></div>
 
@@ -228,16 +277,16 @@
     <section id="identity">
       <div class="grid12"><p class="c1-3 label">02 &middot; identity</p></div>
       <p class="ap-big reveal">a brand, <em>on screen and in print.</em></p>
-      <p class="ap-team reveal">design work for joanna vargas, the new york skincare and spa brand, made alongside my role as content strategist there. I was trying to enter the mindset of a 90&rsquo;s top spa, with iconic colors and visuals.</p>
+      <div class="grid12" style="margin-top:18px"><p class="c4-9 ap-lead reveal">design work for joanna vargas, the new york skincare and spa brand, made alongside my role as content strategist there. I was trying to enter the mindset of a 90&rsquo;s top spa, with iconic colors and visuals.</p></div>
       <p class="pg-sub">spa girl digest <a class="tag pro" style="margin-left:6px" href="../projects/joanna-vargas-brand.html">joanna vargas</a></p>
-      <div class="pg-more reveal " style="grid-template-columns:repeat(5, minmax(0, 1fr))"><figure style="margin:0"><img width="816" height="1112" src="../images/web/spagirldigest_titlepic.jpg" alt="spa girl digest title story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1150" src="../images/1.png" alt="spa girl digest story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1144" src="../images/web/3.jpg" alt="the glass skin facial story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1144" src="../images/web/4.jpg" alt="ins + outs story" loading="lazy"></figure><figure style="margin:0"><img width="816" height="1112" src="../images/web/spagirldigest.jpg" alt="ins + outs story" loading="lazy"></figure></div>
+      <div class="pg-more reveal sgd" style="grid-template-columns:repeat(5, minmax(0, 1fr))"><figure style="margin:0"><img width="816" height="1112" src="../images/web/spagirldigest_titlepic.jpg" alt="spa girl digest title story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1150" src="../images/1.png" alt="spa girl digest story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1144" src="../images/web/3.jpg" alt="the glass skin facial story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1144" src="../images/web/4.jpg" alt="ins + outs story" loading="lazy"></figure><figure style="margin:0"><img width="816" height="1112" src="../images/web/spagirldigest.jpg" alt="ins + outs story" loading="lazy"></figure></div>
       <div class="grid12" style="margin-top:16px"><p class="c4-9 pg-cap reveal">a short series I created to publish as a weekly mini-magazine across all socials.</p></div>
       <p class="pg-sub">print: invitation, business card &amp; pop-up flyer <a class="tag pro" style="margin-left:6px" href="../projects/joanna-vargas-brand.html">joanna vargas</a></p>
-      <div class="pg-more reveal pair" style="grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:40px;align-items:center"><figure style="margin:0"><img width="2000" height="1556" src="../images/YoureInvited_LIGHTER.JVNYC.jpg" alt="invitation to the launch of joanna&rsquo;s exosome facelift facial" loading="lazy"><figcaption>private party invitation for the launch of joanna&rsquo;s exosome facelift facial</figcaption></figure><figure style="margin:0"><div class="pg-bc"><img width="2400" height="1553" src="../images/web/businesscard.jpg" alt="joanna vargas business card, front and back" loading="lazy"></div><figcaption>business card, front and back</figcaption></figure></div>
-      <div class="pg-more reveal " style="grid-template-columns:minmax(0, 220px)"><figure style="margin:0"><img src="../images/puig-dumbo-1.jpg" alt="joanna vargas pop-up flyer: mini skin treatments today" loading="lazy"><figcaption>flyer for a street-side pop-up I ran in DUMBO</figcaption></figure></div>
-      <p class="pg-sub">youth / aging: poster series</p>
-      <div class="pg-more reveal one" style="grid-template-columns:minmax(0, 560px)"><figure style="margin:0"><a href="../schoolwork/#youth-aging"><img width="2400" height="1600" src="../images/web/mockuptryptic.jpg" alt="youth triptych: three posters mocked up on a concrete wall" loading="lazy"></a><figcaption><a class='tag' href="../schoolwork/#youth-aging">FIT schoolwork</a>posters for an exhibit on youth obsession. the creases are real: I folded the printed portraits by hand.</figcaption></figure></div>
+      <div class="ap-print reveal"><figure style="--a:1.2853"><img width="2000" height="1556" src="../images/YoureInvited_LIGHTER.JVNYC.jpg" alt="invitation to the launch of joanna&rsquo;s exosome facelift facial" loading="lazy"><figcaption>private party invitation for the launch of joanna&rsquo;s exosome facelift facial</figcaption></figure><figure style="--a:0.7725"><img src="../images/puig-dumbo-1.jpg" alt="joanna vargas pop-up flyer: mini skin treatments today" loading="lazy"><figcaption>flyer for a street-side pop-up I ran in DUMBO</figcaption></figure></div>
+      <div class="ap-card reveal"><figure><div class="pg-bc"><img width="2400" height="1553" src="../images/web/businesscard.jpg" alt="joanna vargas business card, front and back" loading="lazy"></div><figcaption>business card, front and back</figcaption></figure></div>
       <div class="grid12" style="margin-top:28px"><p class="c4-9 reveal"><a href="../projects/joanna-vargas-brand.html">see the full joanna vargas page &rarr;</a></p></div>
+      <p class="pg-sub">youth / aging: poster series</p>
+      <a class="pg-pack reveal ap-ya" href="../schoolwork/#youth-aging"><img width="2400" height="1600" src="../images/web/mockuptryptic.jpg" alt="youth triptych: three posters mocked up on a concrete wall" loading="lazy"><div><span class="tag nolink">FIT schoolwork</span><b>youth / aging</b><p>posters for an exhibit on youth obsession. the creases are real: I folded the printed portraits by hand.</p><span class="go">see the triptychs &rarr;</span></div></a>
     </section>
 
     <section>
@@ -248,17 +297,17 @@
     <section id="motion">
       <div class="grid12"><p class="c1-3 label">03 &middot; motion</p></div>
       <p class="ap-big reveal">everything moving here was made in <em>after effects.</em></p>
-      <p class="ap-team reveal">with some frame-by-frame drawn in procreate on my iPad. I&rsquo;ve also used after effects for 3D, working with camera and layer settings to build a 3D room for an animation video.</p>
+      <div class="grid12" style="margin-top:18px"><p class="c4-9 ap-lead reveal">with some frame-by-frame drawn in procreate on my iPad. I&rsquo;ve also used after effects for 3D, working with camera and layer settings to build a 3D room for an animation video.</p></div>
       <div class="pg-more reveal one" style="grid-template-columns:minmax(0, 1fr)"><figure style="margin:0"><video class="apv apv-full" src="../images/itsfinallyover_under25mb.mp4#t=30" controls playsinline preload="metadata" style="aspect-ratio:16 / 9" aria-label="timeless, hand-drawn stage animation, full video"></video><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>timeless: a hand-drawn stage background, animated frame by frame. press play to watch the whole thing.</figcaption></figure></div>
       <div class="grid12" style="margin-top:20px"><p class="c4-9 pg-cap reveal">for timeless, I wanted to make something that wowed. I drew all of it by hand and then animated it in after effects. the longest parts were the by-hand, frame-by-frame animations. I did everything this way, then brought those short clips into after effects and experimented with layering, reflecting, opacity levels and more. I planned it for a stage covered in screens with a grandfather clock in the middle, and filled it with things that last forever, like polaris, the ouroboros and sirius. making it was like plugging my drawing skills into a boombox and saying: now SYNC. <a href="../projects/timeless.html">see timeless &rarr;</a></p><p class="c4-9 pg-cap reveal ap-files" style="margin-top:8px">from the process: <a href="../Wirfel_Della.Ahhhhhhhhhhhhhhhdea.pdf" target="_blank" rel="noopener">idea board &nearr;</a> <a href="../Wirfel_Della_storyboards.pdf" target="_blank" rel="noopener">storyboards &nearr;</a> <a href="../Wirfel_Della.plot.of.some.sort.pdf" target="_blank" rel="noopener">stage plot &nearr;</a></p></div>
       <p class="pg-sub">rainwalk: three drink ads <a class="tag" style="margin-left:6px" href="../schoolwork/">FIT schoolwork</a></p>
-      <div class='pg-more reveal ads'><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-raindrop-martini.mp4#t=5" muted loop playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>raindrop martini</figcaption></figure><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-dark-n-stormy.mp4#t=5" muted loop playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>dark n&rsquo; stormy</figcaption></figure><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-steeped-in-rain.mp4#t=5" muted loop playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>steeped in rain</figcaption></figure></div>
+      <div class='pg-more reveal ads'><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-raindrop-martini.mp4#t=5" muted loop playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>raindrop martini</figcaption></figure><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-dark-n-stormy.mp4#t=5" muted loop playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>dark n&rsquo; stormy</figcaption></figure><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-steeped-in-rain.mp4#t=3" muted loop playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>steeped in rain</figcaption></figure></div>
     </section>
 
     <section id="channel">
       <div class="grid12"><p class="c1-3 label">04 &middot; channel</p></div>
       <p class="ap-big reveal">packaging, menus and <em>the things you hold.</em></p>
-      <p class="ap-team reveal">work made to live in a store, on a bar or out on the street.</p>
+      <div class="grid12" style="margin-top:18px"><p class="c4-9 ap-lead reveal">work made to live in a store, on a bar or out on the street.</p></div>
       <p class="pg-sub">at FIT</p>
       <div class="pg-more reveal tiles" style="grid-template-columns:repeat(4, minmax(0, 1fr))"><figure style="margin:0"><img width="1600" height="1063" src="../images/lathermockup.png" alt="lather packaging: a body tube, a hair pump bottle and a serum dropper" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>lather: packaging</figcaption></figure><figure style="margin:0"><img width="1400" height="934" src="../images/rainwalk-napkins.jpg" alt="rainwalk napkins" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>rainwalk: napkins</figcaption></figure><figure style="margin:0"><img width="1800" height="1140" src="../images/rainwalk-menu-stand.jpg" alt="rainwalk menu on the bar" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>rainwalk: menu</figcaption></figure><figure style="margin:0"><img width="1306" height="918" src="../images/sadiesmockup.png" alt="sadie&rsquo;s menu" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>sadie&rsquo;s: menu</figcaption></figure></div>
       <p class="pg-sub">ornamentalism in the NYPL: a printed book <a class="tag" style="margin-left:6px" href="../schoolwork/">FIT schoolwork</a></p>
@@ -269,17 +318,18 @@
 
     <section id="presenting">
       <div class="grid12"><p class="c1-3 label">05 &middot; presenting the idea</p></div>
-      <p class="ap-big reveal">a crane that folds <em>slide by slide.</em></p>
-      <p class="ap-team reveal">flock, a presentation for my FIT project, made in adobe illustrator. each slide carries the next fold of the paper crane, from the first crease to the finished bird, alongside my sketches and early concepts.</p>
-      <p class="pg-sub">flock: presentation <a class="tag" style="margin-left:6px" href="../schoolwork/">FIT schoolwork</a></p>
+      <p class="ap-big reveal">the pitch, <em>before the project.</em></p>
+      <div class="grid12" style="margin-top:18px"><p class="c4-9 ap-lead reveal">this is the deck I made to present my idea for flock, my FIT project, not the finished piece. I built it in adobe illustrator so each slide carries the next fold of a paper crane, from the first crease to the finished bird, alongside my sketches and early concepts.</p></div>
+      <p class="pg-sub">flock: idea presentation <a class="tag" style="margin-left:6px" href="../schoolwork/">FIT schoolwork</a></p>
       <div class="pg-more reveal deckrow" style="grid-template-columns:repeat(4, minmax(0, 1fr))"><figure style="margin:0"><canvas class="deck" data-page="1" aria-label="flock presentation slide: title"></canvas><figcaption>title</figcaption></figure><figure style="margin:0"><canvas class="deck" data-page="4" aria-label="flock presentation slide: intent"></canvas><figcaption>intent</figcaption></figure><figure style="margin:0"><canvas class="deck" data-page="9" aria-label="flock presentation slide: concrete context"></canvas><figcaption>concrete context</figcaption></figure><figure style="margin:0"><canvas class="deck" data-page="19" aria-label="flock presentation slide: sketches + early concepts"></canvas><figcaption>sketches + early concepts</figcaption></figure></div>
       <div class="grid12" style="margin-top:20px"><p class="c4-9 pg-cap reveal">at FIT I presented wireframes, UI/UX and product designs on 11x17 decks: moodboards, preliminary sketches, a first round of design, then refinements. then we sat in critique for hours so people could say how to make the work better.</p></div>
+      <div class="grid12" style="margin-top:20px"><p class="c4-9 reveal"><a href="../schoolwork/">see more of flock on my schoolwork page &rarr;</a></p></div>
     </section>
 
     <section id="process">
       <div class="grid12"><p class="c1-3 label">06 &middot; process</p></div>
       <p class="ap-big reveal">on my <em>MacBook.</em></p>
-      <p class="ap-team reveal">snapshots of work in progress, on the laptop it all happens on.</p>
+      <div class="grid12" style="margin-top:18px"><p class="c4-9 ap-lead reveal">snapshots of work in progress, on the laptop it all happens on.</p></div>
       <div class="pg-more reveal proc" style="grid-template-columns:repeat(4, minmax(0, 1fr))"><figure style="margin:0"><img src="../images/process-youth-aging.jpg" alt="youth and aging posters in progress in adobe illustrator 2024" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>youth &amp; aging, in progress in illustrator</figcaption></figure><figure style="margin:0"><img src="../images/process-audball.jpg" alt="the audball identity in progress in adobe illustrator 2023" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>audball, in illustrator</figcaption></figure><figure style="margin:0"><img src="../images/process-media-player.jpg" alt="a personal media player web page open in the browser: welcome back, del. playing: futuristic" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>a personal media player web page</figcaption></figure><figure style="margin:0"><img src="../images/process-portfolio-site.jpg" alt="the youth / aging page of dellawirfel.com open on a MacBook" loading="lazy"><figcaption>this site, on my MacBook</figcaption></figure></div>
     </section>
 
