@@ -113,6 +113,38 @@
     .ap-card .pg-bc img { width: 130.08%; max-width: none; margin: -27.53% 0 0 -14.58%; }
     .pg-pack.ap-ya { max-width: 1100px; }
     .pg-pack.ap-ya img { border-radius: 4px; }
+    #projects .pg-pack { margin-top: 56px; }
+    #apple-grid .ap-scenes { row-gap: 36px !important; }
+    /* the motion final: scene 01 + the character side by side, then scenes 02 and 03 as a pair, all on the 12 columns */
+    #apple-grid .ap-scenes video { background: #000; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 18px 40px -22px rgba(0,0,0,.35); }
+    #apple-grid .ap-scenes figcaption { margin-top: 12px; }
+    .ap-sn { color: var(--accent); margin-right: 10px; font-variant-numeric: tabular-nums; }
+    .sc-chbox { background: #fff; border: 1px solid #ebe8e3; box-sizing: border-box; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .sc-chbox img { width: 100%; height: 100%; object-fit: contain; padding: 6% 4%; box-sizing: border-box; }
+    @media (min-width: 761px) {
+      #apple-grid .ap-scenes { row-gap: 40px !important; align-items: start; }
+      #apple-grid .ap-scenes .sc-1 { grid-column: 1 / 9; }
+      #apple-grid .ap-scenes .sc-ch { grid-column: 9 / 13; }
+      #apple-grid .ap-scenes .sc-ch .sc-chbox { height: calc(((100vw - 2 * var(--pad) - 11 * var(--gap)) / 12 * 8 + 7 * var(--gap)) * 9 / 16); }
+      #apple-grid .ap-scenes .sc-2 { grid-column: 5 / 13; }
+    }
+    @media (max-width: 760px) {
+      .pg-more.ap-scenes { grid-template-columns: minmax(0, 1fr) !important; row-gap: 24px !important; }
+      .ap-scenes .sc-ch { order: 4; width: 64%; }
+      .ap-scenes .sc-ch .sc-chbox { aspect-ratio: 3 / 4; }
+      #apple-grid .ap-scenes video { border-radius: 8px; }
+    }
+    #apple-grid .ap-wip { align-items: end; }
+    #apple-grid .ap-cap .ap-rail figure { flex: 0 0 calc((100% - 4 * var(--gap)) / 5); }
+    #apple-grid .ap-cap .ap-rail img { border-radius: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 18px 40px -22px rgba(0,0,0,.35); border: 1px solid #e6e3df; }
+    @media (max-width: 1100px) { #apple-grid .ap-cap .ap-rail figure { flex-basis: calc((100% - 2 * var(--gap)) / 3); } }
+    @media (max-width: 760px) { #apple-grid .ap-cap .ap-rail figure { flex-basis: 56%; } #apple-grid .ap-cap .ap-rail img { border-radius: 16px; } }
+    #apple-grid .ap-wip img { border-radius: 4px; }
+    @media (min-width: 761px) { #apple-grid .ap-wip > figure:nth-child(1) { grid-column: 1 / 9; } }
+    @media (max-width: 760px) { .pg-more.ap-wip { grid-template-columns: minmax(0, 1fr) !important; } }
+    .ap-tlv { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; background: #000; border-radius: 4px; }
+    @media (min-width: 761px) { #apple-grid .pg-pack > video { grid-column: 1 / 8; } }
+    @media (min-width: 761px) and (max-width: 1100px) { #apple-grid .pg-pack > video { grid-column: 1 / 7; } }
     .tag.nolink { margin: 0 0 10px; }
     #motion .pg-more.one { max-width: 1100px; }
     .ap-rail-wrap { margin-top: 24px; }
@@ -151,7 +183,7 @@
       .pg-more.sgd figure { flex: 0 0 44%; scroll-snap-align: start; }
       .ap-rail { gap: 14px; }
       .ap-rail figure { flex-basis: 86%; }
-      .pg-more.cutp { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .pg-more.cutp { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
       .ap-fa { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 16px; }
     }
   </style>
@@ -191,6 +223,8 @@
         upd();
       });
       // the full timeless video shows a frame from 0:30 until someone presses play, then starts from the beginning
+      // the timeless card plays while you hover it, and rests on the title frame otherwise
+      document.querySelectorAll("video.ap-tlv").forEach(v => { const a = v.closest("a"); a.addEventListener("mouseenter", () => v.play().catch(() => {})); a.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 30; }); });
       document.querySelectorAll("video.apv-full").forEach(v => v.addEventListener("play", () => { if (!v.dataset.started) { v.dataset.started = 1; v.currentTime = 0; } }));
       // timeless shows its strongest stretch (the title through the green orb) on a loop; the full piece is on its project page
       document.querySelectorAll("video.apv-best").forEach(v => {
@@ -228,6 +262,10 @@
     body.info { --muted: #6e6e73; }
     .locator { display: none !important; }
     .ap-pos { color: var(--text); margin-top: 6px; }
+    .ap-hero { display: block; position: relative; margin-top: 40px; overflow: hidden; color: inherit; text-decoration: none; }
+    .ap-hero img { width: 100%; height: min(82vh, 70vw); object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+    .ap-hero:hover img { transform: scale(1.02); }
+    .ap-hero span { position: absolute; left: var(--pad); bottom: 18px; background: #fff; padding: 7px 12px; border-radius: 999px; font-size: 13px; box-shadow: 0 6px 18px -8px rgba(0,0,0,.3); }
     .ap-jump { margin-top: 28px; align-items: baseline; }
     .ap-jump a { display: inline-block; margin: 0 18px 8px 0; font-size: 15px; border-bottom: 1px solid var(--accent); }
     .ap-lead { color: var(--muted); font-size: 15px; line-height: 1.5; }
@@ -243,7 +281,9 @@
       #apple-grid .pg-more > figure, #apple-grid .ap-print > figure { grid-column: span 3; }
       #apple-grid .pg-more.one > figure { grid-column: 1 / -1; }
       #apple-grid .pg-more.sgd > figure { grid-column: span 2; }
-      #apple-grid .pg-more.cutp > figure { grid-column: span 3; }
+      #apple-grid .pg-more.cutp > figure { grid-column: span 4; }
+      #apple-grid .pg-more.proc > figure { grid-column: span 4; }
+      #apple-grid .pg-more.deckrow > figure { grid-column: span 6; }
       #apple-grid .pg-more.ads > figure { grid-column: span 4; justify-self: center; }
       #apple-grid .pg-more.ads video { width: auto; height: min(66vh, calc((100vw - 2 * var(--pad) - 2 * var(--gap)) / 3 * 16 / 9)); }
       #apple-grid .ap-print { align-items: end; }
@@ -257,8 +297,9 @@
       #apple-grid .ap-rail { gap: var(--gap); }
     }
     @media (min-width: 761px) and (max-width: 1100px) {
-      #apple-grid .pg-more.cutp > figure { grid-column: span 3; }
-      #apple-grid .pg-more.tiles > figure, #apple-grid .pg-more.proc > figure, #apple-grid .pg-more.deckrow > figure { grid-column: span 6; }
+      #apple-grid .pg-more.cutp > figure { grid-column: span 6; }
+      #apple-grid .pg-more.tiles > figure, #apple-grid .pg-more.deckrow > figure { grid-column: span 6; }
+      #apple-grid .pg-more.proc > figure { grid-column: span 4; }
       #apple-grid .pg-more.sgd { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); gap: var(--gap); scrollbar-width: none; }
       #apple-grid .pg-more.sgd > figure { flex: 0 0 calc((100% - 3 * var(--gap)) / 4); scroll-snap-align: start; }
       #apple-grid .ap-print > figure:nth-child(1) { grid-column: 1 / 8; }
@@ -272,12 +313,13 @@
     <h1 class="page-title reveal">hi, apple.</h1>
     <div class="grid12"><p class="c1-12 dd-sub reveal">della wirfel. graphic design, motion and screens. NYC.</p><p class="c1-12 dd-sub ap-pos reveal">I make technology feel desirable, approachable and emotionally considered.</p></div>
 
+    <a class="ap-hero" href="../projects/remi.html#prototype" data-rp-launch aria-label="try remi"><img src="../remi-mockup.jpg" alt="remi app screens, isometric mockup" width="2000" height="1400"><span>remi, an app I designed &middot; try it &rarr;</span></a>
 
     <section>
       <div class="grid12"><p class="c1-3 label">why apple</p></div>
       <p class="ap-big reveal">I finished the first two years of my graphic design degree on an <em>iPad</em>, no laptop.</p>
       <div class="grid12" style="margin-top:32px"><div class="c4-9"><p class="reveal">I got my iPad Pro 12.9 as a kid because I was so obsessed with digital illustration, and I credit it with getting me to where I am today.</p></div></div>
-      <nav class="grid12 ap-jump reveal" aria-label="jump to a section"><p class="c1-3 label">jump to</p><p class="c4-12"><a href="#screens">screens</a><a href="#identity">identity</a><a href="#data">data story</a><a href="#motion">motion</a><a href="#channel">packaging</a><a href="#presenting">the pitch</a><a href="#process">process</a></p></nav>
+      <nav class="grid12 ap-jump reveal" aria-label="jump to a section"><p class="c1-3 label">jump to</p><p class="c4-12"><a href="#screens">screens</a><a href="#identity">identity</a><a href="#motion">motion</a><a href="#channel">packaging</a><a href="#presenting">the pitch</a><a href="#process">process</a></p></nav>
     </section>
 
     <section id="screens">
@@ -286,9 +328,12 @@
     </section>
 
     <section>
-      <div class="grid12"><p class="c1-3 label">remi, screen by screen</p><p class="c4-9 reveal">I wanted a clickable version because you don&rsquo;t know how the user flow will go until you&rsquo;ve experienced it yourself. the flow wasn&rsquo;t as smooth as it looked in the flats, so I reworked parts of the prototype until it led smoothly from A to B. <a href="../projects/remi.html#prototype" data-rp-launch>try remi &rarr;</a></p></div>
-      <div class="ap-flow reveal"><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../01-name.jpg" alt="remi name screen" loading="lazy"><span><b>01</b>name</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../02-permission.jpg" alt="remi permission screen" loading="lazy"><span><b>02</b>permission</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../03-loading.jpg" alt="remi loading screen" loading="lazy"><span><b>03</b>loading</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../04-home.jpg" alt="remi home screen" loading="lazy"><span><b>04</b>home</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../05-section.jpg" alt="remi season screen" loading="lazy"><span><b>05</b>season</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../06-cleaning.jpg" alt="remi cleaning screen" loading="lazy"><span><b>06</b>cleaning</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../07-review.jpg" alt="remi review screen" loading="lazy"><span><b>07</b>review</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../08-confirm.jpg" alt="remi confirm screen" loading="lazy"><span><b>08</b>confirm</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../09-success.jpg" alt="remi done screen" loading="lazy"><span><b>09</b>done</span></a></div>
+      <div class="grid12"><p class="c1-3 label">remi, screen by screen</p><p class="c4-9 reveal">I wanted a clickable version because you don&rsquo;t know how the user flow will go until you&rsquo;ve experienced it yourself. the flow wasn&rsquo;t as smooth as it looked in the flats. clicking through it showed me the little bumps in the road: a button that didn&rsquo;t exist yet, and a screen that didn&rsquo;t make sense at first, the tap-to-keep. so I added little notes and nudges along the way that help the user get where they need to be. <a href="../projects/remi.html#prototype" data-rp-launch>try remi &rarr;</a></p></div>
+      <div class="ap-rail-wrap ap-cap ap-remi reveal"><div class="ap-rail" tabindex="0" aria-label="remi screens, scroll sideways"><figure><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../01-name.jpg" alt="remi name screen" loading="lazy"></a><figcaption><span class="n">01</span>name</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../02-permission.jpg" alt="remi permission screen" loading="lazy"></a><figcaption><span class="n">02</span>permission</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../03-loading.jpg" alt="remi loading screen" loading="lazy"></a><figcaption><span class="n">03</span>loading</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../04-home.jpg" alt="remi home screen" loading="lazy"></a><figcaption><span class="n">04</span>home</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../05-section.jpg" alt="remi season screen" loading="lazy"></a><figcaption><span class="n">05</span>season</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../06-cleaning.jpg" alt="remi cleaning screen" loading="lazy"></a><figcaption><span class="n">06</span>cleaning</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../07-review.jpg" alt="remi review screen" loading="lazy"></a><figcaption><span class="n">07</span>review</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../08-confirm.jpg" alt="remi confirm screen" loading="lazy"></a><figcaption><span class="n">08</span>confirm</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../09-success.jpg" alt="remi done screen" loading="lazy"></a><figcaption><span class="n">09</span>done</figcaption></figure></div><div class="ap-rail-nav"><button type="button" data-dir="-1" aria-label="previous screen">&larr;</button><span class="ap-rail-count">01 / 09</span><button type="button" data-dir="1" aria-label="next screen">&rarr;</button></div></div>
     </section>
+      <p class="pg-sub">capstone: eight screens <span class="tag nolink" style="margin-left:6px;border-color:var(--muted);color:var(--muted)">draft &middot; in progress</span></p>
+      <div class="grid12" style="margin-top:18px"><p class="c4-9 ap-lead reveal">my capstone, a data app for seeing patterns between how you feel, how you live and what your body records. eight screens from my draft, from the first open to a single day up close. it&rsquo;s still in progress, expected jan 2027.</p></div>
+      <div class="ap-rail-wrap ap-cap reveal"><div class="ap-rail" tabindex="0" aria-label="capstone app screens, scroll sideways"><figure><img src="../images/capstone-01-onboarding.jpg" alt="capstone app, onboarding screen" width="640" height="1389" loading="lazy"><figcaption><span class="n">01</span>onboarding</figcaption></figure><figure><img src="../images/capstone-02-check-in.jpg" alt="capstone app, check-in screen" width="640" height="1389" loading="lazy"><figcaption><span class="n">02</span>check-in</figcaption></figure><figure><img src="../images/capstone-03-today.jpg" alt="capstone app, today screen" width="640" height="1389" loading="lazy"><figcaption><span class="n">03</span>today</figcaption></figure><figure><img src="../images/capstone-04-pattern.jpg" alt="capstone app, pattern screen" width="640" height="1389" loading="lazy"><figcaption><span class="n">04</span>pattern</figcaption></figure><figure><img src="../images/capstone-05-pattern-detail.jpg" alt="capstone app, pattern close-up screen" width="640" height="1389" loading="lazy"><figcaption><span class="n">05</span>pattern close-up</figcaption></figure><figure><img src="../images/capstone-06-timeline.jpg" alt="capstone app, timeline screen" width="640" height="1389" loading="lazy"><figcaption><span class="n">06</span>timeline</figcaption></figure><figure><img src="../images/capstone-07-explore.jpg" alt="capstone app, explore screen" width="640" height="1389" loading="lazy"><figcaption><span class="n">07</span>explore</figcaption></figure><figure><img src="../images/capstone-08-day-detail.jpg" alt="capstone app, day detail screen" width="640" height="1389" loading="lazy"><figcaption><span class="n">08</span>day detail</figcaption></figure></div><div class="ap-rail-nav"><button type="button" data-dir="-1" aria-label="previous screen">&larr;</button><span class="ap-rail-count">01 / 08</span><button type="button" data-dir="1" aria-label="next screen">&rarr;</button></div></div>
 
     <section id="identity">
       <div class="grid12"><p class="c1-3 label">02 &middot; identity</p></div>
@@ -301,21 +346,15 @@
       <div class="ap-print reveal"><figure style="--a:1.2853"><img width="2000" height="1556" src="../images/YoureInvited_LIGHTER.JVNYC.jpg" alt="invitation to the launch of joanna&rsquo;s exosome facelift facial" loading="lazy"><figcaption>private party invitation for the launch of joanna&rsquo;s exosome facelift facial</figcaption></figure><figure style="--a:0.7725"><img src="../images/puig-dumbo-1.jpg" alt="joanna vargas pop-up flyer: mini skin treatments today" loading="lazy"><figcaption>flyer for a street-side pop-up I ran in DUMBO</figcaption></figure></div>
       <div class="ap-card reveal"><figure><div class="pg-bc"><img width="2400" height="1553" src="../images/web/businesscard.jpg" alt="joanna vargas business card, front and back" loading="lazy"></div><figcaption>business card, front and back</figcaption></figure></div>
       <div class="grid12" style="margin-top:28px"><p class="c4-9 reveal"><a href="../projects/joanna-vargas-brand.html">see the full joanna vargas page &rarr;</a></p></div>
-      <p class="pg-sub">youth / aging: poster series</p>
-      <a class="pg-pack reveal ap-ya" href="../schoolwork/#youth-aging"><img width="2400" height="1600" src="../images/web/mockuptryptic.jpg" alt="youth triptych: three posters mocked up on a concrete wall" loading="lazy"><div><span class="tag nolink">FIT schoolwork</span><b>youth / aging</b><p>posters for an exhibit on youth obsession. the creases are real: I folded the printed portraits by hand.</p><span class="go">see the triptychs &rarr;</span></div></a>
     </section>
 
-    <section id="data">
-      <div class="grid12"><p class="c1-3 label">a data story, on screen</p></div>
-      <a class="pg-pack reveal ap-311" href="../projects/nyc-311-housing.html"><img src="../images/nyc311-thumb.svg" alt="NYC 311 housing and health complaints, one line per zip code rising over a map of new york" loading="lazy"><div><span class="pg-when" style="margin:0">CUNY grad school</span><b>NYC 311: housing &amp; health</b><p>housing and health complaints across new york, mapped one line per zip code. my original tableau workbook was static, so I turned it into a story that unfolds part by part as you scroll, which keeps it bite-sized.</p><span class="go">see the scroll story &rarr;</span></div></a>
-    </section>
 
     <section id="motion">
       <div class="grid12"><p class="c1-3 label">03 &middot; motion</p></div>
       <p class="ap-big reveal">everything moving here was made in <em>after effects.</em></p>
       <div class="grid12" style="margin-top:18px"><p class="c4-9 ap-lead reveal">with some frame-by-frame drawn in procreate on my iPad. I&rsquo;ve also used after effects for 3D, working with camera and layer settings to build a 3D room for an animation video.</p></div>
-      <div class="pg-more reveal one" style="grid-template-columns:minmax(0, 1fr)"><figure style="margin:0"><video class="apv apv-full" src="../images/itsfinallyover_under25mb.mp4#t=30" controls playsinline preload="metadata" style="aspect-ratio:16 / 9" aria-label="timeless, hand-drawn stage animation, full video"></video><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>timeless: a hand-drawn stage background, animated frame by frame. press play to watch the whole thing.</figcaption></figure></div>
-      <div class="grid12" style="margin-top:20px"><p class="c4-9 pg-cap reveal">for timeless, I wanted to make something that wowed. I drew all of it by hand and then animated it in after effects. the longest parts were the by-hand, frame-by-frame animations. I did everything this way, then brought those short clips into after effects and experimented with layering, reflecting, opacity levels and more. I planned it for a stage covered in screens with a grandfather clock in the middle, and filled it with things that last forever, like polaris, the ouroboros and sirius. making it was like plugging my drawing skills into a boombox and saying: now SYNC. <a href="../projects/timeless.html">see timeless &rarr;</a></p><p class="c4-9 pg-cap reveal ap-files" style="margin-top:8px">from the process: <a href="../Wirfel_Della.Ahhhhhhhhhhhhhhhdea.pdf" target="_blank" rel="noopener">idea board &nearr;</a> <a href="../Wirfel_Della_storyboards.pdf" target="_blank" rel="noopener">storyboards &nearr;</a> <a href="../Wirfel_Della.plot.of.some.sort.pdf" target="_blank" rel="noopener">stage plot &nearr;</a></p></div>
+      <p class="pg-sub">my motion design final, 2023: two scenes <a class="tag" style="margin-left:6px" href="../schoolwork/">FIT schoolwork</a></p>
+      <div class="pg-more reveal ap-scenes"><figure class="sc-1" style="margin:0"><video class="apv" src="../images/della-scene-underwater.mp4" muted loop playsinline preload="none" style="aspect-ratio:16 / 9"></video><figcaption><span class="ap-sn">01</span>under the sea</figcaption></figure><figure class="sc-ch" style="margin:0"><div class="sc-chbox"><img src="../images/character-turnaround.jpg" alt="the main character drawn from the side and the front" loading="lazy"></div><figcaption>the main character, side and front</figcaption></figure><figure class="sc-2" style="margin:0"><video class="apv" src="../images/della-scene-stars.mp4" muted loop playsinline preload="none" style="aspect-ratio:16 / 9"></video><figcaption><span class="ap-sn">02</span>the ring of stars</figcaption></figure></div>
       <p class="pg-sub">rainwalk: three drink ads <a class="tag" style="margin-left:6px" href="../schoolwork/">FIT schoolwork</a></p>
       <div class='pg-more reveal ads'><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-raindrop-martini.mp4#t=5" muted loop playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>raindrop martini</figcaption></figure><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-dark-n-stormy.mp4#t=5" muted loop playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>dark n&rsquo; stormy</figcaption></figure><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-steeped-in-rain.mp4#t=3" muted loop playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>steeped in rain</figcaption></figure></div>
     </section>
@@ -328,7 +367,7 @@
       <div class="pg-more reveal tiles" style="grid-template-columns:repeat(4, minmax(0, 1fr))"><figure style="margin:0"><img width="1600" height="1063" src="../images/lathermockup.png" alt="lather packaging: a body tube, a hair pump bottle and a serum dropper" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>lather: packaging</figcaption></figure><figure style="margin:0"><img width="1400" height="934" src="../images/rainwalk-napkins.jpg" alt="rainwalk napkins" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>rainwalk: napkins</figcaption></figure><figure style="margin:0"><img width="1800" height="1140" src="../images/rainwalk-menu-stand.jpg" alt="rainwalk menu on the bar" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>rainwalk: menu</figcaption></figure><figure style="margin:0"><img width="1306" height="918" src="../images/sadiesmockup.png" alt="sadie&rsquo;s menu" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>sadie&rsquo;s: menu</figcaption></figure></div>
       <p class="pg-sub">ornamentalism in the NYPL: a printed book <a class="tag" style="margin-left:6px" href="../schoolwork/">FIT schoolwork</a></p>
       <div class="ap-rail-wrap reveal"><div class="ap-rail" tabindex="0" aria-label="spreads from ornamentalism in the NYPL, scroll sideways"><figure><div class="spread"><img src="../images/nypl-creating-the-library.jpg" alt="creating the library spread: the astor and lenox collections drawn as stacks of books" loading="lazy"></div><figcaption><span class="n">01</span>creating the library</figcaption></figure><figure><div class="spread"><img src="../images/nypl-key-figures.jpg" alt="key figures spread: tilden, lenox and astor" loading="lazy"></div><figcaption><span class="n">02</span>key figures</figcaption></figure><figure><div class="spread"><img src="../images/nypl-marble.jpg" alt="marble in the library spread, with a map of vermont" loading="lazy"></div><figcaption><span class="n">03</span>marble in the library</figcaption></figure></div><div class="ap-rail-nav"><button type="button" data-dir="-1" aria-label="previous spread">&larr;</button><span class="ap-rail-count">01 / 03</span><button type="button" data-dir="1" aria-label="next spread">&rarr;</button></div></div>
-      <div class="pg-more reveal cutp" style="grid-template-columns:repeat(3, minmax(0, 220px))"><figure style="margin:0"><img src="../images/nypl-cutpaper-cutting.jpg" alt="cutting the paper flowers by hand with an x-acto knife" loading="lazy"><figcaption>cutting the flowers by hand</figcaption></figure><figure style="margin:0"><img src="../images/nypl-cutpaper-book.jpg" alt="the finished book held open, paper flowers over the pages" loading="lazy"><figcaption>the finished book</figcaption></figure><figure style="margin:0"><img src="../images/nypl-cutpaper-standing.jpg" alt="the book standing open, hand-cut flowers layered over the photos" loading="lazy"><figcaption>layered over the pages</figcaption></figure></div>
+      <div class="pg-more reveal cutp" style="grid-template-columns:repeat(2, minmax(0, 1fr))"><figure style="margin:0"><img src="../images/nypl-cutpaper-cutting.jpg" alt="cutting the paper flowers by hand with an x-acto knife" loading="lazy"><figcaption>cutting the flowers by hand</figcaption></figure><figure style="margin:0"><img src="../images/nypl-cutpaper-standing.jpg" alt="the book standing open, hand-cut flowers layered over the photos" loading="lazy"><figcaption>layered over the pages</figcaption></figure></div>
       <div class="grid12" style="margin-top:28px"><p class="c4-9 reveal"><a href="../schoolwork/">see all my schoolwork &rarr;</a></p></div>
     </section>
 
@@ -337,7 +376,7 @@
       <p class="ap-big reveal">the pitch, <em>before the project.</em></p>
       <div class="grid12" style="margin-top:18px"><p class="c4-9 ap-lead reveal">this is the deck I made to present my idea for flock, my FIT project, not the finished piece. I built it in adobe illustrator so each slide carries the next fold of a paper crane, from the first crease to the finished bird, alongside my sketches and early concepts.</p></div>
       <p class="pg-sub">flock: idea presentation <a class="tag" style="margin-left:6px" href="../schoolwork/">FIT schoolwork</a></p>
-      <div class="pg-more reveal deckrow" style="grid-template-columns:repeat(4, minmax(0, 1fr))"><figure style="margin:0"><canvas class="deck" data-page="1" aria-label="flock presentation slide: title"></canvas><figcaption>title</figcaption></figure><figure style="margin:0"><canvas class="deck" data-page="4" aria-label="flock presentation slide: intent"></canvas><figcaption>intent</figcaption></figure><figure style="margin:0"><canvas class="deck" data-page="9" aria-label="flock presentation slide: concrete context"></canvas><figcaption>concrete context</figcaption></figure><figure style="margin:0"><canvas class="deck" data-page="19" aria-label="flock presentation slide: sketches + early concepts"></canvas><figcaption>sketches + early concepts</figcaption></figure></div>
+      <div class="pg-more reveal deckrow" style="grid-template-columns:repeat(2, minmax(0, 1fr))"><figure style="margin:0"><canvas class="deck" data-page="1" aria-label="flock presentation slide: title"></canvas><figcaption>title</figcaption></figure><figure style="margin:0"><canvas class="deck" data-page="19" aria-label="flock presentation slide: sketches + early concepts"></canvas><figcaption>sketches + early concepts</figcaption></figure></div>
       <div class="grid12" style="margin-top:20px"><p class="c4-9 pg-cap reveal">at FIT I presented wireframes, UI/UX and product designs on 11x17 decks: moodboards, preliminary sketches, a first round of design, then refinements. then we sat in critique for hours so people could say how to make the work better.</p></div>
       <div class="grid12" style="margin-top:20px"><p class="c4-9 reveal"><a href="../schoolwork/">see more of flock on my schoolwork page &rarr;</a></p></div>
     </section>
@@ -346,9 +385,13 @@
       <div class="grid12"><p class="c1-3 label">06 &middot; process</p></div>
       <p class="ap-big reveal">on my <em>MacBook.</em></p>
       <div class="grid12" style="margin-top:18px"><p class="c4-9 ap-lead reveal">snapshots of work in progress, on the laptop it all happens on.</p></div>
-      <div class="pg-more reveal proc" style="grid-template-columns:repeat(4, minmax(0, 1fr))"><figure style="margin:0"><img src="../images/process-youth-aging.jpg" alt="youth and aging posters in progress in adobe illustrator 2024" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>youth &amp; aging, in progress in illustrator</figcaption></figure><figure style="margin:0"><img src="../images/process-audball.jpg" alt="the audball identity in progress in adobe illustrator 2023" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>audball, in illustrator</figcaption></figure><figure style="margin:0"><img src="../images/process-media-player.jpg" alt="a personal media player web page open in the browser: welcome back, del. playing: futuristic" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>a personal media player web page</figcaption></figure><figure style="margin:0"><img src="../images/process-portfolio-site.jpg" alt="the youth / aging page of dellawirfel.com open on a MacBook" loading="lazy"><figcaption>this site, on my MacBook</figcaption></figure></div>
+      <div class="pg-more reveal proc" style="grid-template-columns:repeat(3, minmax(0, 1fr))"><figure style="margin:0"><img src="../images/remi-on-macbook.jpg" alt="the remi screens open in adobe illustrator on my MacBook" loading="lazy"><figcaption>remi, in illustrator on my MacBook</figcaption></figure><figure style="margin:0"><img src="../images/process-youth-aging.jpg" alt="youth and aging posters in progress in adobe illustrator 2024" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>youth &amp; aging, in progress in illustrator</figcaption></figure><figure style="margin:0"><img src="../images/process-media-player.jpg" alt="a personal media player web page open in the browser: welcome back, del. playing: futuristic" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>a personal media player web page</figcaption></figure></div>
     </section>
 
+    <section class="grid12">
+      <p class="c1-3 label">more work</p>
+      <div class="c4-12 file-links reveal"><a href="../projects/nyc-311-housing.html">NYC 311: housing &amp; health <span>a scroll story &rarr;</span></a><a href="../schoolwork/#youth-aging">youth / aging <span>hand-folded posters &rarr;</span></a><a href="../projects/timeless.html">timeless <span>a hand-drawn stage animation &rarr;</span></a></div>
+    </section>
 
     <section class="grid12">
       <p class="c1-3 label">how I work</p>
