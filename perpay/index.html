@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>for perpay — della wirfel</title>
+  <meta name="description" content="della wirfel — data visualization &amp; product designer, new york.">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../apps.css?v=1">
+  <link rel="stylesheet" href="../remi-proto.css?v=3">
+</head>
+<body class="info">
+
+  <header class="site-header grid12">
+    <a class="logo" href="../index.html">della wirfel</a>
+    <nav>
+      <a href="../index.html">index</a>
+      <a href="../about.html">about</a>
+      <a href="../projects.html">projects</a>
+      <a href="../contact.html">contact</a>
+    </nav>
+  </header>
+
+
+  <style>
+    .pg-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0 var(--pad); margin-top: 40px; }
+    .pg-card { display: block; color: inherit; text-decoration: none; border-top: 1px solid var(--text); padding-top: 14px; }
+    .pg-card .ph { aspect-ratio: 16 / 10; background: #f3e9de; border-radius: 4px; margin-bottom: 18px; overflow: hidden; }
+    .pg-card .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .pg-card:hover .ph img { transform: scale(1.03); }
+    .pg-card .n { font-size: 13px; color: var(--accent); }
+    .pg-card .k { display: block; font-size: 13px; color: var(--muted); margin: 6px 0 10px; letter-spacing: .02em; }
+    .pg-card b { display: block; font-weight: 300; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.04em; line-height: 1.02; }
+    .pg-card p { color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 12px; max-width: 46ch; }
+    .pg-card .go { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--text); border-bottom: 1px solid var(--accent); }
+    .pg-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 var(--pad); margin-top: 40px; }
+    .pg-three div { border-top: 1px solid var(--text); padding-top: 14px; }
+    .pg-three h3 { font-size: 13px; font-weight: 400; color: var(--accent); margin: 0 0 14px; }
+    .pg-three p { font-size: 15px; line-height: 1.5; margin: 0 0 .8em; }
+    .pg-more > *, .pg-shots > *, .pg-cards > * { min-width: 0; }
+    .pg-more img, .pg-shots img { height: auto; }
+    .pg-more.in img, .pg-shots.in img, .pg-pack.in img { transform: none; }
+    .pg-pack.in:hover img { transform: translateY(-6px); }
+    .pg-shots { display: grid; gap: 16px; padding: 0 var(--pad); margin-top: 32px; align-items: start; }
+    .pg-shots figure { margin: 0; }
+    .pg-shots img { width: 100%; display: block; border-radius: 4px; }
+    .pg-shots figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .pg-card .ph img.lid { object-position: 100% 34%; transform: scale(2.15); transform-origin: 96% 34%; }
+    .pg-card:hover .ph img.lid { transform: scale(2.2); }
+    .pg-bc { max-width: 760px; aspect-ratio: 1845 / 543; overflow: hidden; border-radius: 4px; }
+    .pg-more .pg-bc img { width: 130.08%; max-width: none; margin: -27.53% 0 0 -14.58%; display: block; }
+    .pg-more.sale { max-width: 900px; }
+    .pg-more.minis img { box-shadow: 0 1px 6px rgba(0,0,0,.12); border-radius: 2px; }
+    #cadence .pg-shots { max-width: 760px; }
+    .pg-more { display: grid; gap: 16px; padding: 0 var(--pad); margin-top: 24px; align-items: start; }
+    .pg-more img { width: 100%; display: block; border-radius: 4px; }
+    .pg-more figcaption, .pg-cap { font-size: 13px; color: var(--muted); margin-top: 10px; }
+    .pg-sub { padding: 0 var(--pad); margin-top: 56px; font-size: 13px; color: var(--accent); }
+    .pg-pack { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; padding: 0 var(--pad); margin-top: 40px; align-items: center; color: inherit; text-decoration: none; }
+    .pg-pack img { width: 100%; display: block; background: #fff; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .pg-pack:hover img { transform: translateY(-6px); }
+    .pg-pack b { display: block; font-weight: 300; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.04em; line-height: 1.02; }
+    .pg-pack p { color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 12px; }
+    .pg-pack .go { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--text); border-bottom: 1px solid var(--accent); }
+    .pg-when { font-size: 13px; color: var(--muted); margin-left: 10px; }
+    .todo { display: inline; background: #fff4c2; color: #6b5a00; font-size: .9em; padding: 1px 6px; border-radius: 3px; border: 1px dashed #c9a800; }
+    @media (max-width: 760px) {
+      .pg-cards, .pg-three { grid-template-columns: 1fr; gap: 32px; }
+      .pg-shots { gap: 12px; }
+      .pg-shots.wide { row-gap: 28px; }
+      .pg-more { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
+      .pg-more.one, .pg-more.pair { grid-template-columns: minmax(0, 1fr) !important; gap: 24px; }
+      .pg-more.minis { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .pg-more.sale { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .pg-pack { grid-template-columns: 1fr; gap: 16px; }
+      .pg-shots.wide { grid-template-columns: minmax(0, 1fr) !important; }
+      #popup .pg-shots { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+  </style>
+  <style>
+    .pg-more.in video { transform: none; }
+    .ap-flow { padding-top: 10px; margin-top: 30px; }
+    .ap-flow.in img, .ap-flow.visible img { transform: none; }
+    .ap-flow a:hover img, .ap-flow.in a:hover img { transform: translateY(-6px); }
+    .ap-vlink { display: block; cursor: pointer; }
+    .ap-vlink video { transition: opacity .3s; }
+    .ap-vlink:hover video { opacity: .85; }
+    .apv { width: 100%; display: block; border-radius: 4px; background: #111; object-fit: cover; }
+    .ap-team { padding: 0 var(--pad); margin-top: 18px; font-size: 15px; line-height: 1.5; max-width: 60ch; color: var(--muted); }
+    .ap-team b { color: var(--text); font-weight: 500; }
+    .pg-more.vids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pg-more.ads { grid-template-columns: repeat(3, minmax(0, 220px)); }
+    .pg-more.ads video { border: 8px solid #111; background: #fff; box-sizing: border-box; }
+    .pg-more.cap { max-width: 860px; }
+    .tag { display: inline-block; font-size: 11px; line-height: 1; letter-spacing: .02em; padding: 4px 7px; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
+    .tag.pro { border-color: var(--text); color: var(--text); }
+    .pg-sub .tag { font-size: 10px; }
+    .pg-more.tiles figure > img { aspect-ratio: 4 / 3; object-fit: contain; background: #f6f4f1; padding: 10px; box-sizing: border-box; }
+    .pg-more.proc img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .ap-fa { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 32px; padding: 0 var(--pad); margin-top: 40px; align-items: center; color: inherit; text-decoration: none; }
+    .ap-fa img { width: 100%; display: block; border-radius: 4px; }
+    .ap-fa b { display: block; font-weight: 300; font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -0.04em; line-height: 1.05; }
+    .ap-fa p { color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 10px; }
+    .ap-fa .go { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--text); border-bottom: 1px solid var(--accent); }
+    @media (max-width: 760px) {
+      .pg-more.vids { grid-template-columns: minmax(0, 1fr) !important; }
+      .pg-more.ads { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .pg-more.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .ap-fa { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 16px; }
+    }
+  </style>
+  <script>
+    // the motion clips play only while on screen (and load only when they get close)
+    document.addEventListener("DOMContentLoaded", () => {
+      const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: "200px" });
+      document.querySelectorAll("video.apv:not(.apv-ad)").forEach(v => io.observe(v));
+      // timeless shows its strongest stretch (the title through the green orb) on a loop; the full piece is on its project page
+      document.querySelectorAll("video.apv-best").forEach(v => {
+        const a = +v.dataset.from, b = +v.dataset.to;
+        v.loop = false;
+        v.addEventListener("loadedmetadata", () => { if (v.currentTime < a) v.currentTime = a; });
+        v.addEventListener("timeupdate", () => { if (v.currentTime >= b || v.currentTime < a - 0.5) v.currentTime = a; });
+        v.addEventListener("ended", () => { v.currentTime = a; v.play().catch(() => {}); });
+      });
+      // the three rainwalk ads play as one, like on the schoolwork page: each starts so its rainwalk logo lands at the same instant, they hold it together, then all restart
+      const LOGO = { "rainwalk-raindrop-martini.mp4": 5.873, "rainwalk-dark-n-stormy.mp4": 6.94, "rainwalk-steeped-in-rain.mp4": 6.273 };
+      const fv = [...document.querySelectorAll("video.apv-ad")];
+      if (fv.length) {
+        const at = v => LOGO[v.getAttribute("src").split("/").pop().split("#")[0]] || 0;
+        const T = Math.max(...fv.map(at));
+        let timers = [], on = false, loaded = null;
+        fv.forEach(v => { v.loop = false; v.pause(); });
+        const stop = () => { timers.forEach(clearTimeout); timers = []; fv.forEach(v => v.pause()); };
+        const cycle = () => {
+          stop();
+          fv.forEach(v => { v.currentTime = 0; timers.push(setTimeout(() => v.play().catch(() => {}), (T - at(v)) * 1000)); });
+          timers.push(setTimeout(cycle, (T + 1.75) * 1000));
+        };
+        const ready = () => loaded || (loaded = Promise.all(fv.map(v => { v.preload = "auto"; v.load(); return new Promise(r => { if (v.readyState >= 3) r(); v.addEventListener("canplaythrough", r, { once: true }); setTimeout(r, 4000); }); })));
+        new IntersectionObserver(es => es.forEach(e => {
+          if (e.isIntersecting && !on) { on = true; ready().then(() => { if (on) cycle(); }); }
+          else if (!e.isIntersecting && on) { on = false; stop(); }
+        }), { threshold: 0.25 }).observe(fv[0].closest(".ads"));
+      }
+    });
+  </script>
+  <style>
+    .pp-trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 0 var(--pad); margin-top: 40px; }
+    .pp-trust figure { margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; border-top: 1px solid var(--text); padding-top: 16px; }
+    .pp-trust img { width: 96px; aspect-ratio: 600 / 1299; object-fit: cover; border-radius: 10px; display: block; }
+    .pp-trust.in img { transform: none; }
+    .pp-trust .n { display: block; font-size: 13px; color: var(--accent); margin-bottom: 8px; }
+    .pp-trust b { display: block; font-weight: 400; font-size: 18px; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 8px; color: var(--text); }
+    .pp-trust figcaption { font-size: 14px; line-height: 1.45; color: var(--muted); }
+    .pp-try { display: inline-flex; align-items: center; gap: 14px; margin: 28px var(--pad) 0; padding: 14px 22px; background: var(--text); color: var(--bg, #fff); border-radius: 999px; font-size: 15px; text-decoration: none; }
+    .pp-try:hover { background: var(--accent); }
+    .pp-motion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 0 var(--pad); margin-top: 40px; align-items: start; }
+    .pp-motion .pg-more { padding: 0; margin-top: 0; }
+    .pg-more.mails img { aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 0; border-radius: 6px; box-shadow: 0 1px 8px rgba(0,0,0,.12); transition: object-position 6s linear; }
+    .pg-more.mails figure:hover img { object-position: 50% 100%; }
+    .pg-more.frames { max-width: 1100px; }
+    .pg-more.frames img { border: 1px solid #e6e3df; }
+    .ap-scale { max-width: 760px; }
+    .ap-scale .ap-bars { height: 160px; }
+    @media (max-width: 1100px) { .pp-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) { .pp-trust { grid-template-columns: minmax(0, 1fr); gap: 24px; } .pp-trust figure { grid-template-columns: 80px minmax(0, 1fr); } .pp-trust img { width: 80px; } .pp-motion { grid-template-columns: minmax(0, 1fr); } .pg-more.mails { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .pg-more.frames { grid-template-columns: minmax(0, 1fr) !important; } }
+  </style>  <main>
+    <h1 class="page-title reveal">hi, perpay.</h1>
+    <div class="grid12"><p class="c1-12 dd-sub reveal">della wirfel. product design, visual craft and motion. NYC.</p></div>
+
+
+    <section>
+      <div class="grid12"><p class="c1-3 label">why perpay</p><div class="c4-9"><p class="reveal">I have been looking for a position that fits both my design side, my BFA in graphic design from FIT NYC, and my analytical, precise, detail-oriented M.S. in data analysis and visualization. this role neatly utilizes both sides of my brain, and I would love a chance to chat about it in person.</p><p class="reveal" style="margin-top:1em">plus, I was born in PA, so this would be a welcome homecoming.</p></div></div>
+    </section>
+
+    <section id="trust">
+      <div class="grid12"><p class="c1-3 label">01 &middot; product thinking</p></div>
+      <p class="ap-big reveal">designing for <em>trust.</em></p>
+      <p class="ap-team reveal">none of the photo-cleaning apps I&rsquo;d tried felt trustworthy, so I made trust the brief for remi, my app concept. here are four decisions that came from it.</p>
+      <div class="pp-trust reveal"><figure><img width="600" height="1299" src="../01-name.jpg" alt="remi screen: always show what to do next" loading="lazy"><figcaption><span class="n">01</span><b>always show what to do next</b>the arrow lights up only after you type your name. continue also sits at the top of your photo review, so you never hunt for the way forward.</figcaption></figure><figure><img width="600" height="1299" src="../02-permission.jpg" alt="remi screen: explain before asking for access" loading="lazy"><figcaption><span class="n">02</span><b>explain before asking for access</b>the photo access screen promises your photos never leave your phone, and I signed it myself. tap &ldquo;don&rsquo;t allow&rdquo; and remi explains why, then lets you try again.</figcaption></figure><figure><img width="600" height="1299" src="../07-review.jpg" alt="remi screen: show remi at work" loading="lazy"><figcaption><span class="n">03</span><b>show remi at work</b>while remi sorts your photos, shapes rearrange on screen so you can see it working. every tap updates what&rsquo;s being removed, so you always know what will go.</figcaption></figure><figure><img width="600" height="1299" src="../08-confirm.jpg" alt="remi screen: let people undo" loading="lazy"><figcaption><span class="n">04</span><b>let people undo</b>before remi deletes anything, the last screen reminds you that you can restore any photo from your phone&rsquo;s recently deleted folder. knowing you can undo makes saying yes easier.</figcaption></figure></div>
+    </section>
+
+    <section>
+      <div class="grid12"><p class="c1-3 label">where remi started</p><div class="c4-9"><p class="reveal">remi was originally a problem I had, before it was sketches or wireframes. I&rsquo;ve used photo-cleaning apps before, and none of them felt trustworthy or smooth. I felt like a cash cow for pop-up advertisements. I started sketching out ideas and rambling to myself in my notes app on the train. then I launched adobe illustrator and wireframed every screen. that gave me a reliable backbone, made by me and me only.</p></div></div>
+    </section>
+
+    <section>
+      <div class="grid12"><p class="c1-3 label">remi, screen by screen</p><p class="c4-9 reveal">I wanted a clickable version because you don&rsquo;t know how the user flow will go until you&rsquo;ve experienced it yourself. the flow wasn&rsquo;t as smooth as it looked in the flats, so I reworked parts of the prototype until it led smoothly from A to B. I had my roommate use my prototype and notate anything that felt like a bump in the road. I used this to smooth out my user flow. <a href="../projects/remi.html#prototype" data-rp-launch>try remi &rarr;</a></p></div>
+      <div class="ap-flow reveal"><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../01-name.jpg" alt="remi name screen" loading="lazy"><span><b>01</b>name</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../02-permission.jpg" alt="remi permission screen" loading="lazy"><span><b>02</b>permission</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../03-loading.jpg" alt="remi loading screen" loading="lazy"><span><b>03</b>loading</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../04-home.jpg" alt="remi home screen" loading="lazy"><span><b>04</b>home</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../05-section.jpg" alt="remi season screen" loading="lazy"><span><b>05</b>season</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../06-cleaning.jpg" alt="remi cleaning screen" loading="lazy"><span><b>06</b>cleaning</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../07-review.jpg" alt="remi review screen" loading="lazy"><span><b>07</b>review</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../08-confirm.jpg" alt="remi confirm screen" loading="lazy"><span><b>08</b>confirm</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../09-success.jpg" alt="remi done screen" loading="lazy"><span><b>09</b>done</span></a></div>
+    </section>
+    <section id="motion">
+      <div class="grid12"><p class="c1-3 label">02 &middot; visuals &amp; motion</p></div>
+      <p class="ap-big reveal">motion with <em>a job to do.</em></p>
+      <p class="ap-team reveal">transitions inside a product, ads for a brand, and the hand-drawn work underneath it all. made in after effects, with some frame-by-frame drawn in procreate on my ipad.</p>
+      <a class="pp-try reveal" href="../projects/remi.html#prototype" data-rp-launch>try the remi prototype: watch the snowy forest thaw into the autumn road <span>&rarr;</span></a>
+      <div class="pp-motion reveal">
+        <div><p class="pg-sub" style="padding:0;margin:0 0 14px">rainwalk: three drink ads <span class="tag" style="margin-left:6px">FIT schoolwork</span></p>
+          <div class="pg-more ads" style="grid-template-columns:repeat(3, minmax(0, 1fr))"><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-raindrop-martini.mp4#t=5" muted playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>raindrop martini</figcaption></figure><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-dark-n-stormy.mp4#t=5" muted playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>dark n&rsquo; stormy</figcaption></figure><figure style="margin:0"><video class="apv apv-ad" src="../rainwalk-steeped-in-rain.mp4#t=5" muted playsinline preload="metadata" style="aspect-ratio:9 / 16"></video><figcaption>steeped in rain</figcaption></figure></div></div>
+        <div><p class="pg-sub" style="padding:0;margin:0 0 14px">timeless: hand-drawn stage visuals <span class="tag" style="margin-left:6px">FIT schoolwork</span></p>
+          <figure style="margin:0"><a class="ap-vlink" href="../projects/timeless.html"><video class="apv apv-best" src="../images/itsfinallyover_under25mb.mp4#t=23" data-from="23" data-to="41.5" muted playsinline preload="metadata" style="aspect-ratio:16 / 9"></video></a><figcaption style="font-size:13px;color:var(--muted);margin-top:10px">drawn by hand, animated frame by frame. see the whole thing &rarr;</figcaption></figure></div>
+      </div>
+    </section>
+
+    <section id="brand">
+      <div class="grid12"><p class="c1-3 label">03 &middot; brand &amp; design systems</p></div>
+      <p class="ap-big reveal">working within <em>the joanna vargas brand system.</em></p>
+      <p class="ap-team reveal">design work for joanna vargas, the new york skincare and spa brand, made alongside my role as content strategist there. the company computers only had figma, no adobe creative cloud, so I designed the original spa girl digest there.</p>
+      <p class="pg-sub">spa girl digest <span class="tag pro" style="margin-left:6px">joanna vargas</span></p>
+      <div class="pg-more reveal " style="grid-template-columns:repeat(5, minmax(0, 1fr))"><figure style="margin:0"><img width="816" height="1112" src="../images/web/spagirldigest_titlepic.jpg" alt="spa girl digest title story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1150" src="../images/1.png" alt="spa girl digest story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1144" src="../images/web/3.jpg" alt="the glass skin facial story" loading="lazy"></figure><figure style="margin:0"><img width="840" height="1144" src="../images/web/4.jpg" alt="ins + outs story" loading="lazy"></figure><figure style="margin:0"><img width="816" height="1112" src="../images/web/spagirldigest.jpg" alt="ins + outs story" loading="lazy"></figure></div>
+      <div class="grid12" style="margin-top:20px"><p class="c4-9 pg-cap reveal">joanna vargas taught me to balance beautiful, luxury embellishments like a script typeface with very readable, client-first calls to action. during my time as content strategist, we reached 1.26M monthly views.</p></div>
+      <p class="pg-sub">email newsletters <span class="tag pro" style="margin-left:6px">joanna vargas</span></p>
+      <div class="pg-more reveal mails" style="grid-template-columns:repeat(3, minmax(0, 200px))"><figure style="margin:0"><img width="614" height="3674" src="../images/web/compressed5.png" alt="joanna vargas add-ons email newsletter" loading="lazy"></figure><figure style="margin:0"><img width="613" height="3657" src="../images/web/ivtherapy-07.png" alt="IV therapy email newsletter" loading="lazy"></figure><figure style="margin:0"><img width="613" height="3657" src="../images/web/newMedical-08.png" alt="medical treatments email newsletter" loading="lazy"></figure></div>
+      <p class="pg-cap reveal pp-hint" style="padding:0 var(--pad);margin-top:10px">hover to scroll through each email.</p>
+    </section>
+
+    <section>
+      <div class="grid12"><p class="c1-3 label">research: showing numbers honestly</p><p class="c4-9 reveal">AI tends to hallucinate unless you prompt it directly to fix an issue. since we were working with data, I didn&rsquo;t want anything misconstrued to the public, so I went through every screen and picked apart what wasn&rsquo;t the most honest way to display information.</p></div>
+      <div class="grid12" style="margin-top:8px"><p class="c4-9 pg-cap reveal">from my NYC 311 data story: two complaint types, first each on its own scale, then on one shared scale.</p></div>
+      <div class="ap-scale reveal">
+        <figure><figcaption><b>before:</b> each complaint type on its own scale</figcaption>
+          <div class="ap-bars"><div><i class="mold" style="height:100%"></i><small><b>47</b>mold</small></div><div><i class="heat" style="height:100%"></i><small><b>37,141</b>heat</small></div></div></figure>
+        <figure><figcaption><b>after:</b> one shared scale</figcaption>
+          <div class="ap-bars"><div><i class="mold" style="height:2px"></i><small><b>47</b>mold</small></div><div><i class="heat" style="height:100%"></i><small><b>37,141</b>heat</small></div></div></figure>
+      </div>
+    </section>
+    <section id="frames">
+      <div class="grid12"><p class="c1-3 label">04 &middot; the same data, two stories</p></div>
+      <p class="ap-big reveal">not all sunshine <em>and butterflies.</em></p>
+      <p class="ap-team reveal">how can the same personal health data tell very different stories depending on how it&rsquo;s visualized? using my own ultrahuman ring, I left every number alone and changed only the design choices: ordering, scale, color and the treatment of missing data.</p>
+      <div class="pg-more reveal frames" style="grid-template-columns:repeat(2, minmax(0, 1fr))">
+        <figure style="margin:0"><a href="https://public.tableau.com/app/profile/della.wirfel/viz/BiometricsProjectFRAMINGA/FinalProjectFRAMINGA" target="_blank" rel="noopener"><img width="2400" height="1754" src="https://public.tableau.com/static/images/Bi/BiometricsProjectFRAMINGA/FinalProjectFRAMINGA/1.png" alt="tableau dashboard, frame a: recovery, steps and sleep shown chronologically, trending down with missing months labeled" loading="lazy"></a><figcaption><span class='tag'>CUNY grad school</span><b style="font-weight:500;color:var(--text)">frame a: decline.</b> shown chronologically, recovery peaks early and drops sharply through the summer. open in tableau &nearr;</figcaption></figure>
+        <figure style="margin:0"><a href="https://public.tableau.com/app/profile/della.wirfel/viz/BiometricsProjectFRAMINGB/FinalProjectFRAMINGB" target="_blank" rel="noopener"><img width="2400" height="1754" src="https://public.tableau.com/static/images/Bi/BiometricsProjectFRAMINGB/FinalProjectFRAMINGB/1.png" alt="tableau dashboard, frame b: the same values reordered into an upward progression" loading="lazy"></a><figcaption><span class='tag'>CUNY grad school</span><b style="font-weight:500;color:var(--text)">frame b: progress.</b> the exact same values, reordered into an upward progression. open in tableau &nearr;</figcaption></figure>
+      </div>
+      <div class="grid12" style="margin-top:24px"><p class="c4-9 reveal"><a href="../projects/reframing-the-same-body.html">see the full project &rarr;</a></p></div>
+    </section>
+
+    <section class="grid12">
+      <p class="c1-3 label">how I work</p>
+      <div class="c4-9">
+        <p class="reveal">I start every idea the old-school way: sketching, then wireframing, then critique. after I have a mostly polished prototype, I bring in AI to push it further, using my work as the bible.</p>
+        <p class="reveal" style="margin-top:1em">I push back on what I feel is done for quantity&rsquo;s sake instead of quality. I ask questions when my work could be more honest and equitable. I prioritize user experience and how people move through the product: even one catch can cheapen the look and cost us trust from our users.</p>
+        <p class="reveal" style="margin-top:1em">years of brutal art critiques taught me how to take advice, trust me. have a german professor and you will learn how to grow (we loved her).</p>
+      </div>
+    </section>
+    <section id="education">
+      <div class="grid12" style="margin-bottom:16px"><p class="c1-3 label">education</p></div>
+    <div class="row grid12 reveal">
+      <div class="when">2025–2027</div>
+      <div class="what">M.S. data analysis &amp; visualization<br><span class="label">CUNY graduate center, expected jan 2027</span></div>
+      <div class="detail"></div>
+    </div>
+    <div class="row grid12 reveal">
+      <div class="when">2023–2025</div>
+      <div class="what">B.F.A. graphic design<br><span class="label">fashion institute of technology</span></div>
+      <div class="detail">minors in art history and english. 3.6 GPA.</div>
+    </div>
+    </section>
+    <section class="grid12">
+      <p class="c1-3 label">more</p>
+      <div class="c4-12 file-links reveal"><a href="../Wirfel_Della.masterResume.ForWeb.pdf" target="_blank" rel="noopener">résumé <span>pdf &nearr;</span></a><a href="mailto:dellawirfel@gmail.com">email <span>dellawirfel@gmail.com</span></a><a href="../index.html">full portfolio <span>&rarr;</span></a></div>
+    </section>
+
+    <section class="grid12">
+      <p class="c4-12 big reveal">thank you for your time. I hope to hear from you soon.<br>della</p>
+    </section>
+    <section style="padding-top:0">
+      <a class="dd-cta reveal" href="../index.html"><span>explore my entire portfolio</span><span class="arr">&rarr;</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="grid12">
+      <div class="left">&copy; <span class="year-now"></span> della wirfel — new york</div>
+      <div class="right"><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">back to top &uarr;</a></div>
+    </div>
+  </footer>
+
+  <script src="../main.js?v=6"></script>
+  <script src="../remi-proto.js?v=7"></script>
+</body>
+</html>
