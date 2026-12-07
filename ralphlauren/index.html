@@ -22,76 +22,132 @@
     </nav>
   </header>
 
-  <main>
-    <h1 class="page-title reveal">hi, ralph lauren.</h1>
-    <div class="grid12"><p class="c1-12 dd-sub reveal">della wirfel, I marry data and design. NYC.</p></div>
 
-    <div class="marquee"><div class="marquee-track"><span>UX/UI</span><span class='dot'>●</span><span>luxury</span><span class='dot'>●</span><span>digital storytelling</span><span class='dot'>●</span><span>typography</span><span class='dot'>●</span><span>prototyping</span><span class='dot'>●</span><span>brand</span><span class='dot'>●</span><span>UX/UI</span><span class='dot'>●</span><span>luxury</span><span class='dot'>●</span><span>digital storytelling</span><span class='dot'>●</span><span>typography</span><span class='dot'>●</span><span>prototyping</span><span class='dot'>●</span><span>brand</span><span class='dot'>●</span></div></div>
+  <style>
+    /* ralph lauren page: work first. same grid, type, rules and orange as the rest of the site */
+    body.info { --muted: #6e6e73; }
+    .locator { display: none !important; }
+    main a:focus-visible, main button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .rl-sub2 { color: var(--muted); font-size: 15px; margin-top: 8px; }
+    .rl-links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+    .rl-links a { font-size: 15px; border-bottom: 1px solid var(--accent); padding: 4px 0; }
+    .rl-links a.rl-try { border: 1px solid var(--text); border-radius: 999px; padding: 9px 16px; }
+    .rl-links a.rl-try:hover { background: var(--text); color: #fff; }
+    .rl-hero { margin-top: 44px; padding: 0 var(--pad); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .rl-hero .rl-lab { grid-column: 1 / 4; font-size: 15px; line-height: 1.45; padding-top: 8px; }
+    .rl-hero .rl-lab b { display: block; font-weight: 400; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 10px; }
+    .rl-hero .rl-lab span { color: var(--muted); display: block; margin-bottom: 14px; }
+    .rl-hero .rl-lab a { display: inline-block; border-bottom: 1px solid var(--accent); }
+    .rl-railwrap { grid-column: 4 / 13; min-width: 0; }
+    .rl-rail { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 0 18px; outline: none; }
+    .rl-rail::-webkit-scrollbar { display: none; }
+    .rl-rail figure { flex: 0 0 calc((100% - 3 * var(--gap)) / 4.3); margin: 0; scroll-snap-align: start; }
+    .rl-rail a { display: block; }
+    .rl-rail img { width: 100%; display: block; border-radius: 22px; border: 1px solid #e6e3df; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 18px 40px -22px rgba(0,0,0,.35); }
+    .rl-rail figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; max-width: 32ch; }
+    .rl-rail figcaption b { font-weight: 400; color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    .rl-rail figcaption span { display: block; color: var(--muted); margin-top: 4px; }
+    .rl-draft { display: block; margin-top: 6px; font-size: 12px; }
+    .rl-cap { margin-top: 20px; }
+    .rl-cap .rl-rail figure { flex-basis: calc((100% - 4 * var(--gap)) / 5.3); }
+    .rl-nav { display: flex; gap: 12px; margin-top: 4px; }
+    .rl-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--text); background: transparent; color: var(--text); font-size: 15px; cursor: pointer; }
+    .rl-nav button:hover { background: var(--text); color: #fff; }
+    .rl-nav button:disabled { opacity: .3; cursor: default; background: transparent; color: var(--text); }
+    .rl-rest { padding: 0 var(--pad); margin-top: 28px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); }
+    .rl-rest figure { margin: 0; }
+    .rl-rest img { border-radius: 12px; }
+    .rl-rest figcaption { font-size: 13px; color: var(--muted); }
+    .rl-tech { list-style: none; }
+    .rl-tech li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--gap); border-top: 1px solid #ddd; padding: 10px 0 12px; font-size: 15px; }
+    .rl-tech li span:first-child { color: var(--muted); }
+    .rl-311 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--gap); align-items: center; margin-top: 28px; color: inherit; }
+    .rl-311 img { width: 100%; display: block; border: 1px solid #e6e3df; border-radius: 4px; }
+    .rl-311 p { font-size: 15px; line-height: 1.5; }
+    .rl-311 .go { display: inline-block; margin-top: 10px; border-bottom: 1px solid var(--accent); }
+    .ap-gal img, .ap-pair img { transform: none !important; }
+    @media (max-width: 1100px) { .rl-hero .rl-lab { grid-column: 1 / -1; padding-bottom: 20px; } .rl-railwrap { grid-column: 1 / -1; } }
+    @media (max-width: 760px) {
+      .rl-hero { display: block; margin-top: 28px; }
+      .rl-hero .rl-lab { display: none; }
+      .rl-rail figure { flex-basis: 58%; }
+      .rl-cap .rl-rail figure { flex: 0 0 44%; }
+      .rl-rail img { border-radius: 16px; }
+      .rl-tech li { grid-template-columns: 1fr; gap: 2px; }
+      .rl-311 { grid-template-columns: 1fr; }
+      .rl-links a { padding: 8px 0; }
+      .rl-links a.rl-try { padding: 11px 18px; }
+    }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".rl-railwrap").forEach(w => {
+      const r = w.querySelector(".rl-rail"), [p, n] = w.querySelectorAll(".rl-nav button");
+      const step = () => r.querySelector("figure").getBoundingClientRect().width + parseFloat(getComputedStyle(r).columnGap || 24);
+      const upd = () => { p.disabled = r.scrollLeft < 4; n.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 4; };
+      p.addEventListener("click", () => r.scrollBy({ left: -step(), behavior: "smooth" }));
+      n.addEventListener("click", () => r.scrollBy({ left: step(), behavior: "smooth" }));
+      r.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true });
+      r.addEventListener("keydown", e => { if (e.key === "ArrowRight") n.click(); if (e.key === "ArrowLeft") p.click(); });
+      upd();
+      });
+    });
+  </script>  <main>
+    <h1 class="page-title reveal">hi, ralph lauren.</h1>
+    <div class="grid12"><p class="c1-12 dd-sub reveal">della wirfel. digital experiences at the intersection of luxury, design and technology. NYC.</p><p class="c1-12 rl-sub2 reveal">B.F.A. graphic design, FIT &middot; M.S. data analysis &amp; visualization, CUNY graduate center, expected jan 2027</p><p class="c1-12 rl-links reveal"><a class="rl-try" href="../projects/remi.html#prototype" data-rp-launch>try the remi prototype &rarr;</a><a href="../Wirfel_Della.masterResume.ForWeb.pdf" target="_blank" rel="noopener">r&eacute;sum&eacute; pdf</a><a href="mailto:dellawirfel@gmail.com">dellawirfel@gmail.com</a><a href="../index.html">full portfolio</a></p></div>
+
+    <div class="rl-hero reveal"><div class="rl-lab"><b>remi</b><span>an AI-assisted photo-cleaning app I designed, screen by screen in the order you use it.</span><a href="../projects/remi.html#prototype" data-rp-launch>try the prototype &rarr;</a></div><div class="rl-railwrap"><div class="rl-rail" tabindex="0" aria-label="remi screens in order, scroll sideways"><figure><a href="../projects/remi.html#prototype" data-rp-launch aria-label="open the remi prototype at the name screen"><img src="../01-name.jpg" alt="remi name screen" width="600" height="1299"></a><figcaption><b>01</b>name</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch aria-label="open the remi prototype at the permission screen"><img src="../02-permission.jpg" alt="remi permission screen" width="600" height="1299"></a><figcaption><b>02</b>permission</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch aria-label="open the remi prototype at the loading screen"><img src="../03-loading.jpg" alt="remi loading screen" width="600" height="1299"></a><figcaption><b>03</b>loading</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch aria-label="open the remi prototype at the home screen"><img src="../04-home.jpg" alt="remi home screen" width="600" height="1299"></a><figcaption><b>04</b>home<span>your library sorted by season, like winter 2024, with big photos and lots of space.</span></figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch aria-label="open the remi prototype at the season screen"><img src="../05-section.jpg" alt="remi season screen" width="600" height="1299"></a><figcaption><b>05</b>season<span>one season up close, with &ldquo;clean this for me&rdquo; right under the photos.</span></figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch aria-label="open the remi prototype at the cleaning screen"><img src="../06-cleaning.jpg" alt="remi cleaning screen" width="600" height="1299" loading="lazy"></a><figcaption><b>06</b>cleaning</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch aria-label="open the remi prototype at the review screen"><img src="../07-review.jpg" alt="remi review screen" width="600" height="1299" loading="lazy"></a><figcaption><b>07</b>review<span>the tap-to-keep screen: &ldquo;tap faded images to keep what you want.&rdquo;</span></figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch aria-label="open the remi prototype at the confirm screen"><img src="../08-confirm.jpg" alt="remi confirm screen" width="600" height="1299" loading="lazy"></a><figcaption><b>08</b>confirm</figcaption></figure><figure><a href="../projects/remi.html#prototype" data-rp-launch aria-label="open the remi prototype at the done screen"><img src="../09-success.jpg" alt="remi done screen" width="600" height="1299" loading="lazy"></a><figcaption><b>09</b>done</figcaption></figure></div><div class="rl-nav"><button type="button" data-d="-1" aria-label="previous screens">&larr;</button><button type="button" data-d="1" aria-label="next screens">&rarr;</button></div></div></div>
+
+    <section>
+      <div class="grid12"><p class="c1-3 label">the prototype</p><div class="c4-9">
+        <p class="reveal">remi is an AI-assisted photo-cleaning app I designed in adobe illustrator. for the look I went after beauty brands like rhode instead of the usual utility apps: big photos, lots of space, and your library sorted by season. your photos never leave your phone, and I signed the permission screen myself.</p>
+        <p class="reveal" style="margin-top:1em">I built a clickable version because you don&rsquo;t know how a flow will go until you&rsquo;ve experienced it yourself. it wasn&rsquo;t as smooth as it looked in the flats. clicking through it showed me the little bumps in the road: a button that didn&rsquo;t exist yet, and a screen that didn&rsquo;t make sense at first, the tap-to-keep. so I added little notes and nudges along the way that help the user get where they need to be.</p>
+        <p class="reveal" style="margin-top:1em;color:var(--muted)">the prototype is a working click-through of the designed flow. the AI photo sorting itself is a proposed feature, not a built one.</p>
+        <p class="rl-links reveal"><a class="rl-try" href="../projects/remi.html#prototype" data-rp-launch>try the prototype &rarr;</a><a href="../projects/remi.html">the full remi page</a></p>
+      </div></div>
+    </section>
+
     <section class="grid12">
       <p class="c1-3 label">why ralph lauren</p>
       <div class="c4-9">
-        <p class="reveal">as an alumni of FIT, I have real-world experience with the fashion business. I interned for a NYFW show with alejandra alonso rojas, which is where I got a real sense of how a designer&rsquo;s vision can be communicated through product.</p>
-        <p class="reveal">if I could have any office I wanted, it would be the purple label office in the men&rsquo;s flagship mansion on the upper east side.</p>
+        <p class="reveal">as an alumna of FIT, I have real-world experience with the fashion business. I interned for a NYFW show with alejandra alonso rojas, which is where I got a real sense of how a designer&rsquo;s vision can be communicated through product.</p>
+        <p class="reveal">if I could have any office I wanted, it would be the purple label office in the men&rsquo;s flagship mansion on the upper east side. walking through it, the whole ralph lauren world becomes something you experience, not just look at. that&rsquo;s the feeling I want a screen to have too.</p>
       </div>
     </section>
 
     <section>
       <div class="grid12"><p class="c1-3 label">what luxury means to me</p></div>
       <p class="ap-big reveal">extreme attention to detail. <em>quality of experience</em> over quantity of cool effects.</p>
-      <div class="grid12" style="margin-top:32px"><p class="c4-9 reveal">luxury means extreme attention to detail, and minimal additional elements that would only cheapen the visuals. sticking to branding, and prioritizing quality of experience over quantity of cool effects.</p></div>
+      <div class="grid12" style="margin-top:32px"><p class="c4-9 reveal">that means stripping out the extra elements that would only cheapen the visuals, and staying true to the brand.</p></div>
     </section>
 
     <section>
       <div class="grid12"><p class="c1-3 label">joanna vargas</p><div class="c4-9"><p class="reveal">joanna vargas taught me to balance beautiful, luxury embellishments like a script typeface with very readable, client-first calls to action. a luxury product that looks pretty but isn&rsquo;t navigable or readable is no good.</p><p class="reveal" style="margin-top:1em">for spa girl digest, I was trying to enter the mindset of a 90&rsquo;s top spa, with iconic colors and visuals. during my time as content strategist, we reached 1.26M monthly views.</p></div></div>
-      <div class="ap-gal reveal"><img width="816" height="1112" src="../images/web/spagirldigest_titlepic.jpg" alt="spa girl digest title story" loading="lazy"><img width="840" height="1150" src="../1.png" alt="spa girl digest story" loading="lazy"><img width="840" height="1144" src="../images/web/3.jpg" alt="the glass skin facial story" loading="lazy"><img width="840" height="1144" src="../images/web/4.jpg" alt="ins + outs story" loading="lazy"></div>
-      <div class="ap-pair reveal"><img width="2000" height="1556" src="../images/YoureInvited_LIGHTER.JVNYC.jpg" alt="joanna vargas private party invitation" loading="lazy"><p>private party invitation for the launch of joanna&rsquo;s exosome facelift facial. <a href="../projects/joanna-vargas-brand.html">see the joanna vargas work &rarr;</a></p></div>
+      <div class="ap-gal reveal"><img width="816" height="1112" src="../images/web/spagirldigest_titlepic.jpg" alt="spa girl digest title story" loading="lazy"><img width="840" height="1150" src="../images/1.png" alt="spa girl digest story" loading="lazy"><img width="840" height="1144" src="../images/web/3.jpg" alt="the glass skin facial story" loading="lazy"><img width="840" height="1144" src="../images/web/4.jpg" alt="ins + outs story" loading="lazy"></div>
+      <div class="ap-pair reveal"><img width="2000" height="1556" src="../images/YoureInvited_LIGHTER.JVNYC.jpg" alt="joanna vargas private party invitation for the launch of the exosome facelift facial" loading="lazy"><p>private party invitation for the launch of joanna&rsquo;s exosome facelift facial. <a href="../projects/joanna-vargas-brand.html">see the joanna vargas work &rarr;</a></p></div>
     </section>
 
     <section>
-      <div class="grid12"><p class="c1-3 label">remi, an interface</p><p class="c4-9 reveal">I wanted a clickable version because you don&rsquo;t know how the user flow will go until you&rsquo;ve experienced it yourself. the flow wasn&rsquo;t as smooth as it looked in the flats, so I reworked parts of the prototype until it led smoothly from A to B. <a href="../projects/remi.html#prototype" data-rp-launch>try remi &rarr;</a></p></div>
-      <div class="ap-flow reveal"><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../01-name.jpg" alt="remi name screen" loading="lazy"><span><b>01</b>name</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../02-permission.jpg" alt="remi permission screen" loading="lazy"><span><b>02</b>permission</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../03-loading.jpg" alt="remi loading screen" loading="lazy"><span><b>03</b>loading</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../04-home.jpg" alt="remi home screen" loading="lazy"><span><b>04</b>home</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../05-section.jpg" alt="remi season screen" loading="lazy"><span><b>05</b>season</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../06-cleaning.jpg" alt="remi cleaning screen" loading="lazy"><span><b>06</b>cleaning</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../07-review.jpg" alt="remi review screen" loading="lazy"><span><b>07</b>review</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../08-confirm.jpg" alt="remi confirm screen" loading="lazy"><span><b>08</b>confirm</span></a><span class="arr">&rarr;</span><a href="../projects/remi.html#prototype" data-rp-launch><img width="600" height="1299" src="../09-success.jpg" alt="remi done screen" loading="lazy"><span><b>09</b>done</span></a></div>
+      <div class="grid12"><p class="c1-3 label">how I design</p><div class="c4-9">
+        <p class="reveal">I start every idea the old-school way: sketching, then wireframing, then critique. years of brutal art critiques taught me how to take advice, trust me. have a german professor and you will learn how to grow (we loved her).</p>
+        <p class="reveal" style="margin-top:1em">my graphic design training comes with a technical side. the idea, the layout and every visual choice are mine. when a design needs heavy code behind it, like a clickable prototype or a scroll story, I use AI tools to help build it, with my design files as the bible.</p>
+      </div></div>
+      <div class="grid12" style="margin-top:28px"><p class="c1-3 label">tools</p><div class="c4-9"><ul class="rl-tech reveal">
+        <li><span>design</span><span>figma, adobe creative suite</span></li>
+        <li><span>build + prototype</span><span>HTML, CSS, javascript, interactive prototyping, claude code, cursor</span></li>
+        <li><span>data</span><span>python, SQL, tableau, data analysis + visualization</span></li>
+      </ul>
+      <a class="rl-311 reveal" href="../projects/nyc-311-housing.html"><img src="../images/nyc311-thumb.svg" alt="NYC 311 housing and health complaints, one line per zip code over a map of new york" loading="lazy"><p>NYC 311: housing &amp; health. my original tableau workbook was static, so I turned it into a story that unfolds part by part as you scroll. <span class="go">see the data story &rarr;</span></p></a>
+      </div></div>
+      <div class="grid12" style="margin-top:44px"><p class="c1-3 label">capstone <span class="rl-draft">draft &middot; in progress</span></p><div class="c4-9"><p class="reveal">my capstone, a data app for seeing patterns between how you feel, how you live and what your body records. eight screens from my draft, from the first open to a single day up close. it&rsquo;s still in progress, expected jan 2027.</p></div></div>
+      <div class="grid12"><div class="c4-12 rl-railwrap rl-cap reveal"><div class="rl-rail" tabindex="0" aria-label="capstone app screens, scroll sideways"><figure><img src="../images/capstone-01-onboarding.jpg" alt="capstone app, onboarding screen" width="640" height="1389" loading="lazy"><figcaption><b>01</b>onboarding</figcaption></figure><figure><img src="../images/capstone-02-check-in.jpg" alt="capstone app, check-in screen" width="640" height="1389" loading="lazy"><figcaption><b>02</b>check-in</figcaption></figure><figure><img src="../images/capstone-03-today.jpg" alt="capstone app, today screen" width="640" height="1389" loading="lazy"><figcaption><b>03</b>today</figcaption></figure><figure><img src="../images/capstone-04-pattern.jpg" alt="capstone app, pattern screen" width="640" height="1389" loading="lazy"><figcaption><b>04</b>pattern</figcaption></figure><figure><img src="../images/capstone-05-pattern-detail.jpg" alt="capstone app, pattern close-up screen" width="640" height="1389" loading="lazy"><figcaption><b>05</b>pattern close-up</figcaption></figure><figure><img src="../images/capstone-06-timeline.jpg" alt="capstone app, timeline screen" width="640" height="1389" loading="lazy"><figcaption><b>06</b>timeline</figcaption></figure><figure><img src="../images/capstone-07-explore.jpg" alt="capstone app, explore screen" width="640" height="1389" loading="lazy"><figcaption><b>07</b>explore</figcaption></figure><figure><img src="../images/capstone-08-day-detail.jpg" alt="capstone app, day detail screen" width="640" height="1389" loading="lazy"><figcaption><b>08</b>day detail</figcaption></figure></div><div class="rl-nav"><button type="button" aria-label="previous screens">&larr;</button><button type="button" aria-label="next screens">&rarr;</button></div></div></div>
     </section>
+
     <section class="grid12">
-      <p class="c1-3 label">the look</p>
-      <div class="c4-9">
-        <p class="reveal">for the look I went after beauty brands like rhode instead of the usual utility apps, so big photos, lots of space, and your library sorted by season like winter 2024. your photos never leave your phone, and I signed the permission screen myself.</p>
-      </div>
+      <p class="c1-3 label">more work</p>
+      <div class="c4-12 file-links reveal"><a href="../projects/timeless.html">timeless <span>a hand-drawn stage animation &rarr;</span></a><a href="../schoolwork/#youth-aging">youth / aging <span>hand-folded posters &rarr;</span></a><a href="../schoolwork/">schoolwork <span>packaging, books, motion &rarr;</span></a><a href="../projects.html">all projects <span>&rarr;</span></a></div>
     </section>
-    <section class="grid12">
-      <p class="c1-3 label">trained at FIT</p>
-      <div class="c4-9">
-        <p class="reveal">years of brutal art critiques taught me how to take advice, trust me. have a german professor and you will learn how to grow (we loved her).</p>
-      </div>
-    </section>
-    <section>
-      <div class="grid12" style="margin-bottom:28px"><p class="c1-3 label">work to start with</p><p class="c4-12"><a href="../projects.html">all projects &rarr;</a></p></div>
-      <div class="dd-cards">
-      <div class="dd-card reveal">
-        <a href="../projects/joanna-vargas-brand.html">
-          <div class="dd-img"><img width="2406" height="1922" src="../images/web/Feed_IDEAL.JV.jpg" alt="joanna vargas collateral" loading="lazy" style="object-position:center"></div>
-          <div class="dd-meta"><span class="n">01</span><span>social, email &amp; print</span></div>
-          <h3>joanna vargas collateral &rarr;</h3>
-          <p>joanna vargas taught me to balance beautiful, luxury embellishments like a script typeface with very readable, client-first calls to action.</p>
-        </a>
-      </div>
-      <div class="dd-card reveal">
-        <a href="../projects/remi.html" data-rp-launch>
-          <div class="dd-img"><img width="800" height="560" src="../remi-thumb.jpg" alt="remi" loading="lazy" style="object-position:center"></div>
-          <div class="dd-meta"><span class="n">02</span><span>tap to try the prototype</span></div>
-          <h3>remi &rarr;</h3>
-          <p>an AI-assisted photo-cleaning app, made by the girls, for the girls.</p>
-        </a>
-      </div>
-      <div class="dd-card reveal">
-        <a href="../projects/timeless.html">
-          <div class="dd-img"><img width="1920" height="1400" src="../timeless-14.png" alt="timeless" loading="lazy" style="object-position:center"></div>
-          <div class="dd-meta"><span class="n">03</span><span>motion &amp; illustration</span></div>
-          <h3>timeless &rarr;</h3>
-          <p>a hand-drawn stage background for &quot;timeless&quot; by the weeknd &amp; playboi carti. making it was like plugging my drawing skills into a boombox and saying: now SYNC.</p>
-        </a>
-      </div>
-      </div>
-    </section>
+
     <section id="education">
       <div class="grid12" style="margin-bottom:16px"><p class="c1-3 label">education</p></div>
     <div class="row grid12 reveal">
