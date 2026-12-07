@@ -146,7 +146,7 @@
       .ap-print { flex-direction: column; gap: 24px; }
       .ap-print figure { flex: none; width: 100%; }
       .ap-print figure:nth-child(2) { width: 62%; }
-      .pg-more.sgd { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; scrollbar-width: none; }
+      .pg-more.sgd { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); gap: 10px; scrollbar-width: none; }
       .pg-more.sgd::-webkit-scrollbar { display: none; }
       .pg-more.sgd figure { flex: 0 0 44%; scroll-snap-align: start; }
       .ap-rail { gap: 14px; }
@@ -225,13 +225,21 @@
   <style>
     /* apple page: every block snaps to the site's 12-column grid (same --pad margins and --gap gutters as the header and text) */
     .ap-lead { color: var(--muted); font-size: 15px; line-height: 1.5; }
+    /* rainwalk ads: on the white page, no outline, just the softest apple-style shadow */
+    #apple-grid .pg-more.ads { padding-top: 8px; padding-bottom: 28px; }
+    #apple-grid .pg-more.ads video { border: 0; border-radius: 12px; background: #fff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 6px 16px rgba(0, 0, 0, .05), 0 22px 48px -18px rgba(0, 0, 0, .12); }
+    #apple-grid .pg-more.ads figcaption { margin-top: 14px; }
+    @media (max-width: 760px) { #apple-grid .pg-more.ads { gap: 12px !important; } #apple-grid .pg-more.ads video { border-radius: 8px; } }
     #apple-grid img[src$="process-youth-aging.jpg"] { clip-path: inset(20%); transform: scale(1.6667); }
     @media (min-width: 761px) {
       #apple-grid .pg-more, #apple-grid .ap-print, #apple-grid .ap-card, #apple-grid .pg-pack { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; column-gap: var(--gap) !important; row-gap: 28px; max-width: none !important; padding: 0 var(--pad); }
       #apple-grid .pg-more > figure, #apple-grid .ap-print > figure { grid-column: span 3; }
       #apple-grid .pg-more.one > figure { grid-column: 1 / -1; }
       #apple-grid .pg-more.sgd > figure { grid-column: span 2; }
-      #apple-grid .pg-more.ads > figure, #apple-grid .pg-more.cutp > figure { grid-column: span 3; }
+      #apple-grid .pg-more.cutp > figure { grid-column: span 3; }
+      #apple-grid .pg-more.ads > figure { grid-column: span 4; justify-self: center; }
+      #apple-grid .pg-more.ads video { width: auto; height: min(66vh, calc((100vw - 2 * var(--pad) - 2 * var(--gap)) / 3 * 16 / 9)); }
       #apple-grid .ap-print { align-items: end; }
       #apple-grid .ap-print > figure:nth-child(1) { grid-column: 1 / 8; }
       #apple-grid .ap-print > figure:nth-child(2) { grid-column: 8 / 12; }
@@ -243,9 +251,9 @@
       #apple-grid .ap-rail { gap: var(--gap); }
     }
     @media (min-width: 761px) and (max-width: 1100px) {
-      #apple-grid .pg-more.ads > figure, #apple-grid .pg-more.cutp > figure { grid-column: span 3; }
+      #apple-grid .pg-more.cutp > figure { grid-column: span 3; }
       #apple-grid .pg-more.tiles > figure, #apple-grid .pg-more.proc > figure, #apple-grid .pg-more.deckrow > figure { grid-column: span 6; }
-      #apple-grid .pg-more.sgd { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--gap); scrollbar-width: none; }
+      #apple-grid .pg-more.sgd { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); gap: var(--gap); scrollbar-width: none; }
       #apple-grid .pg-more.sgd > figure { flex: 0 0 calc((100% - 3 * var(--gap)) / 4); scroll-snap-align: start; }
       #apple-grid .ap-print > figure:nth-child(1) { grid-column: 1 / 8; }
       #apple-grid .ap-print > figure:nth-child(2) { grid-column: 8 / 13; }
@@ -253,7 +261,8 @@
       #apple-grid .pg-pack > img { grid-column: 1 / 7; }
       #apple-grid .pg-pack > div { grid-column: 7 / 13; }
     }
-  </style>  <main id="apple-grid">
+  </style>
+  <main id="apple-grid">
     <h1 class="page-title reveal">hi, apple.</h1>
     <div class="grid12"><p class="c1-12 dd-sub reveal">della wirfel. graphic design, motion and screens. NYC.</p></div>
 
