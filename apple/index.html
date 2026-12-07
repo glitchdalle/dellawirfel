@@ -104,6 +104,21 @@
     .pg-more.proc img { aspect-ratio: 4 / 5; object-fit: cover; }
     .ap-files a { margin-right: 14px; white-space: nowrap; }
     .pg-pack.ap-311 { max-width: 1100px; }
+    .ap-rail-wrap { margin-top: 24px; }
+    .ap-rail { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--pad) 22px; scroll-padding: 0 var(--pad); scrollbar-width: none; -webkit-overflow-scrolling: touch; outline: none; }
+    .ap-rail::-webkit-scrollbar { display: none; }
+    .ap-rail figure { flex: 0 0 min(72%, 900px); margin: 0; scroll-snap-align: start; }
+    .ap-rail .spread { position: relative; overflow: hidden; border-radius: 2px; box-shadow: 0 22px 44px -26px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.06); }
+    .ap-rail .spread::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 7%; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(0,0,0,.14) 50%, transparent); pointer-events: none; }
+    .ap-rail img, .ap-rail-wrap.in img { width: 100%; height: auto; display: block; transform: none; }
+    .ap-rail figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .ap-rail figcaption .n { color: var(--accent); margin-right: 10px; font-variant-numeric: tabular-nums; }
+    .ap-rail-nav { display: flex; align-items: center; gap: 14px; padding: 4px var(--pad) 0; font-size: 13px; color: var(--muted); }
+    .ap-rail-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--text); background: transparent; color: var(--text); font-size: 15px; cursor: pointer; transition: background .2s, color .2s; }
+    .ap-rail-nav button:hover { background: var(--text); color: var(--bg, #fff); }
+    .ap-rail-nav button:disabled { opacity: .3; cursor: default; background: transparent; color: var(--text); }
+    .pg-more.cutp img { aspect-ratio: 1 / 1; object-fit: cover; }
+    .apv-web { background: #fff; border: 1px solid #e6e3df; }
     .pg-pack.ap-311 img { border: 1px solid #e6e3df; border-radius: 4px; }
     .pg-more.deckrow canvas { width: 100%; aspect-ratio: 1224 / 792; display: block; background: #fff; border: 1px solid #e6e3df; border-radius: 4px; }
     .ap-fa { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 32px; padding: 0 var(--pad); margin-top: 40px; align-items: center; color: inherit; text-decoration: none; }
@@ -117,6 +132,9 @@
       .pg-more.ads { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
       .pg-more.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
       .pg-more.deckrow { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .ap-rail { gap: 14px; }
+      .ap-rail figure { flex-basis: 86%; }
+      .pg-more.cutp { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
       .ap-fa { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 16px; }
     }
   </style>
@@ -145,6 +163,16 @@
     document.addEventListener("DOMContentLoaded", () => {
       const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: "200px" });
       document.querySelectorAll("video.apv:not(.apv-ad):not(.apv-full)").forEach(v => io.observe(v));
+      // the NYPL spreads: a sideways rail you can swipe, scroll or step through
+      document.querySelectorAll(".ap-rail-wrap").forEach(w => {
+        const r = w.querySelector(".ap-rail"), figs = [...r.children], cnt = w.querySelector(".ap-rail-count"), [prev, next] = w.querySelectorAll(".ap-rail-nav button");
+        const idx = () => { let best = 0, d = 1e9; figs.forEach((f, i) => { const x = Math.abs(f.offsetLeft - r.scrollLeft - figs[0].offsetLeft); if (x < d) { d = x; best = i; } }); return best; };
+        const upd = () => { const i = idx(); cnt.textContent = String(i + 1).padStart(2, "0") + " / " + String(figs.length).padStart(2, "0"); prev.disabled = i === 0; next.disabled = i === figs.length - 1; };
+        w.querySelectorAll(".ap-rail-nav button").forEach(b => b.addEventListener("click", () => { const i = Math.max(0, Math.min(figs.length - 1, idx() + +b.dataset.dir)); r.scrollTo({ left: figs[i].offsetLeft - figs[0].offsetLeft, behavior: "smooth" }); }));
+        r.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true });
+        r.addEventListener("keydown", e => { if (e.key === "ArrowRight") next.click(); if (e.key === "ArrowLeft") prev.click(); });
+        upd();
+      });
       // the full timeless video shows a frame from 0:30 until someone presses play, then starts from the beginning
       document.querySelectorAll("video.apv-full").forEach(v => v.addEventListener("play", () => { if (!v.dataset.started) { v.dataset.started = 1; v.currentTime = 0; } }));
       // timeless shows its strongest stretch (the title through the green orb) on a loop; the full piece is on its project page
@@ -190,7 +218,6 @@
     <section id="screens">
       <div class="grid12"><p class="c1-3 label">01 &middot; screens</p></div>
       <p class="ap-big reveal">screens people <em>live with.</em></p>
-      <p class="ap-team reveal">remi, my app concept, screen by screen.</p>
     </section>
 
     <section>
@@ -234,6 +261,9 @@
       <p class="ap-team reveal">work made to live in a store, on a bar or out on the street.</p>
       <p class="pg-sub">at FIT</p>
       <div class="pg-more reveal tiles" style="grid-template-columns:repeat(4, minmax(0, 1fr))"><figure style="margin:0"><img width="1600" height="1063" src="../images/lathermockup.png" alt="lather packaging: a body tube, a hair pump bottle and a serum dropper" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>lather: packaging</figcaption></figure><figure style="margin:0"><img width="1400" height="934" src="../images/rainwalk-napkins.jpg" alt="rainwalk napkins" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>rainwalk: napkins</figcaption></figure><figure style="margin:0"><img width="1800" height="1140" src="../images/rainwalk-menu-stand.jpg" alt="rainwalk menu on the bar" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>rainwalk: menu</figcaption></figure><figure style="margin:0"><img width="1306" height="918" src="../images/sadiesmockup.png" alt="sadie&rsquo;s menu" loading="lazy"><figcaption><a class='tag' href="../schoolwork/">FIT schoolwork</a>sadie&rsquo;s: menu</figcaption></figure></div>
+      <p class="pg-sub">ornamentalism in the NYPL: a printed book <a class="tag" style="margin-left:6px" href="../schoolwork/">FIT schoolwork</a></p>
+      <div class="ap-rail-wrap reveal"><div class="ap-rail" tabindex="0" aria-label="spreads from ornamentalism in the NYPL, scroll sideways"><figure><div class="spread"><img src="../images/nypl-creating-the-library.jpg" alt="creating the library spread: the astor and lenox collections drawn as stacks of books" loading="lazy"></div><figcaption><span class="n">01</span>creating the library</figcaption></figure><figure><div class="spread"><img src="../images/nypl-key-figures.jpg" alt="key figures spread: tilden, lenox and astor" loading="lazy"></div><figcaption><span class="n">02</span>key figures</figcaption></figure><figure><div class="spread"><img src="../images/nypl-marble.jpg" alt="marble in the library spread, with a map of vermont" loading="lazy"></div><figcaption><span class="n">03</span>marble in the library</figcaption></figure></div><div class="ap-rail-nav"><button type="button" data-dir="-1" aria-label="previous spread">&larr;</button><span class="ap-rail-count">01 / 03</span><button type="button" data-dir="1" aria-label="next spread">&rarr;</button></div></div>
+      <div class="pg-more reveal cutp" style="grid-template-columns:repeat(3, minmax(0, 220px))"><figure style="margin:0"><img src="../images/nypl-cutpaper-cutting.jpg" alt="cutting the paper flowers by hand with an x-acto knife" loading="lazy"><figcaption>cutting the flowers by hand</figcaption></figure><figure style="margin:0"><img src="../images/nypl-cutpaper-book.jpg" alt="the finished book held open, paper flowers over the pages" loading="lazy"><figcaption>the finished book</figcaption></figure><figure style="margin:0"><img src="../images/nypl-cutpaper-standing.jpg" alt="the book standing open, hand-cut flowers layered over the photos" loading="lazy"><figcaption>layered over the pages</figcaption></figure></div>
       <div class="grid12" style="margin-top:28px"><p class="c4-9 reveal"><a href="../schoolwork/">see all my schoolwork &rarr;</a></p></div>
     </section>
 
