@@ -1,6 +1,6 @@
 // della wirfel — projects menu. loaded by main.js on every page.
 // clicking "projects" in the header drops down a panel: selected work (large, emphasized) beside all projects.
-// the lists are read from the site's own index.html (selected work) and projects.html (all projects),
+// the lists are read from the site's own index.html (selected work: the links marked data-sel, or its project list) and projects.html (all projects),
 // so they always match those pages; nothing to keep in sync here.
 (function () {
   const link = [...document.querySelectorAll(".site-header nav a")].find(a => a.textContent.trim() === "projects");
@@ -51,13 +51,14 @@
   // read both lists from the site's own pages
   const read = async (page, sel) => {
     const res = await fetch(new URL(page, root)); const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-    return [...doc.querySelectorAll(sel)].map(a => ({ href: new URL(a.getAttribute("href"), new URL(page, root)).href, name: (a.querySelector(".name") || a).textContent.trim() }));
+    return [...doc.querySelectorAll(sel)].map(a => ({ href: new URL(a.getAttribute("href"), new URL(page, root)).href, name: a.dataset.name || (a.querySelector(".name") || a).textContent.trim() }));
   };
   let built = false;
   async function build() {
     if (built) return; built = true;
     try {
-      const [selected, all] = await Promise.all([read("index.html", ".plist li a"), read("projects.html", ".plist li a")]);
+      let [selected, all] = await Promise.all([read("index.html", "a[data-sel]"), read("projects.html", ".plist li a")]);
+      if (!selected.length) selected = await read("index.html", ".plist li a");          // older home pages: the project list itself
       const isSel = new Set(selected.map(p => p.href));
       menu.innerHTML =
         `<div class="pm-sel"><h3>selected work</h3>${selected.map((p, i) => `<a href="${p.href}"><span>${String(i + 1).padStart(2, "0")}</span>${p.name}</a>`).join("")}</div>` +
