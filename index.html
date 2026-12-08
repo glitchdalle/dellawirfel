@@ -5,9 +5,102 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>index — della wirfel</title>
   <meta name="description" content="della wirfel — data visualization &amp; product designer, new york.">
+  <link rel="preload" as="image" href="remi-mockup.jpg" fetchpriority="high">
   <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="remi-proto.css?v=3">
+  <style>
+    /* home: the work first. same grid, type, rules and orange as the rest of the site; these styles only live on this page */
+    body.hp { --muted: #6e6e73; }
+    .hp .locator { display: none !important; }
+    .hp main { padding-top: 104px; }
+    .hp section { padding-top: 0; }
+    .hp main a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    /* everything on the first screen is there right away: a short fade on load, nothing waits for scroll */
+    .hp-in { opacity: 0; animation: hpIn .7s var(--ease) forwards; }
+    .hp-d1 { animation-delay: .08s; } .hp-d2 { animation-delay: .16s; } .hp-d3 { animation-delay: .24s; }
+    @keyframes hpIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* intro */
+    .hp-name { font-family: var(--type-font); font-size: clamp(64px, 9.4vw, 168px); font-weight: 300; letter-spacing: -0.045em; line-height: .86; padding: 0 var(--pad); margin-left: -.04em; }
+    .hp-msg { grid-column: 1 / 10; margin-top: 18px; font-family: var(--type-font); font-weight: 300; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.22; letter-spacing: -0.015em; }
+    .hp-meta { margin-top: 30px; row-gap: 14px; align-items: end; }
+    .hp-meta { align-items: start; }
+    .hp-meta .hm-1 { grid-column: 1 / 4; } .hp-meta .hm-2 { grid-column: 4 / 7; } .hp-meta .hm-3 { grid-column: 7 / 11; }
+    .hp-meta .hm-v { font-size: 15px; font-weight: 400; letter-spacing: 0; line-height: 1.35; max-width: 36ch; }
+    .hp-links { grid-column: 1 / 13; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+    .hp-links a { font-size: 15px; border-bottom: 1px solid var(--accent); padding: 3px 0; }
+    .hp-links a.hp-try { border: 1px solid var(--text); border-radius: 999px; padding: 9px 16px; }
+    .hp-links a.hp-try:hover { background: var(--text); color: #fff; }
+
+    /* the work */
+    .hp-hero { display: block; position: relative; margin-top: 36px; overflow: hidden; color: inherit; background: #ece9e5; }
+    .hp-hero img { width: 100%; height: min(76vh, 62vw); object-fit: cover; object-position: 50% 30%; display: block; transition: transform 1.2s var(--ease); }
+    .hp-hero:hover img { transform: scale(1.015); }
+    .hp-hero:hover { color: inherit; }
+    .hp-pill { position: absolute; left: var(--pad); bottom: 18px; background: #fff; padding: 8px 14px; border-radius: 999px; font-size: 13px; box-shadow: 0 6px 18px -8px rgba(0,0,0,.3); }
+    .hp-cap { margin-top: 14px; align-items: baseline; }
+    .hp-cap .n { grid-column: 1 / 4; }
+    .hp-cap .n b { font-weight: 400; color: var(--accent); margin-right: 10px; font-variant-numeric: tabular-nums; }
+    .hp-cap .n span { color: var(--muted); }
+    .hp-cap p { grid-column: 4 / 10; color: var(--muted); line-height: 1.45; }
+    .hp-cap a.go { grid-column: 10 / 13; justify-self: end; border-bottom: 1px solid var(--accent); }
+    .hp-pair { margin-top: 64px; row-gap: 48px; }
+    .hp-pair .tile { grid-column: 6 / 13; color: inherit; display: block; }
+    .hp-pair .tile.nyc { grid-column: 1 / 6; }
+    .hp-pair .tile:hover { color: inherit; }
+    .hp-pair .frame { height: clamp(320px, 42vw, 680px); overflow: hidden; background: #fff; border: 1px solid #e6e3df; }
+    .hp-pair .frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+    .hp-pair .tile:hover img { transform: scale(1.02); }
+    .hp-pair .t { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; margin-top: 14px; }
+    .hp-pair .t b { font-weight: 400; }
+    .hp-pair .t b i { font-style: normal; color: var(--accent); margin-right: 10px; font-variant-numeric: tabular-nums; }
+    .hp-pair .t span { color: var(--muted); }
+    .hp-pair .t p { grid-column: 1 / -1; color: var(--muted); line-height: 1.45; max-width: 52ch; }
+    .hp-pair .t em { font-style: normal; border-bottom: 1px solid var(--accent); }
+    .hp-pair .tile:hover .t em { color: var(--accent); }
+
+    /* the rest, as the list the site has always had (hover a row to see it) */
+    .hp-more { margin-top: 112px; }
+    .hp-more .plist li a { font-size: clamp(24px, 2.6vw, 40px); }
+    /* schoolwork: a full row like the others, in the purple + cap the projects menu uses for it */
+    .hp-school a { color: #6a4bc4; }
+    .hp-school .name { display: flex; align-items: center; gap: .32em; margin-left: -1.12em; }   /* the cap hangs left, so "schoolwork" lines up with the names above */
+    .hp-school .name svg { width: .8em; height: .8em; flex: none; }
+    .hp-school .tags, .hp-school .year { color: #6a4bc4; opacity: .8; }
+    .hp-school a:hover, .hp-school a:hover .tags, .hp-school a:hover .year { color: var(--accent); opacity: 1; }
+    .hp-end { margin-top: 96px; }
+    .hp-end .big { grid-column: 4 / 13; }
+    .hp-end .big a { border-bottom: 1px solid var(--accent); }
+
+    @media (max-width: 1000px) {
+      .hp-msg { grid-column: 1 / 13; }
+      .hp-meta .hm-1 { grid-column: 1 / 5; } .hp-meta .hm-2 { grid-column: 5 / 9; } .hp-meta .hm-3 { grid-column: 9 / 13; }
+      .hp-cap p { grid-column: 4 / 13; } .hp-cap a.go { grid-column: 4 / 13; justify-self: start; margin-top: 8px; }
+    }
+    @media (max-width: 760px) {
+      .hp main { padding-top: 92px; }
+      .hp-name { font-size: 21vw; }
+      .hp-meta .hm-1, .hp-meta .hm-2, .hp-meta .hm-3 { grid-column: 1 / 13; }
+      .hp-links { gap: 4px 18px; } .hp-links a { padding: 8px 0; } .hp-links a.hp-try { padding: 12px 18px; flex-basis: 100%; text-align: center; margin-bottom: 4px; }
+      .hp-hero { margin-top: 28px; }
+      .hp-hero img { height: auto; aspect-ratio: 4 / 3.4; }
+      .hp-pill { left: 12px; bottom: 12px; }
+      .hp-cap .n, .hp-cap p, .hp-cap a.go { grid-column: 1 / 13; }
+      .hp-cap p { margin-top: 4px; }
+      .hp-pair { margin-top: 48px; row-gap: 40px; }
+      .hp-pair .tile, .hp-pair .tile.nyc { grid-column: 1 / 13; }
+      .hp-pair .frame { height: auto; aspect-ratio: 2000 / 1556; }
+      .hp-pair .nyc .frame { aspect-ratio: 1100 / 1223; }
+      .hp-more { margin-top: 80px; }
+      .hp-cap a.go, .hp-more a[href="projects.html"], .hp-end .big a { display: inline-block; padding: 12px 0 3px; }
+      .hp-pair .t { grid-template-columns: 1fr; gap: 2px; }
+      .hp-pair .t p { margin-top: 6px; }
+      .hp-end .big { grid-column: 1 / 13; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hp-in { opacity: 1; animation: none; } }
+  </style>
 </head>
-<body class="home info">
+<body class="hp info">
 
   <header class="site-header grid12">
     <a class="logo" href="index.html">della wirfel</a>
@@ -20,72 +113,42 @@
   </header>
 
   <main>
-    <!-- typed intro: the name is already there; scrolling types the rest. edit the words inside each class="seg".
-         the two links at the end are the "choose" buttons. -->
-    <section class="type-hero" aria-label="intro">
-      <div class="type-sticky">
-        <div class="hero-meta grid12">
-          <p class="hm hm-1"><span class="label">practice</span><span class="hm-v">data visualization &amp; product designer</span></p>
-          <p class="hm hm-2"><span class="label">based in</span><span class="hm-v">NYC</span></p>
-          <p class="hm hm-3"><span class="label">currently</span><span class="hm-s">open to full-time, freelance &amp; contract work</span></p>
-        </div>
-        <div class="type-body">
-          <h1 class="type-name"><span>della</span> <span>wirfel</span></h1>
-          <p class="type-msg"><span class="seg">: is a data visualization &amp; product designer based in NYC. she makes complicated information clear, and nice to look at. </span><span class="seg">to start, choose: </span><a class="seg pick pick-data" href="projects/cuny-dissertations.html">data</a><span class="seg"> or </span><a class="seg pick pick-design" href="projects/remi.html">design</a><span class="seg">.</span></p>
-        </div>
-        <p class="type-hint">scroll &darr;</p>
+    <h1 class="hp-name hp-in">della wirfel</h1>
+    <div class="grid12"><p class="hp-msg hp-in hp-d1">data visualization &amp; product designer based in NYC. I make complicated information clear, and nice to look at.</p></div>
+    <div class="grid12 hp-meta hp-in hp-d2">
+      <p class="hm hm-1"><span class="label">tools</span><span class="hm-v">figma, adobe creative suite, tableau, python, HTML/CSS/javascript</span></p>
+      <p class="hm hm-2"><span class="label">currently</span><span class="hm-v">open to full-time, freelance &amp; contract work</span></p>
+      <p class="hm hm-3"><span class="label">education</span><span class="hm-v">M.S. data analysis &amp; visualization, CUNY graduate center, expected jan 2027<br>B.F.A. graphic design, FIT</span></p>
+      <p class="hp-links"><a class="hp-try" href="projects/remi.html#prototype" data-rp-launch>try the remi prototype &rarr;</a><a href="Wirfel_Della.masterResume.ForWeb.pdf" target="_blank" rel="noopener">r&eacute;sum&eacute;</a><a href="mailto:dellawirfel@gmail.com">email</a><a href="https://www.linkedin.com/in/dellawirfel/" target="_blank" rel="noopener">linkedin</a></p>
+    </div>
+
+    <section aria-label="selected work">
+      <a class="hp-hero hp-in hp-d3" href="projects/remi.html#prototype" data-rp-launch aria-label="remi: open the clickable prototype"><img src="remi-mockup.jpg" alt="remi app screens, isometric mockup" width="2000" height="1400" fetchpriority="high"><span class="hp-pill">remi, an app I designed &middot; try it &rarr;</span></a>
+      <div class="grid12 hp-cap hp-in hp-d3"><p class="n"><b>01</b>remi <span>&middot; product design</span></p><p>an AI-assisted photo-cleaning app I designed, with a clickable prototype you can tap through.</p><a class="go" href="projects/remi.html" data-sel data-name="remi">the remi project &rarr;</a></div>
+
+      <div class="grid12 hp-pair">
+        <a class="tile nyc" href="projects/nyc-311-housing.html" data-sel data-name="NYC 311: housing &amp; health"><div class="frame"><img src="images/home-nyc311.jpg" alt="NYC 311 housing and health complaints, one line per zip code rising over a map of new york" width="1100" height="1223"></div>
+          <div class="t"><b><i>02</i>NYC 311: housing &amp; health</b><span>data visualization</span><p>my original tableau workbook was static, so I turned it into a story that unfolds part by part as you scroll. <em>see the data story</em></p></div></a>
+        <a class="tile" href="projects/joanna-vargas-brand.html" data-sel data-name="joanna vargas collateral"><div class="frame"><img src="images/YoureInvited_LIGHTER.JVNYC.jpg" alt="joanna vargas private party invitation for the launch of the exosome facelift facial" width="2000" height="1556"></div>
+          <div class="t"><b><i>03</i>joanna vargas</b><span>brand &amp; content</span><p>client work for joanna vargas, from this launch invitation to spa girl digest, which reached 1.26M monthly views while I was content strategist. <em>see the work</em></p></div></a>
       </div>
     </section>
 
-    <div class="marquee"><div class="marquee-track"><span>data visualization</span><span class='dot'>●</span><span>UI design</span><span class='dot'>●</span><span>healthcare</span><span class='dot'>●</span><span>wearables</span><span class='dot'>●</span><span>quantified self</span><span class='dot'>●</span><span>brand</span><span class='dot'>●</span><span>tableau</span><span class='dot'>●</span><span>python</span><span class='dot'>●</span><span>motion</span><span class='dot'>●</span><span>illustration</span><span class='dot'>●</span><span>data visualization</span><span class='dot'>●</span><span>UI design</span><span class='dot'>●</span><span>healthcare</span><span class='dot'>●</span><span>wearables</span><span class='dot'>●</span><span>quantified self</span><span class='dot'>●</span><span>brand</span><span class='dot'>●</span><span>tableau</span><span class='dot'>●</span><span>python</span><span class='dot'>●</span><span>motion</span><span class='dot'>●</span><span>illustration</span><span class='dot'>●</span></div></div>
-
-    <section>
-      <div class="grid12" style="margin-bottom:16px"><p class="c1-3 label">selected work</p><p class="c4-12"><a href="projects.html">all projects &rarr;</a></p></div>
-    <ul class="plist">
-      <li data-tags="product design" data-img="remi-thumb.jpg">
-        <a href="projects/remi.html">
-          <span class="num">01</span>
-          <span class="name">remi</span>
-          <span class="tags">product, design</span>
-          <span class="year">concept</span>
-        </a>
-      </li>
-      <li data-tags="data" data-img="images/nyc311-thumb.svg">
-        <a href="projects/nyc-311-housing.html">
-          <span class="num">02</span>
-          <span class="name">NYC 311: housing &amp; health</span>
-          <span class="tags">data</span>
-          <span class="year">CUNY</span>
-        </a>
-      </li>
-      <li data-tags="design brand" data-img="images/web/spagirldigest_titlepic.jpg">
-        <a href="projects/joanna-vargas-brand.html">
-          <span class="num">03</span>
-          <span class="name">joanna vargas collateral</span>
-          <span class="tags">design, brand</span>
-          <span class="year">joanna vargas</span>
-        </a>
-      </li>
-      <li data-tags="data" data-img="images/cuny-thumb.svg">
-        <a href="projects/cuny-dissertations.html">
-          <span class="num">04</span>
-          <span class="name">CUNY dissertation topics</span>
-          <span class="tags">data</span>
-          <span class="year">CUNY</span>
-        </a>
-      </li>
-      <li data-tags="design motion" data-img="timeless-14.png">
-        <a href="projects/timeless.html">
-          <span class="num">05</span>
-          <span class="name">timeless</span>
-          <span class="tags">design, motion</span>
-          <span class="year">FIT</span>
-        </a>
-      </li>
-    </ul>
-    <div class="cursor-img"></div>
+    <section class="hp-more">
+      <div class="grid12" style="margin-bottom:16px"><p class="c1-3 label">more work</p><p class="c4-12"><a href="projects.html">all projects &rarr;</a></p></div>
+      <ul class="plist">
+        <li data-tags="data" data-img="images/cuny-thumb.svg"><a href="projects/cuny-dissertations.html"><span class="num">04</span><span class="name">CUNY dissertation topics</span><span class="tags">data</span><span class="year">CUNY</span></a></li>
+        <li data-tags="data" data-img="images/reframing-thumb.svg"><a href="projects/reframing-the-same-body.html"><span class="num">05</span><span class="name">reframing the same body</span><span class="tags">data</span><span class="year">CUNY</span></a></li>
+        <li data-tags="design motion" data-img="images/timeless-14.png"><a href="projects/timeless.html"><span class="num">06</span><span class="name">timeless</span><span class="tags">design, motion</span><span class="year">FIT</span></a></li>
+        <li data-tags="design" data-img="images/web/mockuptryptic.jpg"><a href="projects/youth-aging.html"><span class="num">07</span><span class="name">youth / aging</span><span class="tags">design</span><span class="year">FIT</span></a></li>
+        <li class="hp-school" data-tags="design" data-img="images/rainwalk-phones.jpg"><a href="schoolwork/"><span class="num">08</span><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v4.5c0 1.7 2.7 3 6 3s6-1.3 6-3V11"/><path d="M22 9v5"/></svg>schoolwork</span><span class="tags">packaging, books, motion</span><span class="year">at FIT</span></a></li>
+      </ul>
+      <div class="cursor-img"></div>
     </section>
-    <script src="pull.js?v=1" defer></script>
+
+    <section class="grid12 hp-end">
+      <p class="c1-3 label">contact</p><p class="big"><a href="mailto:dellawirfel@gmail.com">dellawirfel@gmail.com</a></p>
+    </section>
   </main>
 
   <footer>
@@ -96,5 +159,6 @@
   </footer>
 
   <script src="main.js?v=7"></script>
+  <script src="remi-proto.js?v=7"></script>
 </body>
 </html>
