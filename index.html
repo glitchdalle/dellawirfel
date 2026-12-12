@@ -113,6 +113,11 @@
     .hp-dana img.hp-dana-r { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 51% 45%; border-radius: 0; box-shadow: none; margin: 0; transition: transform 1.6s var(--ease); }
     .hp-dana:hover img.hp-dana-r { transform: scale(1.015); }
     @media (max-width: 760px) { .hp-dana img.hp-dana-r { width: 100%; aspect-ratio: 4 / 5; border-radius: 0; } }
+    /* order: remi, dana, then joanna vargas (wide, left) and NYC 311 (narrow, right) */
+    .hp-dana { margin-top: 88px; }
+    .hp-pair .tile { grid-column: 1 / 8; }
+    .hp-pair .tile.nyc { grid-column: 8 / 13; }
+    @media (max-width: 760px) { .hp-dana { margin-top: 64px; } .hp-pair .tile, .hp-pair .tile.nyc { grid-column: 1 / 13; } }
   </style>
 </head>
 <body class="hp info">
@@ -141,15 +146,15 @@
       <a class="hp-hero hp-in hp-d3" href="projects/remi.html#prototype" data-rp-launch aria-label="remi: open the clickable prototype"><img src="remi-mockup.jpg" alt="remi app screens, isometric mockup" width="2000" height="1400" fetchpriority="high"><span class="hp-pill">remi, an app I designed &middot; try it &rarr;</span></a>
       <div class="grid12 hp-cap hp-in hp-d3"><p class="n"><b>01</b>remi <span>&middot; product design</span></p><p>an AI-assisted photo-cleaning app I designed, with a clickable prototype you can tap through.</p><a class="go" href="projects/remi.html" data-sel data-name="remi">the remi project &rarr;</a></div>
 
+      <a class="hp-dana" href="projects/dana.html" aria-label="dana: the project page"><img class="hp-dana-r" src="images/dana-render-explore.jpg" alt="dana explore close-up on a phone" width="2400" height="1745" loading="lazy"></a>
+      <div class="grid12 hp-cap"><p class="n"><b>02</b>dana <span>&middot; product design, data</span></p><p>data, humanized. my M.S. capstone: an app that puts how you feel next to what your body records. in development.</p><a class="go" href="projects/dana.html" data-sel data-name="dana">the dana project &rarr;</a></div>
+
       <div class="grid12 hp-pair">
-        <a class="tile nyc" href="projects/nyc-311-housing.html" data-sel data-name="NYC 311: housing &amp; health"><div class="frame"><img src="images/home-nyc311.jpg" alt="NYC 311 housing and health complaints, one line per zip code rising over a map of new york" width="1100" height="1223"></div>
-          <div class="t"><b><i>02</i>NYC 311: housing &amp; health</b><span>data visualization</span><p>my original tableau workbook was static, so I turned it into a story that unfolds part by part as you scroll. <em>see the data story</em></p></div></a>
         <a class="tile" href="projects/joanna-vargas-brand.html" data-sel data-name="joanna vargas collateral"><div class="frame"><img src="images/YoureInvited_LIGHTER.JVNYC.jpg" alt="joanna vargas private party invitation for the launch of the exosome facelift facial" width="2000" height="1556"></div>
           <div class="t"><b><i>03</i>joanna vargas</b><span>brand &amp; content</span><p>client work for joanna vargas, from this launch invitation to spa girl digest, which reached 1.26M monthly views while I was content strategist. <em>see the work</em></p></div></a>
+        <a class="tile nyc" href="projects/nyc-311-housing.html" data-sel data-name="NYC 311: housing &amp; health"><div class="frame"><img src="images/home-nyc311.jpg" alt="NYC 311 housing and health complaints, one line per zip code rising over a map of new york" width="1100" height="1223"></div>
+          <div class="t"><b><i>04</i>NYC 311: housing &amp; health</b><span>data visualization</span><p>my original tableau workbook was static, so I turned it into a story that unfolds part by part as you scroll. <em>see the data story</em></p></div></a>
       </div>
-
-      <a class="hp-dana" href="projects/dana.html" aria-label="dana: the project page"><img class="hp-dana-r" src="images/dana-render-explore.jpg" alt="dana explore close-up on a phone" width="2400" height="1745" loading="lazy"></a>
-      <div class="grid12 hp-cap"><p class="n"><b>04</b>dana <span>&middot; product design, data</span></p><p>data, humanized. my M.S. capstone: an app that puts how you feel next to what your body records. in development.</p><a class="go" href="projects/dana.html" data-sel data-name="dana">the dana project &rarr;</a></div>
     </section>
 
     <section class="hp-more">

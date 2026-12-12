@@ -171,11 +171,10 @@
       .dn-list li, .dn-dec li { grid-template-columns: 1fr; } .dn-list li > span { grid-column: 1 / -1 !important; }
     }
 
-    .dn-vars { width: 100%; margin-top: 32px; border-collapse: collapse; font-size: 15px; }
+    .dn-vars { width: 100%; margin-top: 32px; border-collapse: collapse; font-size: 15px; table-layout: fixed; }
     .dn-vars th { text-align: left; font-weight: 400; color: var(--muted); font-size: 13px; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
     .dn-vars td { padding: 12px 0 14px; border-bottom: 1px solid #ddd; vertical-align: top; }
-    .dn-vars th:first-child, .dn-vars td:first-child { width: calc(3 * var(--c) + 2 * var(--gap)); padding-right: var(--gap); }
-    .dn-vars th:last-child, .dn-vars td:last-child { text-align: right; font-variant-numeric: tabular-nums; width: 110px; }
+    .dn-vars th:first-child, .dn-vars td:first-child { width: calc(3 * var(--c) + 3 * var(--gap)); padding-right: var(--gap); }
     @media (max-width: 760px) { .dn-vars th:first-child, .dn-vars td:first-child { width: auto; } .dn-vars { font-size: 14px; } }
 
     /* the experience: the screens arrive right after the intro line */
@@ -207,6 +206,8 @@
     .dn-render img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 51% 45%; background: #2b2d3b; }
     .dn-all { grid-row: 3; }
     @media (max-width: 760px) { .dn-render { grid-row: auto; order: 3; margin-top: 28px; } .dn-all { grid-row: auto; order: 4; } .dn-render img { aspect-ratio: 4 / 5; } }
+    /* no screen taller than the window: big where there's room, never cropped, always seen whole */
+    .dn-pair img, .dn-sup .row2 img { width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 96px); max-height: calc(100svh - 96px); }
   </style>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -309,12 +310,12 @@
       <div class="c4-12">
         <p class="reveal w6">dana uses two data sources: what tech tracks automatically, and what you&rsquo;d need a conversation with someone to record. putting them together is our main step towards humanizing our relationship with self-tracking. here the body data comes from an ultrahuman ring; once deployed, dana would read from your phone&rsquo;s Health app, an Apple Watch or an oura ring. the proposed core variables:</p>
         <table class="dn-vars reveal">
-          <thead><tr><th>group</th><th>variables</th><th>usable days</th></tr></thead>
+          <thead><tr><th>group</th><th>variables</th></tr></thead>
           <tbody>
-            <tr><td>subjective</td><td>energy, overwhelm, calm, social exhaustion</td><td>46</td></tr>
-            <tr><td>contextual</td><td>social context, location, outdoors</td><td>46</td></tr>
-            <tr><td>physiological</td><td>HRV, sleep score, recovery score, resting heart rate</td><td>26</td></tr>
-            <tr><td>activity</td><td>steps</td><td>34</td></tr>
+            <tr><td>subjective</td><td>energy, overwhelm, calm, social exhaustion</td></tr>
+            <tr><td>contextual</td><td>social context, location, outdoors</td></tr>
+            <tr><td>physiological</td><td>HRV, sleep score, recovery score, resting heart rate</td></tr>
+            <tr><td>activity</td><td>steps</td></tr>
           </tbody>
         </table>
         <ul class="dn-list reveal" style="margin-top:28px">
