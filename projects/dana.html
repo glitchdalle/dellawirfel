@@ -208,6 +208,19 @@
     @media (max-width: 760px) { .dn .dn-render { grid-row: auto; order: 3; margin-top: 44px; } .dn-all { grid-row: auto; order: 4; } .dn-render img { aspect-ratio: 4 / 5; } }
     /* no screen taller than the window: big where there's room, never cropped, always seen whole */
     .dn-pair img, .dn-sup .row2 img { width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 96px); max-height: calc(100svh - 96px); }
+    /* what changed: earlier evaluative drafts beside the final screens */
+    .dn-was { margin-top: 72px; }
+    .dn-was.dn-was1 { margin-top: 36px; }
+    .dn-was .dn-gt p { margin-top: 8px; }
+    .dn-was .was { display: block; font-size: 13px; color: var(--muted); }
+    .dn-was figcaption { margin-top: 10px; }
+    .dn-was figure.old img { opacity: .82; }
+    @media (max-width: 760px) {
+      .dn-was { margin-top: 56px; }
+      .dn-was .dn-pair figure:nth-child(1) { grid-column: 1 / 7 !important; grid-row: 2; max-width: none; }
+      .dn-was .dn-pair figure:nth-child(2) { grid-column: 7 / 13 !important; grid-row: 2; max-width: none; }
+      .dn-was .dn-gt { grid-row: 1; }
+    }
   </style>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -303,6 +316,14 @@
           </ul>
         </div>
       </div>
+      <div class="grid12 dn-sup">
+        <p class="c1-3 dn-lab">what changed</p>
+        <div class="c4-12"><p class="reveal w6">four screens from my earlier draft next to where they ended up.</p></div>
+      </div>
+      <div class="dn-g dn-was dn-was1"><div class="dn-gt reveal"><p class="dn-gn">01</p><h3>today</h3><p><span class="was">before</span>&ldquo;today looks like a day to chase goals.&rdquo;</p><p><span class="was">after</span>&ldquo;you reported high energy today.&rdquo;</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-today.jpg" alt="earlier dana today screen: today looks like a day to chase goals, plan your day" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-03-today.jpg" alt="dana today screen: you reported high energy today" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
+      <div class="dn-g dn-was"><div class="dn-gt reveal"><p class="dn-gn">02</p><h3>day overview</h3><p><span class="was">before</span>&ldquo;your daily performance&rdquo; and &ldquo;1,739 steps below target. try to reach 10,000 tomorrow.&rdquo;</p><p><span class="was">after</span>&ldquo;a closer look at your day&rdquo; and a place for your own words.</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-day-overview.jpg" alt="earlier dana day overview: your daily performance, 1,739 steps below target" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-08-day-overview.jpg" alt="dana day overview: a closer look at your day" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
+      <div class="dn-g dn-was"><div class="dn-gt reveal"><p class="dn-gn">03</p><h3>timeline</h3><p><span class="was">before</span>&ldquo;71% tracking completion&rdquo; and &ldquo;you missed two check-ins. aim for a complete week next time.&rdquo;</p><p><span class="was">after</span>&ldquo;5 entries last week,&rdquo; recorded days and days with no entry, and &ldquo;select a day to revisit it.&rdquo;</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-timeline.jpg" alt="earlier dana timeline: 71% tracking completion, you missed two check-ins" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-10-timeline.jpg" alt="dana timeline: 5 entries last week" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
+      <div class="dn-g dn-was"><div class="dn-gt reveal"><p class="dn-gn">04</p><h3>pattern close-up</h3><p><span class="was">before</span>&ldquo;18% low-performing days,&rdquo; &ldquo;areas to improve&rdquo; and &ldquo;set a goal.&rdquo;</p><p><span class="was">after</span>&ldquo;2 days with similar characteristics,&rdquo; &ldquo;often occurs alongside&rdquo; and &ldquo;view these days.&rdquo;</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-pattern-close-up.jpg" alt="earlier dana pattern close-up: 18% low-performing days, areas to improve" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-13-pattern-close-up.jpg" alt="dana pattern close-up: 2 days with similar characteristics" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
     </section>
 
     <section class="grid12 dn-sec">
