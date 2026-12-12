@@ -202,10 +202,10 @@
       .dn-all .dn-allcol:nth-child(9) { grid-column: 2; }
     }
     /* hero render: della's own image, shown whole on desktop; framed around the phone on small screens */
-    .dn-render { grid-column: 1 / 13; grid-row: 2; margin: 48px 0 0; }
+    .dn .dn-render { grid-column: 1 / 13; grid-row: 2; margin: 80px calc(-1 * var(--pad)) 0; }  /* full bleed: edge to edge, past the page margins */
     .dn-render img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 51% 45%; background: #2b2d3b; }
     .dn-all { grid-row: 3; }
-    @media (max-width: 760px) { .dn-render { grid-row: auto; order: 3; margin-top: 28px; } .dn-all { grid-row: auto; order: 4; } .dn-render img { aspect-ratio: 4 / 5; } }
+    @media (max-width: 760px) { .dn .dn-render { grid-row: auto; order: 3; margin-top: 44px; } .dn-all { grid-row: auto; order: 4; } .dn-render img { aspect-ratio: 4 / 5; } }
     /* no screen taller than the window: big where there's room, never cropped, always seen whole */
     .dn-pair img, .dn-sup .row2 img { width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 96px); max-height: calc(100svh - 96px); }
   </style>
