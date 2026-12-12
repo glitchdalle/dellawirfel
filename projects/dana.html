@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dana — della wirfel</title>
+  <meta name="description" content="dana: a personal data visualization app for self-understanding. della wirfel's M.S. capstone, in development.">
+  <link rel="stylesheet" href="../style.css?v=8">
+  <style>
+    /* dana case study. the page keeps the portfolio's own language (white, black, red); dana's colors live in its screens and palette */
+    .dn { --teal: #006b83; --mist: #e7eef0; --sky: #588bad; --navy: #06152e; }
+    .dn main a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .dn .muted { color: var(--muted); }
+    .dn h3 { font-size: clamp(24px, 2.4vw, 34px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 14px; }
+    .dn figure { margin: 0; }
+    .dn img { display: block; width: 100%; }
+    .dn-shot img, .dn-pair img, .dn-hero-s img, .dn-sup img { border-radius: clamp(14px, 1.4vw, 22px); }
+    .dn-sec { padding-top: 120px; }
+    .dn-lab { color: var(--muted); }
+    .dn-lab b { font-weight: 400; color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+
+    /* hero */
+    .dn-hero { margin-top: 8px; align-items: end; row-gap: 32px; }
+    .dn-hl { grid-column: 1 / 6; }
+    .dn-hl h2 { font-size: clamp(32px, 3.6vw, 56px); font-weight: 300; letter-spacing: -0.035em; line-height: 1.02; }
+    .dn-hl p { margin-top: 18px; font-size: 17px; line-height: 1.45; max-width: 34ch; }
+    .dn-hl .dn-tag { margin-top: 22px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .dn-hero-s { grid-column: 6 / 13; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+    .dn-hero-s figure:nth-child(2) { margin-top: 64px; }
+    .dn-note { margin-top: 56px; }
+    .dn-note p { font-size: 13px; line-height: 1.55; color: var(--muted); max-width: 76ch; }
+
+    /* premise */
+    .dn-q { font-size: clamp(30px, 3.6vw, 58px); font-weight: 300; letter-spacing: -0.035em; line-height: 1.05; }
+
+    .dn-q strong { font-weight: 600; }
+
+    /* data: three columns */
+    .dn-data { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+    .dn-data h4 { font-weight: 400; font-size: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .dn-data ul { list-style: none; margin-top: 10px; }
+    .dn-data li { padding: 4px 0; color: var(--muted); }
+
+    /* identity */
+    .dn-id { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+    .dn-id figure > div { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; }
+    .dn-id figure > div img { height: 100%; object-fit: cover; }
+    .dn figcaption { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 40ch; }
+    .dn-sw { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+    .dn-sw div { font-size: 13px; }
+    .dn-sw div::before { content: ""; display: block; height: 96px; background: var(--c); margin-bottom: 10px; }
+    .dn-sw span { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .dn-type { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); border-top: 1px solid var(--line); padding-top: 14px; align-items: baseline; }
+    .dn-type .t1 { font-size: clamp(22px, 2.2vw, 32px); font-weight: 700; color: var(--navy); }
+    .dn-type .t3 { font-size: clamp(22px, 2.2vw, 32px); font-style: italic; font-weight: 300; color: var(--sky); }
+    .dn-type small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+    /* experience: text + a pair of screens, alternating sides */
+    .dn-g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding: 0 var(--pad); margin-top: 112px; align-items: start; }
+    .dn-gt { grid-column: 1 / 5; padding-top: 8px; }
+    .dn-gt p { line-height: 1.5; margin-top: 10px; max-width: 42ch; }
+    .dn-gn { color: var(--accent); font-size: 13px; margin: 0 0 10px !important; }
+    .dn-pair { grid-column: 6 / 13; display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: var(--gap); }
+    .dn-g.rev .dn-pair { grid-column: 1 / 8; grid-row: 1; }
+    .dn-g.rev .dn-gt { grid-column: 9 / 13; grid-row: 1; }
+    .dn-pair figure:nth-child(2) { margin-top: 56px; }
+
+    /* the one dark section: exploring relationships */
+    .dn-dark { margin-top: 120px; background: var(--navy); color: #e7eef0; padding: 96px 0 104px; }
+    .dn-dark .dn-g { margin-top: 0; }
+    .dn-dark .dn-gt { grid-column: 1 / 5; }
+    .dn-dark .dn-pair { grid-column: 5 / 13; grid-template-columns: repeat(2, minmax(0, 400px)); }
+    .dn-dark figcaption, .dn-dark .muted { color: #8ea3b8; }
+
+    /* supporting states + flow */
+    .dn-sup { margin-top: 112px; }
+    .dn-sup .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: var(--gap); margin-top: 18px; }
+    .dn-flow-wrap { max-width: 640px; margin-top: 20px; }
+    .dn-flow-svg { width: 100%; height: auto; display: block; }
+    .dn-flow-list { display: none; padding-left: 1.2em; margin-top: 16px; }
+    .dn-flow-list li { padding: 5px 0; line-height: 1.45; }
+    .dn-flow-list em { color: var(--muted); }
+
+    /* lists: decisions, interactions, research */
+    .dn-list { list-style: none; margin-top: 8px; }
+    .dn-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); border-top: 1px solid #ddd; padding: 12px 0 14px; }
+    .dn-list li span:last-child { color: var(--muted); }
+    .dn-list li.one { grid-template-columns: 1fr; } .dn-list li.one span { color: var(--text) !important; }
+    .dn-dec li { grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr); }
+    .dn-dec li span:first-child { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .dn-dec li span:nth-child(2) { color: var(--text); }
+
+    /* casual protection: screens can be seen, not dragged, long-pressed or right-click saved */
+    .dn-protect img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+    .dn-copy { font-size: 12px; line-height: 1.5; color: var(--muted); max-width: 70ch; }
+
+    @media (max-width: 760px) {
+      .dn-hl { grid-column: 1 / 13; } .dn-hero-s { grid-column: 1 / 13; max-width: 760px; }
+      .dn-gt, .dn-g.rev .dn-gt, .dn-dark .dn-gt { grid-column: 1 / 13; grid-row: auto; margin-bottom: 28px; }
+      .dn-g.rev .dn-gt { order: -1; }
+      .dn-pair, .dn-g.rev .dn-pair, .dn-dark .dn-pair { grid-column: 1 / 13; grid-row: auto; }
+    }
+    @media (max-width: 760px) {
+      .dn-sec { padding-top: 88px; }
+      .dn-hero-s { grid-template-columns: 1fr; max-width: 300px; }
+      .dn-hero-s figure:nth-child(n+2) { display: none; }      /* one readable screen on a phone; the rest appear below */
+      .dn-data, .dn-type { grid-template-columns: 1fr; gap: 20px; }
+      .dn-id { grid-template-columns: 1fr; max-width: 320px; row-gap: 28px; }
+      .dn-sw { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+      .dn-g { margin-top: 80px; }
+      .dn-pair, .dn-dark .dn-pair { grid-template-columns: minmax(0, 300px); row-gap: 28px; }
+      .dn-pair figure:nth-child(2) { margin-top: 0; }
+      .dn-dark { margin-top: 88px; padding: 64px 0 72px; }
+      .dn-sup .row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dn-list li, .dn-dec li { grid-template-columns: 1fr; gap: 2px; }
+      .dn-dec li { grid-template-columns: 28px 1fr; } .dn-dec li span:last-child { grid-column: 2; }
+      .dn-flow-wrap { display: none; } .dn-flow-list { display: block; }
+    }
+
+    /* ---------- the grid: labels on columns 1-3, content on 4-12, every screen exactly 3 columns ---------- */
+    .dn { --c: calc((100vw - 2 * var(--pad) - 11 * var(--gap)) / 12); }
+    .w6 { max-width: calc(6 * var(--c) + 5 * var(--gap)); }
+    .dn-hero { margin-top: 0; row-gap: 0; align-items: end; }
+    .dn-tag { grid-column: 1 / 4; grid-row: 1; align-self: end; margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .dn-hl { grid-column: 4 / 13; grid-row: 1; }
+    .dn-hl p { max-width: calc(6 * var(--c) + 5 * var(--gap)); }
+    .dn-hero-s { grid-column: 4 / 13; grid-row: 2; margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+    .dn-hero-s figure:nth-child(2) { margin-top: 0; }
+    .dn-note { margin-top: 48px; }
+
+    .dn-g { row-gap: 0; }
+    .dn-pair { display: contents; }
+    .dn-pair figure:nth-child(2) { margin-top: 0; }
+    .dn-gt, .dn-g.rev .dn-gt { grid-column: 1 / 4; grid-row: 1; padding-top: 0; }
+    .dn-gt p { max-width: none; }
+    .dn-g .dn-pair figure { grid-row: 1; }
+    /* every pair at the dark section's size: each screen 4 grid columns */
+    .dn-g .dn-pair figure:nth-child(1) { grid-column: 5 / 9; } .dn-g .dn-pair figure:nth-child(2) { grid-column: 9 / 13; }
+    .dn-g.rev .dn-pair figure:nth-child(1) { grid-column: 1 / 5; } .dn-g.rev .dn-pair figure:nth-child(2) { grid-column: 5 / 9; }
+    .dn-g.rev .dn-gt { grid-column: 10 / 13; }
+    .dn-dark .dn-gt { grid-column: 1 / 4; }
+    .dn-dark .dn-pair figure:nth-child(1) { grid-column: 5 / 9; } .dn-dark .dn-pair figure:nth-child(2) { grid-column: 9 / 13; }
+
+    .dn-sup .row2 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+    .dn-sup .row2 figure { grid-column: span 4; }
+    .dn-sw { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+    .dn-sw div { grid-column: span 2; }
+    .dn-list li { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+    .dn-list li > span:first-child { grid-column: span 3; } .dn-list li > span:last-child { grid-column: span 6; }
+    .dn-list li.one > span { grid-column: 1 / -1; }
+    .dn-dec li > span:first-child { grid-column: span 1; } .dn-dec li > span:nth-child(2) { grid-column: span 4; } .dn-dec li > span:last-child { grid-column: span 4; }
+    .dn-flow-wrap { max-width: calc(6 * var(--c) + 5 * var(--gap)); }
+
+    /* header: one reading order. title, then the line beside its label, then the screens */
+    .dn .page-title { margin-bottom: 28px; }
+    .dn-hero { align-items: start; }
+    .dn-tag { align-self: start; padding-top: 8px; }
+    .dn-tag::before { content: "in development"; display: block; color: var(--accent); margin-bottom: 2px; }
+    .dn-hl h2 { font-size: clamp(26px, 2.6vw, 38px); font-weight: 300; letter-spacing: -0.025em; line-height: 1.1; }
+    .dn-hl p { margin-top: 12px; font-size: 15px; color: var(--muted); }
+    .dn-hero-s { margin-top: 40px; }
+    @media (max-width: 760px) {
+      .dn-tag, .dn-hl, .dn-hero-s { grid-column: 1 / 13; grid-row: auto; }
+      .dn-tag { margin-top: 20px; order: 2; }
+      .dn-hero-s { order: 3; margin-top: 32px; grid-template-columns: minmax(0, 300px); }
+      .w6, .dn-hl p, .dn-flow-wrap { max-width: none; }
+      .dn-gt, .dn-g.rev .dn-gt, .dn-dark .dn-gt { grid-column: 1 / 13; grid-row: auto; margin-bottom: 28px; order: -1; }
+      .dn-g .dn-pair figure, .dn-g.rev .dn-pair figure, .dn-dark .dn-pair figure { grid-column: 1 / 13 !important; grid-row: auto; max-width: 300px; margin-bottom: 28px; }
+      .dn-sup .row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dn-sup .row2 figure { grid-column: auto; }
+      .dn-sw { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dn-sw div { grid-column: auto; }
+      .dn-list li, .dn-dec li { grid-template-columns: 1fr; } .dn-list li > span { grid-column: 1 / -1 !important; }
+    }
+
+    .dn-vars { width: 100%; margin-top: 32px; border-collapse: collapse; font-size: 15px; }
+    .dn-vars th { text-align: left; font-weight: 400; color: var(--muted); font-size: 13px; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
+    .dn-vars td { padding: 12px 0 14px; border-bottom: 1px solid #ddd; vertical-align: top; }
+    .dn-vars th:first-child, .dn-vars td:first-child { width: calc(3 * var(--c) + 2 * var(--gap)); padding-right: var(--gap); }
+    .dn-vars th:last-child, .dn-vars td:last-child { text-align: right; font-variant-numeric: tabular-nums; width: 110px; }
+    @media (max-width: 760px) { .dn-vars th:first-child, .dn-vars td:first-child { width: auto; } .dn-vars { font-size: 14px; } }
+
+    /* the experience: the screens arrive right after the intro line */
+    .dn-sec.dn-xp { padding-top: 80px; }
+    .dn-g.dn-first { margin-top: 36px; }
+    .dn-note { margin-top: 36px; }
+    .dn .meta { margin-top: 36px !important; }
+    @media (max-width: 760px) { .dn-sec.dn-xp { padding-top: 64px; } .dn-g.dn-first { margin-top: 28px; } }
+
+    /* every screen at once under the headline; the parts below break them down */
+    /* all screens, as a map of the parts: one column per part (2 grid columns each), first screen on top, its partner beneath */
+    .dn-all { grid-column: 1 / 13; grid-row: 2; margin-top: 40px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px var(--gap); align-items: start; }
+    .dn-allcol { display: grid; row-gap: 14px; }
+    .dn-allcol .lab { font-size: 13px; line-height: 1.3; color: var(--muted); min-height: 2.6em; margin: 0; }
+    .dn-allcol .lab b { font-weight: 400; color: var(--accent); margin-right: 6px; }
+    .dn-all img { border-radius: clamp(8px, 1vw, 16px); }
+    @media (max-width: 760px) {
+      .dn-all { grid-row: auto; order: 3; margin-top: 32px; grid-template-columns: 1fr; gap: 28px; }
+      .dn-allcol { grid-template-columns: 1fr 1fr; column-gap: 10px; }
+      .dn-allcol .lab { grid-column: 1 / -1; min-height: 0; }
+      .dn-all { grid-template-columns: 1fr 1fr; }
+      .dn-all .dn-allcol:nth-child(-n+6) { grid-column: 1 / -1; }
+      .dn-all .dn-allcol:nth-child(n+7) { grid-template-columns: 1fr; }
+      .dn-all .dn-allcol:nth-child(9) .lab { display: none; }
+      .dn-all .dn-allcol:nth-child(9) { grid-column: 2; }
+    }
+    /* hero render: della's own image, shown whole on desktop; framed around the phone on small screens */
+    .dn-render { grid-column: 1 / 13; grid-row: 2; margin: 48px 0 0; }
+    .dn-render img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 51% 45%; background: #2b2d3b; }
+    .dn-all { grid-row: 3; }
+    @media (max-width: 760px) { .dn-render { grid-row: auto; order: 3; margin-top: 28px; } .dn-all { grid-row: auto; order: 4; } .dn-render img { aspect-ratio: 4 / 5; } }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // casual download deterrent on dana's screens: no right-click menu or drag
+      document.querySelectorAll(".dn-protect").forEach(el => {
+        el.addEventListener("contextmenu", e => { if (e.target.closest("figure")) e.preventDefault(); });
+        el.addEventListener("dragstart", e => e.preventDefault());
+      });
+    });
+  </script>
+</head>
+<body class="dn">
+
+  <header class="site-header grid12">
+    <a class="logo" href="../index.html">della wirfel</a>
+    <nav>
+      <a href="../index.html">index</a>
+      <a href="../about.html">about</a>
+      <a href="../projects.html" class="active">projects</a>
+      <a href="../contact.html">contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title reveal">dana</h1>
+
+    <div class="grid12 dn-hero">
+      <p class="dn-tag reveal">M.S. capstone, CUNY graduate center<br>an ongoing research and design project, expected jan 2027</p>
+      <div class="dn-hl reveal">
+        <h2>see yourself in your data.</h2>
+        <p>a personal data visualization app designed to support reflection, discovery and self-understanding rather than optimization.</p>
+      </div>
+      <figure class="dn-render dn-protect reveal"><img src="../images/dana-render-explore.jpg" alt="dana explore close-up on a phone: sleep and energy, october 5 to 11, a placeholder visualization" width="2400" height="1745"></figure>
+      <div class="dn-all dn-protect reveal" aria-label="all fifteen dana screens, by part"><div class="dn-allcol"><p class="lab"><b>a</b>checking in</p><figure><img src="../images/dana-05-check-in.jpg" alt="dana check-in" width="760" height="1645"></figure><figure><img src="../images/dana-06-more-context.jpg" alt="dana check-in context" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>b</b>a view of today</p><figure><img src="../images/dana-03-today.jpg" alt="dana today" width="760" height="1645"></figure><figure><img src="../images/dana-08-day-overview.jpg" alt="dana day detail" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>c</b>recurring experiences</p><figure><img src="../images/dana-12-patterns.jpg" alt="dana patterns" width="760" height="1645"></figure><figure><img src="../images/dana-13-pattern-close-up.jpg" alt="dana pattern close-up" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>d</b>revisiting</p><figure><img src="../images/dana-10-timeline.jpg" alt="dana timeline" width="760" height="1645"></figure><figure><img src="../images/dana-11-past-day.jpg" alt="dana past day" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>e</b>exploring relationships</p><figure><img src="../images/dana-14-explore.jpg" alt="dana explore" width="760" height="1645"></figure><figure><img src="../images/dana-15-explore-close-up.jpg" alt="dana explore close-up" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>f</b>beyond measurement</p><figure><img src="../images/dana-04-today-no-check-in.jpg" alt="dana today with no check-in" width="760" height="1645"></figure><figure><img src="../images/dana-07-note.jpg" alt="dana enter note" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>&middot;</b>start</p><figure><img src="../images/dana-01-onboarding.jpg" alt="dana opening screen: see yourself in your data" width="760" height="1645" fetchpriority="high"></figure></div><div class="dn-allcol"><p class="lab"><b>&middot;</b>supporting</p><figure><img src="../images/dana-02-menu.jpg" alt="dana menu" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab">&nbsp;</p><figure><img src="../images/dana-09-edit-check-in.jpg" alt="dana edit check-in" width="760" height="1645"></figure></div></div>
+    </div>
+
+    <div class="grid12 dn-note"><p class="c4-9">this project is currently in development as part of my graduate capstone. the visual identity, design system and interface designs have been developed, while the underlying data analysis remains in progress. most data visualizations shown are illustrative placeholders demonstrating the intended user experience and do not represent validated analytical findings.</p></div>
+
+    <div class="meta grid12 reveal" style="margin-top:56px">
+      <div><span>type</span>product design, data visualization</div>
+      <div><span>context</span>M.S. capstone, CUNY graduate center</div>
+      <div><span>status</span>in development</div>
+      <div><span>designed in</span>adobe illustrator</div>
+    </div>
+
+    <section class="grid12 dn-sec" style="padding-top:64px">
+      <p class="c1-3 dn-lab"><b>01</b>the premise</p>
+      <div class="c4-12">
+        <p class="dn-q reveal">can self-tracking support self-understanding without becoming a <strong>standard for self-evaluation?</strong></p>
+        <div class="w6">
+          <p class="reveal" style="margin-top:28px">I wanted to make an app for people who prioritize wellness and want to understand what their body is telling them. but a lot of self-tracking apps on the market are goal-oriented and evaluative. I wanted dana to feel like a calming journal and reflective tool: the screens are monotone, the copy isn&rsquo;t urging you to complete a ring or hit 10,000 steps, and there&rsquo;s a place to write a bit about your day.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dn-sec dn-xp">
+      <div class="grid12"><p class="c1-3 dn-lab"><b>02</b>the experience</p><p class="c4-9 reveal">six parts of dana, each a pair of screens.</p></div>
+
+      <div class="dn-g dn-first"><div class="dn-gt reveal"><p class="dn-gn">part a</p><h3>checking in</h3><p>four questions, each on a five-point scale from low to high. a big influence on my work is miguel sicart&rsquo;s writing on gamification and ethics: rewarding a pre-determined set of actions can funnel all of a user&rsquo;s attention into completing them, while other healthy habits get abandoned because they aren&rsquo;t tracked. that&rsquo;s why every metric uses neutral language. you use the app. the app doesn&rsquo;t use you.</p><p>context is optional, a second screen only if you want it: who you were with, where, time outdoors, exercise, alcohol, and whether the day was unusual.</p></div><div class="dn-pair dn-protect reveal"><figure><img src="../images/dana-05-check-in.jpg" alt="dana check-in: how are you feeling? energy, overwhelm, calm and social exhaustion" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-06-more-context.jpg" alt="dana check-in context: social context, location, time outdoors, exercise, alcohol, was today unusual" width="760" height="1645" loading="lazy"></figure></div></div>
+      <div class="dn-g rev"><div class="dn-pair dn-protect reveal"><figure><img src="../images/dana-03-today.jpg" alt="dana today: you reported high energy today, with sleep, energy and HRV" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-08-day-overview.jpg" alt="dana day detail: check-in, health and context for the day" width="760" height="1645" loading="lazy"></figure></div><div class="dn-gt reveal"><p class="dn-gn">part b</p><h3>a view of today</h3><p>today opens with a description: &ldquo;you reported high energy today.&rdquo;</p><p><em>view day details</em> opens what&rsquo;s underneath: your check-in, what your ring recorded, and the context you gave.</p></div></div>
+      <div class="dn-g"><div class="dn-gt reveal"><p class="dn-gn">part c</p><h3>recurring experiences</h3><p>patterns is meant to gather days with similar characteristics. a close-up describes what those days share, in plain words.</p><p><em>view these days</em> leads back to the individual days behind it.</p></div><div class="dn-pair dn-protect reveal"><figure><img src="../images/dana-12-patterns.jpg" alt="dana patterns this month: each dot represents a day" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-13-pattern-close-up.jpg" alt="dana pattern close-up: days with similar characteristics" width="760" height="1645" loading="lazy"></figure></div></div>
+      <div class="dn-g rev"><div class="dn-pair dn-protect reveal"><figure><img src="../images/dana-10-timeline.jpg" alt="dana timeline: recorded days and days with no entry, last week" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-11-past-day.jpg" alt="dana past day: check-in, health, context and your own words" width="760" height="1645" loading="lazy"></figure></div><div class="dn-gt reveal"><p class="dn-gn">part d</p><h3>revisiting experiences</h3><p>the timeline marks which days were recorded and which have no entry. there&rsquo;s no streak.</p><p>a past day opens with its original context and the note you left that day.</p></div></div>
+      <div class="dn-dark">
+      <div class="dn-g"><div class="dn-gt reveal"><p class="dn-gn">part e</p><h3>exploring relationships</h3><p>choose any two things dana tracks and see them together, by week, month, three months or year.</p><p><em>look closer</em> opens the chart large: select a point to see that day, then revisit its full record. it shows what happened together, not what caused what.</p></div><div class="dn-pair dn-protect reveal"><figure><img src="../images/dana-14-explore.jpg" alt="dana explore: compare sleep with energy for a week" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-15-explore-close-up.jpg" alt="dana explore close-up: one selected day, october 6" width="760" height="1645" loading="lazy"></figure></div></div></div>
+
+      <div class="dn-g rev"><div class="dn-pair dn-protect reveal"><figure><img src="../images/dana-04-today-no-check-in.jpg" alt="dana today with no check-in: you can still leave a note, if you want" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-07-note.jpg" alt="dana enter note: your own words" width="760" height="1645" loading="lazy"></figure></div><div class="dn-gt reveal"><p class="dn-gn">part f</p><h3>beyond measurement</h3><p>you can skip the check-in and still use dana. a day without one says so plainly, &ldquo;no check-in today,&rdquo; and offers a note instead.</p><p>the note exists because there is no world in which a preset collection of variables can grasp the intricacies of a day in the life of a human being. I didn&rsquo;t want to gloss over that, but instead emphasize it, and the importance of human contribution.</p></div></div>
+      <div class="grid12 dn-sup">
+        <p class="c1-3 dn-lab">also</p>
+        <div class="c4-12">
+          <p class="reveal w6">two supporting states: the menu, and editing a check-in, which reuses the check-in screen.</p>
+          <div class="row2 dn-protect reveal"><figure><img src="../images/dana-02-menu.jpg" alt="dana menu: today, patterns, timeline, explore, check in" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-09-edit-check-in.jpg" alt="dana edit check-in" width="760" height="1645" loading="lazy"></figure></div>
+        </div>
+      </div>
+      <div class="grid12 dn-sup">
+        <p class="c1-3 dn-lab">how it connects</p>
+        <div class="c4-12">
+          <div class="dn-flow-wrap reveal"><svg class="dn-flow-svg" viewBox="0 0 690 880" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="dnflowt"><title id="dnflowt">dana user flow: onboarding leads to check-in; from check-in you can skip today, save, or add more context; saving leads to today; today leads to the menu or the day detail; the day detail leads to edit check-in or a note</title><defs><marker id="dnarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#9a9a9a" stroke-width="1.6"/></marker></defs><g fill="none" stroke="#9a9a9a" stroke-width="1.3" marker-end="url(#dnarr)"><path d="M258 68 V108"/><path d="M218 166 V186 H124 V453"/><path d="M258 166 V206 H215 V434 H340 V453"/><path d="M298 166 V268 H350 V290"/><path d="M516 166 V186 H422 V290"/><path d="M386 348 V453"/><path d="M563 166 V206 H512 V649"/><path d="M568 651 V630 H612 V170"/><path d="M162 511 V551"/><path d="M340 511 V532 H208 V551"/><path d="M386 511 V630 H458 V649"/><path d="M86 511 V792 H458 V812"/><path d="M512 707 V812"/></g><g font-size="13" text-anchor="middle" font-style="italic"><rect x="80" y="307" width="88" height="26" rx="13" fill="#fff" stroke="#d6d6d6"/><text x="124" y="324.5" fill="#6e6e73">skip today</text><rect x="191" y="307" width="48" height="26" rx="13" fill="#fff" stroke="#d6d6d6"/><text x="215" y="324.5" fill="#6e6e73">save</text><rect x="247" y="225" width="101" height="26" rx="13" fill="#fff" stroke="#d6d6d6"/><text x="298" y="242.5" fill="#6e6e73">more context</text><rect x="371" y="225" width="101" height="26" rx="13" fill="#fff" stroke="#d6d6d6"/><text x="422" y="242.5" fill="#6e6e73">more context</text><rect x="362" y="389" width="48" height="26" rx="13" fill="#fff" stroke="#d6d6d6"/><text x="386" y="406.5" fill="#6e6e73">save</text><rect x="488" y="389" width="48" height="26" rx="13" fill="#fff" stroke="#d6d6d6"/><text x="512" y="406.5" fill="#6e6e73">save</text><rect x="558" y="389" width="108" height="26" rx="13" fill="#fff" stroke="#d6d6d6"/><text x="612" y="406.5" fill="#6e6e73">edit check-in</text><rect x="322" y="568" width="128" height="26" rx="13" fill="#fff" stroke="#d6d6d6"/><text x="386" y="585.5" fill="#6e6e73">view day details</text><rect x="35" y="667" width="101" height="26" rx="13" fill="#fff" stroke="#d6d6d6"/><text x="86" y="684.5" fill="#6e6e73">leave a note</text><rect x="455" y="748" width="114" height="26" rx="13" fill="#fff" stroke="#d6d6d6"/><text x="512" y="765.5" fill="#6e6e73">your own words</text></g><g font-size="16" text-anchor="middle" font-weight="500"><rect x="173.0" y="12" width="170" height="56" rx="14" fill="#f4f4f2" stroke="none"/><text x="258" y="45.5" fill="#000">onboarding</text><rect x="178.0" y="110" width="160" height="56" rx="14" fill="#f4f4f2" stroke="none"/><text x="258" y="143.5" fill="#000">check-in</text><rect x="468.0" y="110" width="190" height="56" rx="14" fill="#f4f4f2" stroke="none"/><text x="563" y="143.5" fill="#000">edit check-in</text><rect x="279.0" y="292" width="214" height="56" rx="14" fill="#f4f4f2" stroke="none"/><text x="386" y="325.5" fill="#000">check-in context</text><rect x="8.0" y="455" width="232" height="56" rx="14" fill="#f4f4f2" stroke="none"/><text x="124" y="488.5" fill="#000">today, no check-in</text><rect x="292.0" y="455" width="140" height="56" rx="14" fill="#f4f4f2" stroke="none"/><text x="362" y="488.5" fill="#000">today</text><rect x="115.0" y="553" width="140" height="56" rx="14" fill="#f4f4f2" stroke="none"/><text x="185" y="586.5" fill="#000">menu</text><rect x="399.0" y="651" width="226" height="56" rx="14" fill="#f4f4f2" stroke="none"/><text x="512" y="684.5" fill="#000">current day detail</text><rect x="399.0" y="814" width="170" height="56" rx="14" fill="#f4f4f2" stroke="none"/><text x="484" y="847.5" fill="#000">enter note</text></g></svg></div>
+          <ol class="dn-flow-list reveal">
+            <li>onboarding leads to check-in.</li>
+            <li>from check-in: <em>skip today</em> opens today with no check-in; <em>save</em> opens today; <em>more context</em> opens check-in context.</li>
+            <li>from check-in context: <em>save</em> opens today.</li>
+            <li>from today: the menu, or <em>view day details</em>, which opens the day detail.</li>
+            <li>from today with no check-in: the menu, or <em>leave a note</em>.</li>
+            <li>from the day detail: <em>your own words</em> opens the note; <em>edit check-in</em> opens edit check-in.</li>
+            <li>from edit check-in: <em>save</em> returns to the day detail; <em>more context</em> opens check-in context.</li>
+          </ol>
+          <ul class="dn-list reveal" style="margin-top:40px">
+            <li><span>logo + chevron</span><span>opens the menu</span></li>
+            <li><span>date in the header</span><span>opens the timeline</span></li>
+            <li><span>back arrow</span><span>returns to the previous screen</span></li>
+            <li><span>a point on a chart</span><span>updates the selected day</span></li>
+            <li><span>save note</span><span>returns to the screen you came from (proposed)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid12 dn-sec">
+      <p class="c1-3 dn-lab"><b>03</b>understanding the data</p>
+      <div class="c4-12">
+        <p class="reveal w6">dana uses two data sources: what tech tracks automatically, and what you&rsquo;d need a conversation with someone to record. putting them together is our main step towards humanizing our relationship with self-tracking. here the body data comes from an ultrahuman ring; once deployed, dana would read from your phone&rsquo;s Health app, an Apple Watch or an oura ring. the proposed core variables:</p>
+        <table class="dn-vars reveal">
+          <thead><tr><th>group</th><th>variables</th><th>usable days</th></tr></thead>
+          <tbody>
+            <tr><td>subjective</td><td>energy, overwhelm, calm, social exhaustion</td><td>46</td></tr>
+            <tr><td>contextual</td><td>social context, location, outdoors</td><td>46</td></tr>
+            <tr><td>physiological</td><td>HRV, sleep score, recovery score, resting heart rate</td><td>26</td></tr>
+            <tr><td>activity</td><td>steps</td><td>34</td></tr>
+          </tbody>
+        </table>
+        <ul class="dn-list reveal" style="margin-top:28px">
+          <li><span>finding similar days</span><span>clustering uses only the four subjective variables, each rated 1&ndash;5.</span></li>
+          <li><span>set aside, for now</span><span>alcohol, exercise, unusual day, notes, check-in time, temperature, movement score, sleep efficiency.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid12 dn-sec">
+      <p class="c1-3 dn-lab"><b>04</b>visual identity</p>
+      <div class="c4-12">
+        <p class="reveal w6">the monotone, atmospheric design is meant to encourage reflection instead of competition or evaluation: grainy blue gradients, overlapping circular forms and restrained type.</p>
+        <div class="dn-sw reveal">
+          <div style="--c:#06152e">deep navy<span>#06152E</span></div>
+          <div style="--c:#006b83">teal<span>#006B83</span></div>
+          <div style="--c:#588bad">muted blue<span>#588BAD</span></div>
+          <div style="--c:#e7eef0">pale blue-gray<span>#E7EEF0</span></div>
+        </div>
+        <div class="dn-type reveal">
+          <p class="muted" style="font-size:13px">restrained typography: one sans-serif family</p>
+          <p><span class="t1">how are you feeling?</span><small>bold for the questions</small></p>
+          <p><span class="t3">skip today</span><small>light italic for the quiet words</small></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid12 dn-sec">
+      <p class="c1-3 dn-lab"><b>05</b>design decisions</p>
+      <div class="c4-12">
+        <p class="reveal w6">choices that come out of the research question, and where they show up in the interface.</p>
+        <ul class="dn-list dn-dec reveal" style="margin-top:28px">
+          <li><span>01</span><span>descriptive language, not evaluative feedback</span><span>&ldquo;you reported high energy today.&rdquo;</span></li>
+          <li><span>02</span><span>no overall wellness or performance score</span><span>today and the day detail show the values themselves, never a total</span></li>
+          <li><span>03</span><span>no streaks or completion rewards</span><span>the timeline marks recorded days and days with no entry, nothing more</span></li>
+          <li><span>04</span><span>optional check-ins and context</span><span>&ldquo;skip today&rdquo; sits under &ldquo;save check-in&rdquo;; context is its own optional screen</span></li>
+          <li><span>05</span><span>the days behind a pattern stay open to inspection</span><span>&ldquo;view these days&rdquo; on a pattern; any point in explore opens its day</span></li>
+          <li><span>06</span><span>written notes alongside the numbers</span><span>&ldquo;your own words&rdquo; on every day</span></li>
+          <li><span>07</span><span>comparisons you choose, not goals you&rsquo;re given</span><span>explore lets you pick both variables</span></li>
+          <li><span>08</span><span>missing information is missing, not zero or a failure</span><span>&ldquo;no entry&rdquo; on the timeline; &ldquo;no check-in today.&rdquo;</span></li>
+        </ul>
+        <p class="reveal muted w6" style="margin-top:20px">these are design decisions. whether they change how people feel has not been evaluated.</p>
+      </div>
+    </section>
+
+    <section class="grid12 dn-sec">
+      <p class="c1-3 dn-lab"><b>06</b>research + data visualization</p>
+      <div class="c4-12">
+        <p class="reveal w6">the analytical side of the capstone is in progress. it will cover:</p>
+        <ul class="dn-list reveal" style="margin-top:20px">
+          <li class="one"><span>data collection methodology</span></li>
+          <li class="one"><span>data preparation</span></li>
+          <li class="one"><span>exploratory data analysis</span></li>
+          <li class="one"><span>relationships between variables</span></li>
+          <li class="one"><span>methods for identifying similar days</span></li>
+          <li class="one"><span>visualization experiments</span></li>
+          <li class="one"><span>limitations and uncertainty</span></li>
+        </ul>
+        <p class="reveal muted w6" style="margin-top:20px">the charts on this page are design placeholders.</p>
+      </div>
+    </section>
+
+    <section class="grid12 dn-sec">
+      <p class="c1-3 dn-lab"><b>07</b>reflection</p>
+      <div class="c4-12">
+        <p class="dn-q reveal" style="font-size:clamp(26px,2.8vw,42px)">just when you think you&rsquo;ve designed every screen needed, you realize your user flow calls for one more.</p>
+        <div class="w6">
+          <p class="reveal" style="margin-top:28px">the most challenging part has been the amount of supporting screens I&rsquo;ve had to design to make sure each option on a screen has been thought out.</p>
+          <p class="reveal" style="margin-top:1em">what exists now is the visual identity and the interface design. the data analysis, the final visualizations and the technical build come next.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid12 dn-sec">
+      <p class="c1-3 dn-lab">copyright</p>
+      <p class="c4-9 dn-copy">&copy; 2026 della wirfel. dana, its name, logo, visual identity and screen designs are my original work, shown here for portfolio review. please don&rsquo;t copy, download or reuse them without permission.</p>
+    </section>
+
+    <section>
+      <a class="next" href="remi.html"><span class="label">next project &rarr;</span>remi</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="grid12">
+      <div class="left">&copy; <span class="year-now"></span> della wirfel — new york</div>
+      <div class="right"><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">back to top &uarr;</a></div>
+    </div>
+  </footer>
+
+  <script src="../main.js?v=7"></script>
+</body>
+</html>
