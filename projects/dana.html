@@ -178,11 +178,12 @@
     @media (max-width: 760px) { .dn-vars th:first-child, .dn-vars td:first-child { width: auto; } .dn-vars { font-size: 14px; } }
 
     /* the experience: the screens arrive right after the intro line */
-    .dn-sec.dn-xp { padding-top: 80px; }
+    .dn-sec.dn-xp { padding-top: 136px; }
+    .dn-xp > .grid12:first-child::before { content: ""; grid-column: 1 / 13; border-top: 1px solid var(--line); margin-bottom: 14px; }
     .dn-g.dn-first { margin-top: 36px; }
     .dn-note { margin-top: 36px; }
     .dn .meta { margin-top: 36px !important; }
-    @media (max-width: 760px) { .dn-sec.dn-xp { padding-top: 64px; } .dn-g.dn-first { margin-top: 28px; } }
+    @media (max-width: 760px) { .dn-sec.dn-xp { padding-top: 96px; } .dn-g.dn-first { margin-top: 28px; } }
 
     /* every screen at once under the headline; the parts below break them down */
     /* all screens, as a map of the parts: one column per part (2 grid columns each), first screen on top, its partner beneath */
@@ -221,6 +222,32 @@
       .dn-was .dn-pair figure:nth-child(2) { grid-column: 7 / 13 !important; grid-row: 2; max-width: none; }
       .dn-was .dn-gt { grid-row: 1; }
     }
+    /* restructure: context under the headline, render after it, what changed as its own section, pairs side by side on phones */
+    .dn .meta { margin-top: 40px !important; }
+    .dn-hero2 .dn-render { grid-row: auto; margin-top: 56px; }
+    .dn-sec.dn-wc { padding-top: 104px; }
+    @media (max-width: 760px) {
+      .dn-hero2 .dn-render { margin-top: 36px; }
+      .dn-sec.dn-wc { padding-top: 80px; }
+      .dn-g .dn-pair figure:nth-child(1), .dn-g.rev .dn-pair figure:nth-child(1), .dn-dark .dn-pair figure:nth-child(1) { grid-column: 1 / 7 !important; grid-row: 2; max-width: none; margin-bottom: 0; }
+      .dn-g .dn-pair figure:nth-child(2), .dn-g.rev .dn-pair figure:nth-child(2), .dn-dark .dn-pair figure:nth-child(2) { grid-column: 7 / 13 !important; grid-row: 2; max-width: none; margin-bottom: 0; }
+      .dn-g .dn-gt, .dn-g.rev .dn-gt { grid-row: 1; }
+      .dn-g .dn-pair img { border-radius: 10px; }
+    }
+    /* the 101 line: what dana is, in one breath, right under the headline */
+    .dn-hl p.dn-101 { margin-top: 14px; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.3; color: var(--text); letter-spacing: -0.01em; max-width: none; }
+    .dn-hl p.dn-101 + p { margin-top: 10px; }
+    /* phones: images never take over the screen. the render is shorter, and every pair is capped so its text stays in view */
+    @media (max-width: 760px) {
+      .dn-hero2 .dn-render img { aspect-ratio: 4 / 3; object-position: 51% 42%; }
+      .dn-g .dn-pair figure { display: flex; flex-direction: column; align-items: center; }
+      .dn-g .dn-pair img, .dn-sup .row2 img { max-height: min(38svh, 300px); width: auto; max-width: 100%; }
+      .dn-g .dn-pair figcaption { align-self: center; }
+      .dn-sup .row2 figure { display: flex; justify-content: center; }
+      .dn-g { margin-top: 56px; }
+      .dn-was { margin-top: 48px; }
+      .dn-dark { padding: 48px 0 56px; }
+    }
   </style>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -248,22 +275,24 @@
     <h1 class="page-title reveal">dana</h1>
 
     <div class="grid12 dn-hero">
-      <p class="dn-tag reveal">M.S. capstone, CUNY graduate center<br>an ongoing research and design project, expected jan 2027</p>
       <div class="dn-hl reveal">
         <h2>see yourself in your data.</h2>
-        <p>a personal data visualization app designed to support reflection, discovery and self-understanding rather than optimization.</p>
+        <p class="dn-101">two sets of data. one from your journal, one from your smart ring, in one app.</p>
+        <p>a personal data visualization app for self-understanding, not optimization.</p>
       </div>
-      <figure class="dn-render dn-protect reveal"><img src="../images/dana-render-explore.jpg" alt="dana explore close-up on a phone: sleep and energy, october 5 to 11, a placeholder visualization" width="2400" height="1745"></figure>
-      <div class="dn-all dn-protect reveal" aria-label="all fifteen dana screens, by part"><div class="dn-allcol"><p class="lab"><b>a</b>checking in</p><figure><img src="../images/dana-05-check-in.jpg" alt="dana check-in" width="760" height="1645"></figure><figure><img src="../images/dana-06-more-context.jpg" alt="dana check-in context" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>b</b>a view of today</p><figure><img src="../images/dana-03-today.jpg" alt="dana today" width="760" height="1645"></figure><figure><img src="../images/dana-08-day-overview.jpg" alt="dana day detail" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>c</b>recurring experiences</p><figure><img src="../images/dana-12-patterns.jpg" alt="dana patterns" width="760" height="1645"></figure><figure><img src="../images/dana-13-pattern-close-up.jpg" alt="dana pattern close-up" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>d</b>revisiting</p><figure><img src="../images/dana-10-timeline.jpg" alt="dana timeline" width="760" height="1645"></figure><figure><img src="../images/dana-11-past-day.jpg" alt="dana past day" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>e</b>exploring relationships</p><figure><img src="../images/dana-14-explore.jpg" alt="dana explore" width="760" height="1645"></figure><figure><img src="../images/dana-15-explore-close-up.jpg" alt="dana explore close-up" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>f</b>beyond measurement</p><figure><img src="../images/dana-04-today-no-check-in.jpg" alt="dana today with no check-in" width="760" height="1645"></figure><figure><img src="../images/dana-07-note.jpg" alt="dana enter note" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab"><b>&middot;</b>start</p><figure><img src="../images/dana-01-onboarding.jpg" alt="dana opening screen: see yourself in your data" width="760" height="1645" fetchpriority="high"></figure></div><div class="dn-allcol"><p class="lab"><b>&middot;</b>supporting</p><figure><img src="../images/dana-02-menu.jpg" alt="dana menu" width="760" height="1645"></figure></div><div class="dn-allcol"><p class="lab">&nbsp;</p><figure><img src="../images/dana-09-edit-check-in.jpg" alt="dana edit check-in" width="760" height="1645"></figure></div></div>
+    </div>
+
+    <div class="meta grid12 reveal" style="margin-top:56px">
+      <div><span>type</span>product design, data visualization</div>
+      <div><span>context</span>M.S. capstone, CUNY graduate center, expected jan 2027</div>
+      <div><span>status</span>in development</div>
+      <div><span>designed in</span>adobe illustrator</div>
     </div>
 
     <div class="grid12 dn-note"><p class="c4-9">this project is currently in development as part of my graduate capstone. the visual identity, design system and interface designs have been developed, while the underlying data analysis remains in progress. most data visualizations shown are illustrative placeholders demonstrating the intended user experience and do not represent validated analytical findings.</p></div>
 
-    <div class="meta grid12 reveal" style="margin-top:56px">
-      <div><span>type</span>product design, data visualization</div>
-      <div><span>context</span>M.S. capstone, CUNY graduate center</div>
-      <div><span>status</span>in development</div>
-      <div><span>designed in</span>adobe illustrator</div>
+    <div class="grid12 dn-hero2">
+      <figure class="dn-render dn-protect reveal"><img src="../images/dana-render-explore.jpg" alt="dana explore close-up on a phone: sleep and energy, october 5 to 11, a placeholder visualization" width="2400" height="1745"></figure>
     </div>
 
     <section class="grid12 dn-sec" style="padding-top:64px">
@@ -271,15 +300,24 @@
       <div class="c4-12">
         <p class="dn-q reveal">can self-tracking support self-understanding without becoming a <strong>standard for self-evaluation?</strong></p>
         <div class="w6">
-          <p class="reveal" style="margin-top:28px">I wanted to make an app for people who prioritize wellness and want to understand what their body is telling them. but a lot of self-tracking apps on the market are goal-oriented and evaluative. I wanted dana to feel like a calming journal and reflective tool: the screens are monotone, the copy isn&rsquo;t urging you to complete a ring or hit 10,000 steps, and there&rsquo;s a place to write a bit about your day.</p>
+          <p class="reveal" style="margin-top:28px">I wanted to make an app for people who prioritize wellness and want to understand what their body is telling them. a lot of the self-tracking apps out there are goal-oriented and evaluative, so I designed dana as a calming journal and reflective tool instead: the screens are monotone, the copy isn&rsquo;t urging you to complete a ring or hit 10,000 steps, and there&rsquo;s a place to write a bit about your day.</p>
+          <p class="reveal" style="margin-top:1em">a big influence on my work is miguel sicart&rsquo;s writing on gamification and ethics: rewarding a pre-determined set of actions can funnel all of a user&rsquo;s attention into completing them, while other healthy habits get abandoned because they aren&rsquo;t tracked. that&rsquo;s why every metric uses neutral language. you use the app. the app doesn&rsquo;t use you.</p>
         </div>
       </div>
     </section>
 
-    <section class="dn-sec dn-xp">
-      <div class="grid12"><p class="c1-3 dn-lab"><b>02</b>the experience</p><p class="c4-9 reveal">six parts of dana, each a pair of screens.</p></div>
+    <section class="dn-sec dn-wc">
+      <div class="grid12"><p class="c1-3 dn-lab"><b>02</b>what changed</p><p class="c4-9 reveal">four screens from my earlier draft next to where they ended up.</p></div>
+      <div class="dn-g dn-was dn-was1"><div class="dn-gt reveal"><h3>today</h3><p><span class="was">before</span>&ldquo;today looks like a day to chase goals.&rdquo;</p><p><span class="was">after</span>&ldquo;you reported high energy today.&rdquo;</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-today.jpg" alt="earlier dana today screen: today looks like a day to chase goals, plan your day" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-03-today.jpg" alt="dana today screen: you reported high energy today" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
+      <div class="dn-g dn-was"><div class="dn-gt reveal"><h3>day overview</h3><p><span class="was">before</span>&ldquo;your daily performance&rdquo; and &ldquo;1,739 steps below target. try to reach 10,000 tomorrow.&rdquo;</p><p><span class="was">after</span>&ldquo;a closer look at your day&rdquo; and a place for your own words.</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-day-overview.jpg" alt="earlier dana day overview: your daily performance, 1,739 steps below target" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-08-day-overview.jpg" alt="dana day overview: a closer look at your day" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
+      <div class="dn-g dn-was"><div class="dn-gt reveal"><h3>timeline</h3><p><span class="was">before</span>&ldquo;71% tracking completion&rdquo; and &ldquo;you missed two check-ins. aim for a complete week next time.&rdquo;</p><p><span class="was">after</span>&ldquo;5 entries last week,&rdquo; recorded days and days with no entry, and &ldquo;select a day to revisit it.&rdquo;</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-timeline.jpg" alt="earlier dana timeline: 71% tracking completion, you missed two check-ins" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-10-timeline.jpg" alt="dana timeline: 5 entries last week" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
+      <div class="dn-g dn-was"><div class="dn-gt reveal"><h3>pattern close-up</h3><p><span class="was">before</span>&ldquo;18% low-performing days,&rdquo; &ldquo;areas to improve&rdquo; and &ldquo;set a goal.&rdquo;</p><p><span class="was">after</span>&ldquo;2 days with similar characteristics,&rdquo; &ldquo;often occurs alongside&rdquo; and &ldquo;view these days.&rdquo;</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-pattern-close-up.jpg" alt="earlier dana pattern close-up: 18% low-performing days, areas to improve" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-13-pattern-close-up.jpg" alt="dana pattern close-up: 2 days with similar characteristics" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
+    </section>
 
-      <div class="dn-g dn-first"><div class="dn-gt reveal"><p class="dn-gn">part a</p><h3>checking in</h3><p>four questions, each on a five-point scale from low to high. a big influence on my work is miguel sicart&rsquo;s writing on gamification and ethics: rewarding a pre-determined set of actions can funnel all of a user&rsquo;s attention into completing them, while other healthy habits get abandoned because they aren&rsquo;t tracked. that&rsquo;s why every metric uses neutral language. you use the app. the app doesn&rsquo;t use you.</p><p>context is optional, a second screen only if you want it: who you were with, where, time outdoors, exercise, alcohol, and whether the day was unusual.</p></div><div class="dn-pair dn-protect reveal"><figure><img src="../images/dana-05-check-in.jpg" alt="dana check-in: how are you feeling? energy, overwhelm, calm and social exhaustion" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-06-more-context.jpg" alt="dana check-in context: social context, location, time outdoors, exercise, alcohol, was today unusual" width="760" height="1645" loading="lazy"></figure></div></div>
+    <section class="dn-sec dn-xp">
+      <div class="grid12"><p class="c1-3 dn-lab"><b>03</b>the experience</p><p class="c4-9 reveal">the final design: six parts of dana, each a pair of screens.</p></div>
+
+      <div class="dn-g dn-first"><div class="dn-gt reveal"><p class="dn-gn">part a</p><h3>checking in</h3><p>four questions, each on a five-point scale from low to high, all in neutral language.</p><p>context is optional, a second screen only if you want it: who you were with, where, time outdoors, exercise, alcohol, and whether the day was unusual.</p></div><div class="dn-pair dn-protect reveal"><figure><img src="../images/dana-05-check-in.jpg" alt="dana check-in: how are you feeling? energy, overwhelm, calm and social exhaustion" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-06-more-context.jpg" alt="dana check-in context: social context, location, time outdoors, exercise, alcohol, was today unusual" width="760" height="1645" loading="lazy"></figure></div></div>
       <div class="dn-g rev"><div class="dn-pair dn-protect reveal"><figure><img src="../images/dana-03-today.jpg" alt="dana today: you reported high energy today, with sleep, energy and HRV" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-08-day-overview.jpg" alt="dana day detail: check-in, health and context for the day" width="760" height="1645" loading="lazy"></figure></div><div class="dn-gt reveal"><p class="dn-gn">part b</p><h3>a view of today</h3><p>today opens with a description: &ldquo;you reported high energy today.&rdquo;</p><p><em>view day details</em> opens what&rsquo;s underneath: your check-in, what your ring recorded, and the context you gave.</p></div></div>
       <div class="dn-g"><div class="dn-gt reveal"><p class="dn-gn">part c</p><h3>recurring experiences</h3><p>patterns is meant to gather days with similar characteristics. a close-up describes what those days share, in plain words.</p><p><em>view these days</em> leads back to the individual days behind it.</p></div><div class="dn-pair dn-protect reveal"><figure><img src="../images/dana-12-patterns.jpg" alt="dana patterns this month: each dot represents a day" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-13-pattern-close-up.jpg" alt="dana pattern close-up: days with similar characteristics" width="760" height="1645" loading="lazy"></figure></div></div>
       <div class="dn-g rev"><div class="dn-pair dn-protect reveal"><figure><img src="../images/dana-10-timeline.jpg" alt="dana timeline: recorded days and days with no entry, last week" width="760" height="1645" loading="lazy"></figure><figure><img src="../images/dana-11-past-day.jpg" alt="dana past day: check-in, health, context and your own words" width="760" height="1645" loading="lazy"></figure></div><div class="dn-gt reveal"><p class="dn-gn">part d</p><h3>revisiting experiences</h3><p>the timeline marks which days were recorded and which have no entry. there&rsquo;s no streak.</p><p>a past day opens with its original context and the note you left that day.</p></div></div>
@@ -316,18 +354,10 @@
           </ul>
         </div>
       </div>
-      <div class="grid12 dn-sup">
-        <p class="c1-3 dn-lab">what changed</p>
-        <div class="c4-12"><p class="reveal w6">four screens from my earlier draft next to where they ended up.</p></div>
-      </div>
-      <div class="dn-g dn-was dn-was1"><div class="dn-gt reveal"><p class="dn-gn">01</p><h3>today</h3><p><span class="was">before</span>&ldquo;today looks like a day to chase goals.&rdquo;</p><p><span class="was">after</span>&ldquo;you reported high energy today.&rdquo;</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-today.jpg" alt="earlier dana today screen: today looks like a day to chase goals, plan your day" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-03-today.jpg" alt="dana today screen: you reported high energy today" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
-      <div class="dn-g dn-was"><div class="dn-gt reveal"><p class="dn-gn">02</p><h3>day overview</h3><p><span class="was">before</span>&ldquo;your daily performance&rdquo; and &ldquo;1,739 steps below target. try to reach 10,000 tomorrow.&rdquo;</p><p><span class="was">after</span>&ldquo;a closer look at your day&rdquo; and a place for your own words.</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-day-overview.jpg" alt="earlier dana day overview: your daily performance, 1,739 steps below target" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-08-day-overview.jpg" alt="dana day overview: a closer look at your day" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
-      <div class="dn-g dn-was"><div class="dn-gt reveal"><p class="dn-gn">03</p><h3>timeline</h3><p><span class="was">before</span>&ldquo;71% tracking completion&rdquo; and &ldquo;you missed two check-ins. aim for a complete week next time.&rdquo;</p><p><span class="was">after</span>&ldquo;5 entries last week,&rdquo; recorded days and days with no entry, and &ldquo;select a day to revisit it.&rdquo;</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-timeline.jpg" alt="earlier dana timeline: 71% tracking completion, you missed two check-ins" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-10-timeline.jpg" alt="dana timeline: 5 entries last week" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
-      <div class="dn-g dn-was"><div class="dn-gt reveal"><p class="dn-gn">04</p><h3>pattern close-up</h3><p><span class="was">before</span>&ldquo;18% low-performing days,&rdquo; &ldquo;areas to improve&rdquo; and &ldquo;set a goal.&rdquo;</p><p><span class="was">after</span>&ldquo;2 days with similar characteristics,&rdquo; &ldquo;often occurs alongside&rdquo; and &ldquo;view these days.&rdquo;</p></div><div class="dn-pair dn-protect reveal"><figure class="old"><img src="../images/dana-early-pattern-close-up.jpg" alt="earlier dana pattern close-up: 18% low-performing days, areas to improve" width="760" height="1645" loading="lazy"><figcaption>before</figcaption></figure><figure><img src="../images/dana-13-pattern-close-up.jpg" alt="dana pattern close-up: 2 days with similar characteristics" width="760" height="1645" loading="lazy"><figcaption>after</figcaption></figure></div></div>
     </section>
 
     <section class="grid12 dn-sec">
-      <p class="c1-3 dn-lab"><b>03</b>understanding the data</p>
+      <p class="c1-3 dn-lab"><b>04</b>understanding the data</p>
       <div class="c4-12">
         <p class="reveal w6">dana uses two data sources: what tech tracks automatically, and what you&rsquo;d need a conversation with someone to record. putting them together is our main step towards humanizing our relationship with self-tracking. here the body data comes from an ultrahuman ring; once deployed, dana would read from your phone&rsquo;s Health app, an Apple Watch or an oura ring. the proposed core variables:</p>
         <table class="dn-vars reveal">
@@ -342,12 +372,14 @@
         <ul class="dn-list reveal" style="margin-top:28px">
           <li><span>finding similar days</span><span>clustering uses only the four subjective variables, each rated 1&ndash;5.</span></li>
           <li><span>set aside, for now</span><span>alcohol, exercise, unusual day, notes, check-in time, temperature, movement score, sleep efficiency.</span></li>
+          <li><span>still in progress</span><span>data collection methodology, data preparation, exploratory data analysis, relationships between variables, methods for identifying similar days, visualization experiments, limitations and uncertainty.</span></li>
         </ul>
+        <p class="reveal muted w6" style="margin-top:20px">the charts on this page are design placeholders.</p>
       </div>
     </section>
 
     <section class="grid12 dn-sec">
-      <p class="c1-3 dn-lab"><b>04</b>visual identity</p>
+      <p class="c1-3 dn-lab"><b>05</b>visual identity</p>
       <div class="c4-12">
         <p class="reveal w6">the monotone, atmospheric design is meant to encourage reflection instead of competition or evaluation: grainy blue gradients, overlapping circular forms and restrained type.</p>
         <div class="dn-sw reveal">
@@ -365,7 +397,7 @@
     </section>
 
     <section class="grid12 dn-sec">
-      <p class="c1-3 dn-lab"><b>05</b>design decisions</p>
+      <p class="c1-3 dn-lab"><b>06</b>design decisions</p>
       <div class="c4-12">
         <p class="reveal w6">choices that come out of the research question, and where they show up in the interface.</p>
         <ul class="dn-list dn-dec reveal" style="margin-top:28px">
@@ -379,23 +411,6 @@
           <li><span>08</span><span>missing information is missing, not zero or a failure</span><span>&ldquo;no entry&rdquo; on the timeline; &ldquo;no check-in today.&rdquo;</span></li>
         </ul>
         <p class="reveal muted w6" style="margin-top:20px">these are design decisions. whether they change how people feel has not been evaluated.</p>
-      </div>
-    </section>
-
-    <section class="grid12 dn-sec">
-      <p class="c1-3 dn-lab"><b>06</b>research + data visualization</p>
-      <div class="c4-12">
-        <p class="reveal w6">the analytical side of the capstone is in progress. it will cover:</p>
-        <ul class="dn-list reveal" style="margin-top:20px">
-          <li class="one"><span>data collection methodology</span></li>
-          <li class="one"><span>data preparation</span></li>
-          <li class="one"><span>exploratory data analysis</span></li>
-          <li class="one"><span>relationships between variables</span></li>
-          <li class="one"><span>methods for identifying similar days</span></li>
-          <li class="one"><span>visualization experiments</span></li>
-          <li class="one"><span>limitations and uncertainty</span></li>
-        </ul>
-        <p class="reveal muted w6" style="margin-top:20px">the charts on this page are design placeholders.</p>
       </div>
     </section>
 
