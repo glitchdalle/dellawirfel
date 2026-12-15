@@ -1,0 +1,519 @@
+della wirfel
+01
+designing a data organ
+I wanted to make a ‘data organ’ to take the place of typical self-recorded day visualizations such as rings or scores. it drew on two data sources: a journal-like, self-tracked google sheet; and my ultrahuman ring, which tracked body metrics constantly as long as it had charge.
+
+02
+I tracked myself for a painfully long while.
+62 days, sep 15 to nov 15. I used google sheets to enter data about my day that a fitness ring or watch might miss. then, I compared it to data that my ring tracked, and designed a visualization from both.
+
+A
+B
+C
+D
+E
+F
+G
+H
+1
+DATE
+ENERGY
+OVERWHELM
+CALM
+SOCIAL EXHAUSTION
+SOCIAL CONTEXT
+LOCATION
+OUTDOORS
+2
+9/15/26
+0
+0
+0
+0
+SOME SOCIAL
+
+MIXED
+
+SOME
+
+3
+9/16/26
+0
+0
+0
+0
+SOME SOCIAL
+
+MIXED
+
+SOME
+
+4
+9/17/26
+0
+0
+0
+0
+SOME SOCIAL
+
+MIXED
+
+SOME
+
+5
+9/18/26
+0
+0
+0
+0
+SOME SOCIAL
+
+MIXED
+
+SOME
+
+6
+9/19/26
+0
+0
+0
+0
+SOLITARY
+
+HOME
+
+NONE
+
+7
+9/20/26
+0
+0
+0
+0
+SOME SOCIAL
+
+HOME
+
+NONE
+
+8
+9/21/26
+0
+0
+0
+0
+VERY SOCIAL
+
+MOSTLY OUT
+
+A LOT
+
+9
+9/22/26
+0
+0
+0
+0
+SOME SOCIAL
+
+MIXED
+
+SOME
+
+10
+9/23/26
+
+
+
+
+
+
+
+
+
+
+11
+9/24/26
+0
+0
+0
+0
+SOME SOCIAL
+
+MIXED
+
+SOME
+
+12
+9/25/26
+
+
+
+
+
+
+
+
+
+
+13
+9/26/26
+0
+0
+0
+0
+VERY SOCIAL
+
+MOSTLY OUT
+
+SOME
+
+14
+9/27/26
+0
+0
+0
+0
+VERY SOCIAL
+
+MIXED
+
+SOME
+
+15
+9/28/26
+0
+0
+0
+0
+VERY SOCIAL
+
+MOSTLY OUT
+
+SOME
+
+16
+9/29/26
+0
+0
+0
+0
+SOLITARY
+
+HOME
+
+SOME
+
+17
+9/30/26
+0
+0
+0
+0
+SOLITARY
+
+MIXED
+
+SOME
+
+my self-tracking sheet, sep 15 to 30. ratings blurred and check-in times removed for privacy.
+03
+two clusters emerged.
+I used k-means clustering on four ordinal variables, rated 1–5: energy, calm, social exhaustion and overwhelm. 46 days had all four ratings. I had 29 reported days of higher energy and 17 of higher overwhelm.
+
+cluster 0 · higher energy, lower overwhelm
+
+cluster 1 · lower energy, higher overwhelm
+-4
+-3
+-2
+-1
+0
+1
+2
+3
+4
+-3
+-2
+-1
+0
+1
+2
+PC1 (61.2% of variance)
+PC2 (17.8%)
+×2
+×2
+×2
+×2
+04
+the full timeline: which days belonged to which cluster.
+these are all of the days with a full 4 ratings (those without are small and grey). there’s no specific identifiable pattern to when each cluster occurs. it’s human, and real, and messy.
+sep 15
+oct 1
+oct 15
+nov 1
+nov 15
+
+cluster 0 · higher energy, lower overwhelm
+
+cluster 1 · lower energy, higher overwhelm
+05
+the two clusters, or patterns, felt different.
+average ratings for each pattern, 1 to 5.
+1
+2
+3
+4
+5
+energy
+3.97
+2.12
+overwhelm
+2.21
+3.94
+calm
+3.21
+2.00
+social exhaustion
+1.97
+3.53
+average rating, 1–5
+
+cluster 0 · higher energy, lower overwhelm
+
+cluster 1 · lower energy, higher overwhelm
+06
+my ultrahuman ring didn’t waver much across the clusters.
+recovery was a bit higher in cluster 1, which most might not predict, as that cluster has higher overwhelm. on higher energy days, my recovery swung from 59 to 87, but on overwhelmed days (only 7 with ring data), it stayed between 68 and 81. the strongest finding aside from this is that my wearable records and self-reported ones don’t necessarily align. I felt things come and go that my ring didn’t even notice.
+59–87
+recovery on higher energy days
+cluster 0, 19 days
+68–81
+recovery on overwhelmed days
+cluster 1, 7 days
+07
+how to see data without seeing intentional bias?
+I wanted to design a form for the today screen which held a visual representation of the day without having an inherent judgement. my main goal is preserving reflection instead of evaluation, and spotlighting the human role in understanding oneself. the body determines the structure; experience determines the texture.
+￼
+experiments
+￼
+textures
+￼
+crossed out: the silhouette should come from the data itself
+coded: september 15
+08
+how the data organ is born.
+4 symbols, one for each of the ordinal variables: energy, calm, social exhaustion and overwhelm. these are part of the self-tracked data and are on a scale of 1–5; each point is one symbol.
+￼
+sketch
+￼
+illustrator
+
+09
+based on my ring data, the outline changes shape.
+sleep score and HRV affect the ‘lobes,’ or little lumps sticking out: sleep changes the quantity, while HRV changes the rotation. RHR points the circle into an egg shape in different directions, while steps elongate the organ in different directions. there’s a consistent amount of change between each variable, so no metric is seen as more important.
+
+10
+only missing data is a perfect circle.
+the only use of the circle, our society’s perfect shape, is on missing data.
+
+11
+not a score.
+		the visual weight of each stroke is unified. nothing is more visually important than anything else.
+		my own range, not a norm. each measure is placed among my 62 days.
+		anything missing is fine. it’s not a life or death situation if you don’t get your steps in. no check-in means no symbols, instead of “catch back up!” or “you’re 2,500 below target!”
+		patterns don’t rank. cluster numbers are IDs.
+1262 days, 62 organs
+check out all my data organs. tap one to take it apart.
+￼
+the breakdown, first sketched
+
+13next
+build it into my capstone app.
+next, I’ll combine it with dana, the app I’m designing for my capstone. hopefully I can make it into a working prototype hosted on this page. maybe down the road, I’ll make it real.
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+dana screens, with placeholder values.
+the details
+method
+k-means clustering (k = 2) on my four ratings: energy, calm, social exhaustion and overwhelm. 46 of 62 days had all four. ring and context data weren’t clustered; I compared them afterward.
+choosing two clusters
+elbow: within-cluster sum of squares
+0
+70
+140
+210
+280
+1
+2
+3
+4
+5
+6
+k = 2: 142
+number of clusters (k)
+silhouette score
+0.200
+0.250
+0.300
+0.350
+0.400
+2
+3
+4
+5
+6
+k = 2: 0.363
+number of clusters (k)
+what was recorded each day
+all four ratings
+46
+ring sleep data
+33
+steps recorded
+43
+sep 15
+oct 1
+oct 15
+nov 1
+nov 15
+
+cluster 0 · higher energy, lower overwhelm
+
+cluster 1 · lower energy, higher overwhelm
+context in each cluster
+
+cluster 0 · higher energy, lower overwhelm
+
+cluster 1 · lower energy, higher overwhelm
+social context
+solitary
+3.4% (1/29)
+11.8% (2/17)
+some social
+55.2% (16/29)
+58.8% (10/17)
+very social
+41.4% (12/29)
+29.4% (5/17)
+location
+home
+10.3% (3/29)
+29.4% (5/17)
+mixed
+58.6% (17/29)
+47.1% (8/17)
+mostly out
+31.0% (9/29)
+23.5% (4/17)
+time outdoors
+none
+3.4% (1/29)
+23.5% (4/17)
+some
+72.4% (21/29)
+58.8% (10/17)
+a lot
+24.1% (7/29)
+17.6% (3/17)
+exercise
+none
+51.7% (15/29)
+52.9% (9/17)
+light
+24.1% (7/29)
+29.4% (5/17)
+moderate
+24.1% (7/29)
+17.6% (3/17)
+all eight ring measures
+recovery score
+60
+70
+80
+cluster 0
+n = 19
+cluster 1
+n = 7
+total steps
+0
+5,000
+10,000
+15,000
+cluster 0
+n = 22
+cluster 1
+n = 10
+sleep score
+60
+70
+80
+90
+cluster 0
+n = 19
+cluster 1
+n = 7
+average HRV
+65
+70
+75
+80
+cluster 0
+n = 19
+cluster 1
+n = 7
+average RHR
+50
+55
+60
+65
+cluster 0
+n = 19
+cluster 1
+n = 7
+sleep efficiency
+90
+95
+cluster 0
+n = 19
+cluster 1
+n = 7
+movement score
+40
+60
+80
+100
+cluster 0
+n = 23
+cluster 1
+n = 11
+total sleep (raw, unverified)
+500
+600
+700
+cluster 0
+n = 19
+cluster 1
+n = 7
+only 7 overwhelmed days have full ring data.
+limits
+one person, 62 days. the organ hasn’t been tested with other people yet.
+references: herman chernoff, “the use of faces to represent points in k-dimensional space graphically,” journal of the american statistical association, 1973. giorgia lupi and stefanie posavec, dear data, princeton architectural press, 2016. miguel sicart, “playing the good life: gamification and ethics,” in the gameful world, MIT press, 2015.
+© 2026 della wirfel. the data organ, dana and this analysis are my original work. the data is my own, shared for review only; please don’t copy or reuse it.
+↑
+01 / 13
+↓
+
